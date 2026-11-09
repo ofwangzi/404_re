@@ -1,0 +1,46 @@
+{
+  "decision": "CC-BY-4.0",
+  "checked": "2026-11-07",
+  "sources": [
+    "https://polyfork.dev/licensing",
+    "https://polyfork.dev/platform",
+    "https://polyfork.dev/kit/stadium-5db167"
+  ],
+  "summary": "免费低模的 GLB 有两套许可，由使用者选择。本仓库选择 CC BY 4.0：官方页面写明可以自行托管、放进产品库、再上传，条件是保留署名并说明改动。没有选择「不署名但禁止再分发文件」的 Polyfork 许可。未下载、未提交 .mjs 源码、HD 高模、渲染图或缩略图，那些只受 Polyfork 许可。磁盘上的 GLB 是上游原件；缩放、转向和顶点色偏色都在运行时进行，没有另存衍生文件。",
+  "credit": "Polyfork (Lucas Martinic). 改动：运行时按《死循环运动场》参考图重排、缩放，并把看台与人物顶点色压向浅紫混凝土 / 薄荷绿。",
+  "not_used": [
+    "spectator：初期看台必须空荡，留给剧情里突然坐满的无脸观众",
+    "cheerleader：会把看台读成有观众",
+    "gridiron-player：美式橄榄球外形，和参考图的足球/篮球不符",
+    "referee：场上裁判会削弱空场孤立感，未放入",
+    "main-entrance-gate：套件大门不是参考图的浅石门墩加铁栅，南门用程序几何",
+    "ES modules (.mjs) and HD editions"
+  ],
+  "crew": "看台不放普通观众。场务、保洁、器材、一名远离尼尔的运动者只在入口和场边。套件没有单独保洁模型，保洁沿用 Groundskeeper。人物没有自带动画，待机是轻微起伏，短程走动是位移。",
+  "assets": [
+    { "file": "floodlight-mast-4482be.glb", "title": "Floodlight Mast", "kit": "Stadium", "page": "https://polyfork.dev/asset/floodlight-mast-4482be", "use": "四角灯塔" },
+    { "file": "match-goal-a98b60.glb", "title": "Match Goal", "kit": "Stadium", "page": "https://polyfork.dev/asset/match-goal-a98b60", "use": "足球门" },
+    { "file": "match-ball-0e675d.glb", "title": "Match Ball", "kit": "Stadium", "page": "https://polyfork.dev/asset/match-ball-0e675d", "use": "草坪上的球。尼尔手边仍是篮球" },
+    { "file": null, "title": "Mesh Perimeter Fence Run", "kit": "Stadium", "page": "https://polyfork.dev/asset/mesh-perimeter-fence-run-ffce82", "use": "核对过，未收入仓库。模块像一排广告板，会挡住篮球场。周界铁栅用程序几何" },
+    { "file": "pa-horn-post-212ec8.glb", "title": "PA Horn Post", "kit": "Stadium", "page": "https://polyfork.dev/asset/pa-horn-post-212ec8", "use": "八只广播，四组各两只" },
+    { "file": "substitutes-bench-ea0ef7.glb", "title": "Substitutes' Bench", "kit": "Stadium", "page": "https://polyfork.dev/asset/substitutes-bench-ea0ef7", "use": "场边长凳" },
+    { "file": "corner-flag-0b43b0.glb", "title": "Corner Flag", "kit": "Stadium", "page": "https://polyfork.dev/asset/corner-flag-0b43b0", "use": "四角旗" },
+    { "file": "ground-litter-bin-aaaba0.glb", "title": "Ground Litter Bin", "kit": "Stadium", "page": "https://polyfork.dev/asset/ground-litter-bin-aaaba0", "use": "入口与场边垃圾桶" },
+    { "file": "marker-cone-set-8fab80.glb", "title": "Marker Cone Set", "kit": "Stadium", "page": "https://polyfork.dev/asset/marker-cone-set-8fab80", "use": "南侧跑道锥桶" },
+    { "file": "starting-blocks-9d8848.glb", "title": "Starting Blocks", "kit": "Stadium", "page": "https://polyfork.dev/asset/starting-blocks-9d8848", "use": "发令台旁边。交互点仍是原发令台" },
+    { "file": "tactics-board-21cfd2.glb", "title": "Tactics Board", "kit": "Stadium", "page": "https://polyfork.dev/asset/tactics-board-21cfd2", "use": "地下战术舱里的板" },
+    { "file": "water-bottle-crate-78c8db.glb", "title": "Water Bottle Crate", "kit": "Stadium", "page": "https://polyfork.dev/asset/water-bottle-crate-78c8db", "use": "登记台桌面" },
+    { "file": null, "title": "Grandstand Seating Run", "kit": "Stadium", "page": "https://polyfork.dev/asset/grandstand-seating-run-fc9023", "use": "核对过，未收入仓库。一米一段会立成柱列，不像参考图的连续薄荷绿座椅。看台用程序几何，座上没有观众" },
+    { "file": null, "title": "Stand Roof Run", "kit": "Stadium", "page": "https://polyfork.dev/asset/stand-roof-run-cfd457", "use": "核对过，未收入仓库。会把参考图的整段弧顶切成栅条。弧顶用程序几何" },
+    { "file": null, "title": "Stand Gable End", "kit": "Stadium", "page": "https://polyfork.dev/asset/stand-gable-end-53847a", "use": "核对过，未收入仓库" },
+    { "file": null, "title": "Terrace Step Run", "kit": "Stadium", "page": "https://polyfork.dev/asset/terrace-step-run-b631a9", "use": "核对过，未收入仓库。会压住东侧篮球场。东看台用程序化矮台阶" },
+    { "file": "ticket-booth-d127f8.glb", "title": "Ticket Booth", "kit": "Stadium", "page": "https://polyfork.dev/asset/ticket-booth-d127f8", "use": "登记处亭体，保留程序牌子「登记处」" },
+    { "file": "groundskeeper-71be56.glb", "title": "Groundskeeper", "kit": "Stadium", "page": "https://polyfork.dev/asset/groundskeeper-71be56", "use": "入口场务，以及场边保洁。无骨骼动画" },
+    { "file": "touchline-manager-13a94b.glb", "title": "Touchline Manager", "kit": "Stadium", "page": "https://polyfork.dev/asset/touchline-manager-13a94b", "use": "南侧场边器材整理。不占发令台交互点" },
+    { "file": "outfield-player-2b742a.glb", "title": "Outfield Player", "kit": "Stadium", "page": "https://polyfork.dev/asset/outfield-player-2b742a", "use": "西侧草坪远处一名运动者，远离尼尔" },
+    { "file": "broadleaf-oak-997c22.glb", "title": "Broadleaf Oak", "kit": "Nature & Forest", "page": "https://polyfork.dev/asset/broadleaf-oak-997c22", "use": "周界阔叶树。运动场套件没有树" },
+    { "file": "maple-tree-65fa12.glb", "title": "Maple Tree", "kit": "Nature & Forest", "page": "https://polyfork.dev/asset/maple-tree-65fa12", "use": "周界阔叶树" },
+    { "file": "round-bush-cd2ac0.glb", "title": "Round Bush", "kit": "Nature & Forest", "page": "https://polyfork.dev/asset/round-bush-cd2ac0", "use": "楼边灌木" },
+    { "file": "young-pine-0d7695.glb", "title": "Young Pine", "kit": "Nature & Forest", "page": "https://polyfork.dev/asset/young-pine-0d7695", "use": "北侧和两侧少量高树" }
+  ]
+}

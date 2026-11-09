@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>角色动作预览 · 404 灰墨星球</title>
+  <link rel="stylesheet" href="./src/review/preview.css" />
+</head>
+<body>
+  <header><div><span class="eyebrow">404 / CHARACTER STUDY</span><h1>角色动作预览</h1></div><span class="badge">基础身体 V2 · 换装适配准备</span></header>
+  <main>
+    <section class="stage" aria-label="三维角色预览">
+      <canvas id="viewport" aria-label="拖动旋转角色，滚轮缩放"></canvas>
+      <div class="stage-label"><span id="character-label">男性基础身体</span><span id="clip-label">待机</span></div>
+      <div id="notice" role="status">正在加载角色…</div>
+      <div class="stage-hint">拖动旋转 · 滚轮缩放 · 右键平移</div>
+    </section>
+    <aside aria-label="预览控制">
+      <section><h2>角色</h2><div class="row" id="characters"><button data-sex="male" aria-pressed="true">男性</button><button data-sex="female" aria-pressed="false">女性</button></div><p id="stats">正在读取模型信息</p></section>
+      <section><h2>动作</h2><div class="actions" id="actions"><button data-clip="idle" aria-pressed="true">待机</button><button data-clip="walk" aria-pressed="false">走路</button><button data-clip="run" aria-pressed="false">跑步</button><button data-clip="jump" aria-pressed="false">跳跃</button></div>
+        <div class="row transport"><button id="play" disabled>暂停</button><button id="restart" disabled>从头播放</button></div>
+        <label class="check"><input id="loop" type="checkbox" checked />循环播放</label>
+        <label for="timeline" class="range-label">动作进度 <output id="time">0.00 / 0.00 秒</output></label><input id="timeline" type="range" min="0" max="1" step="0.001" value="0" disabled />
+        <label for="speed" class="range-label">播放速度 <output id="speed-label">1×</output></label><select id="speed"><option value="0.25">0.25× 慢速检查</option><option value="0.5">0.5×</option><option value="1" selected>1× 正常速度</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+      </section>
+      <section><h2>观察</h2><div class="views" id="views"><button data-view="front">正面</button><button data-view="side">侧面</button><button data-view="back">背面</button><button data-view="three">斜侧</button></div>
+        <label class="check"><input id="skeleton" type="checkbox" />显示骨架</label><label class="check"><input id="wireframe" type="checkbox" />显示网格</label><label class="check"><input id="sockets" type="checkbox" />显示配饰挂点</label>
+        <label for="coverage" class="range-label">遮挡分区检查</label><select id="coverage"><option value="all">显示完整身体</option><option value="top">隐藏长袖上衣覆盖区</option><option value="bottom">隐藏长裤覆盖区</option><option value="shoes">隐藏双脚</option></select>
+        <label for="lighting" class="range-label">预览灯光</label><select id="lighting"><option value="neutral">中性灯光</option><option value="planet">灰墨氛围</option></select>
+        <div class="row transport"><button id="reset">重置视角</button><button id="capture" disabled>保存截图</button></div>
+      </section>
+      <section class="note"><h2>本次验收重点</h2><p>检查肩肘、膝盖和手脚的变形，以及跳跃落地时的姿态。遮挡检查仅隐藏身体分区，尚未添加衣服。挂点位于头顶、脸部、颈部、背部和身侧。</p><a id="download" href="./review/v2/male.glb" download="male_base_v2.glb">下载当前角色 GLB</a></section>
+    </aside>
+  </main>
+  <script type="module" src="./src/review/preview.js"></script>
+</body>
+</html>

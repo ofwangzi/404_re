@@ -1,0 +1,250 @@
+{
+  "version": "V1",
+  "source_ref": "美术/场景_第一章运动场/用户参考/用户确认_现代卡通综合运动场多视图.png",
+  "layout_note": "跑道围足球场、东侧独立篮球场、西侧顶棚看台、北塔两侧房间、南门登记台。旧环形看台中央篮球场废止。",
+  "palette": {
+    "concrete": "#C9C5D6",
+    "slate": "#9C94B5",
+    "blue_green": "#79A6A4",
+    "grass": "#8BAD6A",
+    "grass_stripe": "#7EA060",
+    "track_red": "#C46A7A",
+    "track_red_var": "#B86272",
+    "metal": "#6E7386",
+    "court_inner": "#C47A7E",
+    "court_outer": "#79A6A4",
+    "seat_green": "#6F8F72",
+    "tower_panel": "#C9C5D6",
+    "tower_trim": "#9C94B5",
+    "ink": "#2A2836",
+    "ink_wash": "#4A4658"
+  },
+  "colorSpace": {
+    "albedo": "sRGB (THREE.SRGBColorSpace)",
+    "roughnessMap": "linear (NoColorSpace)",
+    "normalMap": "linear (NoColorSpace)",
+    "decal": "sRGB + alpha"
+  },
+  "materials": {
+    "ground_concrete": {
+      "albedo": "ground_concrete_albedo_1024.png",
+      "baseColor": "#C9C5D6",
+      "roughness": 0.82,
+      "metalness": 0.0,
+      "repeat_suggest": [
+        4,
+        4
+      ],
+      "wrap": "RepeatWrapping",
+      "notes": "场地外围与通道混凝土；可平铺；不含光影透视"
+    },
+    "stand_concrete": {
+      "albedo": "stand_concrete_albedo_1024.png",
+      "baseColor": "#C1BDCE",
+      "roughness": 0.78,
+      "metalness": 0.0,
+      "repeat_suggest": [
+        2,
+        2
+      ],
+      "wrap": "RepeatWrapping",
+      "notes": "西侧看台结构/台阶；面板缝仅为低对比提示"
+    },
+    "track_red": {
+      "albedo": "track_red_albedo_1024.png",
+      "baseColor": "#C46A7A",
+      "roughness": 0.88,
+      "metalness": 0.0,
+      "repeat_suggest": [
+        8,
+        1
+      ],
+      "wrap": "RepeatWrapping",
+      "notes": "塑胶跑道底材；分道白线由程序几何/贴花绘制，勿烘进本贴图"
+    },
+    "grass_pitch": {
+      "albedo": "grass_pitch_albedo_1024.png",
+      "baseColor": "#8BAD6A",
+      "roughness": 0.92,
+      "metalness": 0.0,
+      "repeat_suggest": [
+        6,
+        4
+      ],
+      "wrap": "RepeatWrapping",
+      "notes": "足球草坪；仅含轻柔割草条纹；球场白线由程序绘制"
+    },
+    "court_inner_red": {
+      "albedo": "court_inner_red_albedo_512.png",
+      "baseColor": "#C47A7E",
+      "roughness": 0.7,
+      "metalness": 0.0,
+      "repeat_suggest": [
+        2,
+        1
+      ],
+      "wrap": "RepeatWrapping",
+      "notes": "东侧篮球场内场；三分线/中圈等标线程序绘制"
+    },
+    "court_outer_teal": {
+      "albedo": "court_outer_teal_albedo_512.png",
+      "baseColor": "#79A6A4",
+      "roughness": 0.72,
+      "metalness": 0.0,
+      "repeat_suggest": [
+        2,
+        1
+      ],
+      "wrap": "RepeatWrapping",
+      "notes": "篮球场外圈青绿色板"
+    },
+    "tower_shell": {
+      "albedo": "tower_shell_albedo_1024.png",
+      "baseColor": "#C9C5D6",
+      "roughness": 0.65,
+      "metalness": 0.02,
+      "repeat_suggest": [
+        1,
+        2
+      ],
+      "wrap": "RepeatWrapping",
+      "notes": "北侧计分塔外壳；屏幕数字/比分由程序绘制，勿烘入贴图"
+    },
+    "seat_green": {
+      "albedo": "seat_green_albedo_512.png",
+      "baseColor": "#6F8F72",
+      "roughness": 0.75,
+      "metalness": 0.0,
+      "repeat_suggest": [
+        4,
+        2
+      ],
+      "wrap": "RepeatWrapping",
+      "notes": "西侧看台座椅"
+    },
+    "metal_gray": {
+      "albedo": "metal_gray_albedo_512.png",
+      "baseColor": "#6E7386",
+      "roughness": 0.45,
+      "metalness": 0.55,
+      "repeat_suggest": [
+        2,
+        2
+      ],
+      "wrap": "RepeatWrapping",
+      "notes": "围栏、灯杆、球网支架"
+    },
+    "ink_decals": {
+      "files": [
+        "decal/ink_blot_01_512.png",
+        "decal/ink_blot_02_512.png",
+        "decal/ink_blot_03_256.png",
+        "decal/ink_splash_04_512.png",
+        "decal/ink_drip_05_256.png"
+      ],
+      "roughness": 0.95,
+      "metalness": 0.0,
+      "blending": "NormalBlending + transparent",
+      "depthWrite": false,
+      "notes": "局部墨渍贴花；OF=墨滴；勿做毛线意象；按需缩放摆放"
+    }
+  },
+  "not_included": [
+    "球场标线 / 跑道分道线（程序几何）",
+    "计分屏数字与比分（程序绘制）",
+    "烘培光影与环境遮蔽",
+    "法线/粗糙度贴图分层（V1 仅 albedo+建议参数；需要可后续补）"
+  ],
+  "checks": [
+    {
+      "name": "ground_concrete",
+      "lr_mean_abs": 2.09,
+      "tb_mean_abs": 2.19,
+      "ok": true
+    },
+    {
+      "name": "stand_concrete",
+      "lr_mean_abs": 5.33,
+      "tb_mean_abs": 4.47,
+      "ok": true
+    },
+    {
+      "name": "track_red",
+      "lr_mean_abs": 0.01,
+      "tb_mean_abs": 0.01,
+      "ok": true
+    },
+    {
+      "name": "grass_pitch",
+      "lr_mean_abs": 4.52,
+      "tb_mean_abs": 1.09,
+      "ok": true
+    },
+    {
+      "name": "court_inner_red",
+      "lr_mean_abs": 0.01,
+      "tb_mean_abs": 0.01,
+      "ok": true
+    },
+    {
+      "name": "court_outer_teal",
+      "lr_mean_abs": 0.01,
+      "tb_mean_abs": 0.02,
+      "ok": true
+    },
+    {
+      "name": "tower_shell",
+      "lr_mean_abs": 3.3,
+      "tb_mean_abs": 3.5,
+      "ok": true
+    },
+    {
+      "name": "seat_green",
+      "lr_mean_abs": 1.13,
+      "tb_mean_abs": 1.47,
+      "ok": true
+    },
+    {
+      "name": "metal_gray",
+      "lr_mean_abs": 0.01,
+      "tb_mean_abs": 0.01,
+      "ok": true
+    },
+    {
+      "name": "ink_blot_01_512.png",
+      "alpha_min": 0,
+      "alpha_max": 158,
+      "has_transparency": true,
+      "ok": true
+    },
+    {
+      "name": "ink_blot_02_512.png",
+      "alpha_min": 0,
+      "alpha_max": 151,
+      "has_transparency": true,
+      "ok": true
+    },
+    {
+      "name": "ink_blot_03_256.png",
+      "alpha_min": 0,
+      "alpha_max": 165,
+      "has_transparency": true,
+      "ok": true
+    },
+    {
+      "name": "ink_splash_04_512.png",
+      "alpha_min": 0,
+      "alpha_max": 144,
+      "has_transparency": true,
+      "ok": true
+    },
+    {
+      "name": "ink_drip_05_256.png",
+      "alpha_min": 0,
+      "alpha_max": 158,
+      "has_transparency": true,
+      "ok": true
+    }
+  ],
+  "values_note": "roughness/metalness/repeat 为接入建议，未经浏览器实测验证"
+}

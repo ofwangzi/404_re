@@ -1,0 +1,19 @@
+{
+  "name": "grey-ink-planet-404",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "test": "node tests/sys.test.mjs && node tests/outfit.test.mjs && node tests/chapter1.test.mjs && node tests/motion.test.mjs",
+    "sync-tex": "mkdir -p public/tex && cp -r ../art/reference/序章初始房间/贴图分层/common ../art/reference/序章初始房间/贴图分层/screen ../art/reference/序章初始房间/贴图分层/sign ../art/reference/序章初始房间/贴图分层/moss ../art/reference/序章初始房间/贴图分层/portal public/tex/ && rm -f public/tex/moss/_*.png public/tex/portal/_*.png && rm -f public/tex/sign/*.svg && cp ../art/reference/序章初始房间/贴图分层/sign/sign_arrow_glyph.svg src/assets/"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "vite": "^8.3.5"
+  }
+}
