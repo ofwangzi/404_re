@@ -1,0 +1,877 @@
+{
+  "pass36": true,
+  "sameClipCollisions": 0,
+  "sameClipCollisionSamples": [],
+  "time": "2026-11-10T19:45:20.309Z",
+  "mode": "deterministic-step（stepSim 固定 dt=0.05 推进模拟时间，不受无头浏览器 rAF 后台节流影响）",
+  "seconds": 60,
+  "textures": {
+    "ok": 130,
+    "failed": []
+  },
+  "perNpc": {
+    "neil": {
+      "clips": [
+        "idle",
+        "crossover_dribble"
+      ],
+      "acts": [
+        "dribble",
+        "lookAround",
+        "lookDoor"
+      ],
+      "modes": [
+        "ambient",
+        "act"
+      ],
+      "distinctActs": 3,
+      "outOfBounds": 0,
+      "movedSamples": 0,
+      "activity": {
+        "type": "box",
+        "x": 0.2,
+        "z": -6,
+        "dx": 1.5,
+        "dz": 0.5
+      }
+    },
+    "zhang": {
+      "clips": [
+        "wait",
+        "idle",
+        "play_mobile_game",
+        "sit",
+        "standing_relax"
+      ],
+      "acts": [
+        "straighten",
+        "game",
+        "doze",
+        "sitStill",
+        "armsUp"
+      ],
+      "modes": [
+        "act",
+        "ambient"
+      ],
+      "distinctActs": 5,
+      "outOfBounds": 0,
+      "movedSamples": 0,
+      "activity": {
+        "type": "point",
+        "x": -4.55,
+        "z": -3.5
+      }
+    },
+    "zwhy": {
+      "clips": [
+        "idle",
+        "wait",
+        "sit",
+        "jump"
+      ],
+      "acts": [
+        "wait",
+        "rest",
+        "shakeOff",
+        "jump"
+      ],
+      "modes": [
+        "watch",
+        "act"
+      ],
+      "distinctActs": 4,
+      "outOfBounds": 0,
+      "movedSamples": 0,
+      "activity": {
+        "type": "circle",
+        "x": -6.4,
+        "z": 1.6,
+        "r": 1.5
+      }
+    },
+    "kezi": {
+      "clips": [
+        "idle",
+        "walk",
+        "wait"
+      ],
+      "acts": [
+        "stampPaper",
+        "laps",
+        "files",
+        "salute"
+      ],
+      "modes": [
+        "ambient",
+        "act"
+      ],
+      "distinctActs": 4,
+      "outOfBounds": 0,
+      "movedSamples": 3,
+      "activity": {
+        "type": "circle",
+        "x": 5.8,
+        "z": 0.6,
+        "r": 2
+      }
+    }
+  },
+  "bigOwnerAlwaysSingle": true,
+  "bigOwnerSamples": [
+    "kezi",
+    "zwhy"
+  ],
+  "bubblesMax": 1,
+  "aiNowRange": [
+    1,
+    60
+  ],
+  "deepening": {
+    "lingerFiredTotal": 2,
+    "socialCountMax": 0,
+    "socialSamples": 0,
+    "lookYawActiveSamples": 60,
+    "lingeringSamples": 3,
+    "lookYawRange": {
+      "neil": [
+        0,
+        0
+      ],
+      "zhang": [
+        0,
+        0
+      ],
+      "zwhy": [
+        1.1,
+        1.11
+      ],
+      "kezi": [
+        0,
+        0
+      ]
+    }
+  },
+  "samples": [
+    {
+      "t": 1,
+      "aiNow": 1,
+      "d": null,
+      "b": 0,
+      "s": {
+        "neil": "ambient/idle/-",
+        "zhang": "act/wait/straighten",
+        "zwhy": "watch/idle/-",
+        "kezi": "ambient/idle/-"
+      }
+    },
+    {
+      "t": 2,
+      "aiNow": 2,
+      "d": null,
+      "b": 0,
+      "s": {
+        "neil": "ambient/idle/-",
+        "zhang": "act/wait/straighten",
+        "zwhy": "watch/idle/-",
+        "kezi": "ambient/idle/-"
+      }
+    },
+    {
+      "t": 3,
+      "aiNow": 3,
+      "d": null,
+      "b": 0,
+      "s": {
+        "neil": "ambient/idle/-",
+        "zhang": "act/wait/straighten",
+        "zwhy": "watch/idle/-",
+        "kezi": "ambient/idle/-"
+      }
+    },
+    {
+      "t": 4,
+      "aiNow": 4,
+      "d": null,
+      "b": 0,
+      "s": {
+        "neil": "ambient/idle/-",
+        "zhang": "ambient/idle/-",
+        "zwhy": "watch/idle/-",
+        "kezi": "ambient/idle/-"
+      }
+    },
+    {
+      "t": 5,
+      "aiNow": 5,
+      "d": null,
+      "b": 1,
+      "s": {
+        "neil": "act/crossover_dribble/dribble",
+        "zhang": "ambient/idle/-",
+        "zwhy": "watch/wait/wait",
+        "kezi": "ambient/idle/-"
+      }
+    },
+    {
+      "t": 6,
+      "aiNow": 6,
+      "d": null,
+      "b": 1,
+      "s": {
+        "neil": "act/crossover_dribble/dribble",
+        "zhang": "ambient/idle/-",
+        "zwhy": "watch/wait/wait",
+        "kezi": "act/idle/stampPaper"
+      }
+    },
+    {
+      "t": 7,
+      "aiNow": 7,
+      "d": null,
+      "b": 1,
+      "s": {
+        "neil": "act/crossover_dribble/dribble",
+        "zhang": "ambient/idle/-",
+        "zwhy": "watch/wait/wait",
+        "kezi": "act/idle/stampPaper"
+      }
+    },
+    {
+      "t": 8,
+      "aiNow": 8,
+      "d": null,
+      "b": 0,
+      "s": {
+        "neil": "act/crossover_dribble/dribble",
+        "zhang": "ambient/idle/-",
+        "zwhy": "watch/idle/-",
+        "kezi": "ambient/idle/-"
+      }
+    },
+    {
+      "t": 9,
+      "aiNow": 9,
+      "d": null,
+      "b": 0,
+      "s": {
+        "neil": "ambient/idle/-",
+        "zhang": "act/play_mobile_game/game",
+        "zwhy": "watch/idle/-",
+        "kezi": "ambient/idle/-"
+      }
+    },
+    {
+      "t": 10,
+      "aiNow": 10,
+      "d": null,
+      "b": 0,
+      "s": {
+        "neil": "ambient/idle/-",
+        "zhang": "act/play_mobile_game/game",
+        "zwhy": "watch/idle/-",
+        "kezi": "ambient/idle/-"
+      }
+    },
+    {
+      "t": 11,
+      "aiNow": 11,
+      "d": null,
+      "b": 0,
+      "s": {
+        "neil": "ambient/idle/-",
+        "zhang": "act/play_mobile_game/game",
+        "zwhy": "watch/idle/-",
+        "kezi": "ambient/idle/-"
+      }
+    },
+    {
+      "t": 12,
+      "aiNow": 12,
+      "d": null,
+      "b": 0,
+      "s": {
+        "neil": "ambient/idle/-",
+        "zhang": "ambient/idle/-",
+        "zwhy": "watch/idle/-",
+        "kezi": "ambient/idle/-"
+      }
+    },
+    {
+      "t": 13,
+      "aiNow": 13,
+      "d": "kezi",
+      "b": 0,
+      "s": {
+        "neil": "ambient/idle/-",
+        "zhang": "ambient/idle/-",
+        "zwhy": "act/sit/rest",
+        "kezi": "act/walk/laps"
+      }
+    },
+    {
+      "t": 14,
+      "aiNow": 14,
+      "d": "kezi",
+      "b": 0,
+      "s": {
+        "neil": "ambient/idle/-",
+        "zhang": "ambient/idle/-",
+        "zwhy": "watch/sit/rest",
+        "kezi": "act/walk/laps"
+      }
+    },
+    {
+      "t": 15,
+      "aiNow": 15,
+      "d": "kezi",
+      "b": 0,
+      "s": {
+        "neil": "ambient/idle/-",
+        "zhang": "ambient/idle/-",
+        "zwhy": "watch/sit/rest",
+        "kezi": "act/walk/laps"
+      }
+    },
+    {
+      "t": 16,
+      "aiNow": 16,
+      "d": "kezi",
+      "b": 0,
+      "s": {
+        "neil": "act/idle/lookAround",
+        "zhang": "ambient/idle/-",
+        "zwhy": "watch/idle/-",
+        "kezi": "act/walk/laps"
+      }
+    },
+    {
+      "t": 17,
+      "aiNow": 17,
+      "d": "kezi",
+      "b": 0,
+      "s": {
+        "neil": "act/idle/lookAround",
+        "zhang": "ambient/idle/-",
+        "zwhy": "watch/idle/-",
+        "kezi": "act/walk/laps"
+      }
+    },
+    {
+      "t": 18,
+      "aiNow": 18,
+      "d": null,
+      "b": 0,
+      "s": {
+        "neil": "ambient/idle/-",
+        "zhang": "ambient/idle/-",
+        "zwhy": "watch/idle/-",
+        "kezi": "ambient/idle/-"
+      }
+    },
+    {
+      "t": 19,
+      "aiNow": 19,
+      "d": null,
+      "b": 0,
+      "s": {
+        "neil": "ambient/idle/-",
+        "zhang": "ambient/idle/-",
+        "zwhy": "watch/idle/-",
+        "kezi": "ambient/idle/-"
+      }
+    },
+    {
+      "t": 20,
+      "aiNow": 20,
+      "d": null,
+      "b": 0,
+      "s": {
+        "neil": "ambient/idle/-",
+        "zhang": "act/idle/doze",
+        "zwhy": "watch/idle/-",
+        "kezi": "ambient/idle/-"
+      }
+    },
+    {
+      "t": 21,
+      "aiNow": 21,
+      "d": null,
+      "b": 0,
+      "s": {
+        "neil": "ambient/idle/-",
+        "zhang": "act/idle/doze",
+        "zwhy": "watch/idle/-",
+        "kezi": "ambient/idle/-"
+      }
+    },
+    {
+      "t": 22,
+      "aiNow": 22,
+      "d": null,
+      "b": 0,
+      "s": {
+        "neil": "ambient/idle/-",
+        "zhang": "ambient/idle/-",
+        "zwhy": "watch/idle/-",
+        "kezi": "ambient/idle/-"
+      }
+    },
+    {
+      "t": 23,
+      "aiNow": 23,
+      "d": null,
+      "b": 0,
+      "s": {
+        "neil": "ambient/idle/-",
+        "zhang": "ambient/idle/-",
+        "zwhy": "watch/idle/-",
+        "kezi": "ambient/idle/-"
+      }
+    },
+    {
+      "t": 24,
+      "aiNow": 24,
+      "d": null,
+      "b": 0,
+      "s": {
+        "neil": "ambient/idle/-",
+        "zhang": "ambient/idle/-",
+        "zwhy": "watch/idle/shakeOff",
+        "kezi": "act/wait/files"
+      }
+    },
+    {
+      "t": 25,
+      "aiNow": 25,
+      "d": null,
+      "b": 0,
+      "s": {
+        "neil": "act/crossover_dribble/dribble",
+        "zhang": "ambient/idle/-",
+        "zwhy": "watch/idle/shakeOff",
+        "kezi": "act/wait/files"
+      }
+    },
+    {
+      "t": 26,
+      "aiNow": 26,
+      "d": null,
+      "b": 0,
+      "s": {
+        "neil": "act/crossover_dribble/dribble",
+        "zhang": "ambient/idle/-",
+        "zwhy": "watch/idle/-",
+        "kezi": "act/wait/files"
+      }
+    },
+    {
+      "t": 27,
+      "aiNow": 27,
+      "d": null,
+      "b": 0,
+      "s": {
+        "neil": "act/crossover_dribble/dribble",
+        "zhang": "ambient/idle/-",
+        "zwhy": "watch/idle/-",
+        "kezi": "ambient/idle/-"
+      }
+    },
+    {
+      "t": 28,
+      "aiNow": 28,
+      "d": null,
+      "b": 0,
+      "s": {
+        "neil": "act/crossover_dribble/dribble",
+        "zhang": "ambient/idle/-",
+        "zwhy": "watch/idle/-",
+        "kezi": "ambient/idle/-"
+      }
+    },
+    {
+      "t": 29,
+      "aiNow": 29,
+      "d": null,
+      "b": 0,
+      "s": {
+        "neil": "act/crossover_dribble/dribble",
+        "zhang": "act/sit/sitStill",
+        "zwhy": "watch/idle/-",
+        "kezi": "ambient/idle/-"
+      }
+    },
+    {
+      "t": 30,
+      "aiNow": 30,
+      "d": null,
+      "b": 0,
+      "s": {
+        "neil": "ambient/idle/-",
+        "zhang": "act/sit/sitStill",
+        "zwhy": "watch/idle/-",
+        "kezi": "ambient/idle/-"
+      }
+    },
+    {
+      "t": 31,
+      "aiNow": 31,
+      "d": null,
+      "b": 0,
+      "s": {
+        "neil": "ambient/idle/-",
+        "zhang": "act/sit/sitStill",
+        "zwhy": "watch/idle/-",
+        "kezi": "ambient/idle/-"
+      }
+    },
+    {
+      "t": 32,
+      "aiNow": 32,
+      "d": "kezi",
+      "b": 0,
+      "s": {
+        "neil": "ambient/idle/-",
+        "zhang": "ambient/idle/-",
+        "zwhy": "watch/idle/-",
+        "kezi": "act/walk/laps"
+      }
+    },
+    {
+      "t": 33,
+      "aiNow": 33,
+      "d": "kezi",
+      "b": 0,
+      "s": {
+        "neil": "ambient/idle/-",
+        "zhang": "ambient/idle/-",
+        "zwhy": "watch/sit/rest",
+        "kezi": "act/walk/laps"
+      }
+    },
+    {
+      "t": 34,
+      "aiNow": 34,
+      "d": "kezi",
+      "b": 1,
+      "s": {
+        "neil": "ambient/idle/-",
+        "zhang": "ambient/idle/-",
+        "zwhy": "watch/sit/rest",
+        "kezi": "act/walk/laps"
+      }
+    },
+    {
+      "t": 35,
+      "aiNow": 35,
+      "d": "kezi",
+      "b": 1,
+      "s": {
+        "neil": "ambient/idle/-",
+        "zhang": "ambient/idle/-",
+        "zwhy": "watch/sit/rest",
+        "kezi": "act/walk/laps"
+      }
+    },
+    {
+      "t": 36,
+      "aiNow": 36,
+      "d": "kezi",
+      "b": 0,
+      "s": {
+        "neil": "ambient/idle/-",
+        "zhang": "ambient/idle/-",
+        "zwhy": "watch/idle/-",
+        "kezi": "act/walk/laps"
+      }
+    },
+    {
+      "t": 37,
+      "aiNow": 37,
+      "d": null,
+      "b": 0,
+      "s": {
+        "neil": "act/idle/lookDoor",
+        "zhang": "ambient/idle/-",
+        "zwhy": "watch/idle/-",
+        "kezi": "ambient/idle/-"
+      }
+    },
+    {
+      "t": 38,
+      "aiNow": 38,
+      "d": null,
+      "b": 0,
+      "s": {
+        "neil": "act/idle/lookDoor",
+        "zhang": "ambient/idle/-",
+        "zwhy": "watch/idle/-",
+        "kezi": "ambient/idle/-"
+      }
+    },
+    {
+      "t": 39,
+      "aiNow": 39,
+      "d": null,
+      "b": 0,
+      "s": {
+        "neil": "ambient/idle/-",
+        "zhang": "act/play_mobile_game/game",
+        "zwhy": "watch/idle/-",
+        "kezi": "ambient/idle/-"
+      }
+    },
+    {
+      "t": 40,
+      "aiNow": 40,
+      "d": null,
+      "b": 0,
+      "s": {
+        "neil": "ambient/idle/-",
+        "zhang": "act/play_mobile_game/game",
+        "zwhy": "watch/idle/-",
+        "kezi": "ambient/idle/-"
+      }
+    },
+    {
+      "t": 41,
+      "aiNow": 41,
+      "d": null,
+      "b": 0,
+      "s": {
+        "neil": "ambient/idle/-",
+        "zhang": "act/play_mobile_game/game",
+        "zwhy": "watch/idle/-",
+        "kezi": "ambient/idle/-"
+      }
+    },
+    {
+      "t": 42,
+      "aiNow": 42,
+      "d": null,
+      "b": 0,
+      "s": {
+        "neil": "ambient/idle/-",
+        "zhang": "act/play_mobile_game/game",
+        "zwhy": "watch/wait/wait",
+        "kezi": "ambient/idle/-"
+      }
+    },
+    {
+      "t": 43,
+      "aiNow": 43,
+      "d": null,
+      "b": 0,
+      "s": {
+        "neil": "ambient/idle/-",
+        "zhang": "act/play_mobile_game/game",
+        "zwhy": "watch/wait/wait",
+        "kezi": "ambient/idle/-"
+      }
+    },
+    {
+      "t": 44,
+      "aiNow": 44,
+      "d": null,
+      "b": 0,
+      "s": {
+        "neil": "ambient/idle/-",
+        "zhang": "ambient/idle/-",
+        "zwhy": "watch/wait/wait",
+        "kezi": "ambient/idle/-"
+      }
+    },
+    {
+      "t": 45,
+      "aiNow": 45,
+      "d": null,
+      "b": 0,
+      "s": {
+        "neil": "ambient/idle/-",
+        "zhang": "ambient/idle/-",
+        "zwhy": "watch/idle/-",
+        "kezi": "act/idle/stampPaper"
+      }
+    },
+    {
+      "t": 46,
+      "aiNow": 46,
+      "d": null,
+      "b": 0,
+      "s": {
+        "neil": "act/crossover_dribble/dribble",
+        "zhang": "ambient/idle/-",
+        "zwhy": "watch/idle/-",
+        "kezi": "act/idle/stampPaper"
+      }
+    },
+    {
+      "t": 47,
+      "aiNow": 47,
+      "d": null,
+      "b": 0,
+      "s": {
+        "neil": "act/crossover_dribble/dribble",
+        "zhang": "ambient/idle/-",
+        "zwhy": "watch/idle/-",
+        "kezi": "ambient/idle/-"
+      }
+    },
+    {
+      "t": 48,
+      "aiNow": 48,
+      "d": null,
+      "b": 0,
+      "s": {
+        "neil": "act/crossover_dribble/dribble",
+        "zhang": "ambient/idle/-",
+        "zwhy": "watch/idle/-",
+        "kezi": "ambient/idle/-"
+      }
+    },
+    {
+      "t": 49,
+      "aiNow": 49,
+      "d": null,
+      "b": 0,
+      "s": {
+        "neil": "act/crossover_dribble/dribble",
+        "zhang": "ambient/idle/-",
+        "zwhy": "watch/idle/-",
+        "kezi": "ambient/idle/-"
+      }
+    },
+    {
+      "t": 50,
+      "aiNow": 50,
+      "d": "zwhy",
+      "b": 0,
+      "s": {
+        "neil": "act/crossover_dribble/dribble",
+        "zhang": "ambient/idle/-",
+        "zwhy": "watch/jump/jump",
+        "kezi": "ambient/idle/-"
+      }
+    },
+    {
+      "t": 51,
+      "aiNow": 51,
+      "d": null,
+      "b": 0,
+      "s": {
+        "neil": "ambient/idle/-",
+        "zhang": "ambient/idle/-",
+        "zwhy": "watch/idle/-",
+        "kezi": "act/wait/files"
+      }
+    },
+    {
+      "t": 52,
+      "aiNow": 52,
+      "d": null,
+      "b": 0,
+      "s": {
+        "neil": "ambient/idle/-",
+        "zhang": "act/standing_relax/armsUp",
+        "zwhy": "watch/idle/-",
+        "kezi": "act/wait/files"
+      }
+    },
+    {
+      "t": 53,
+      "aiNow": 53,
+      "d": null,
+      "b": 0,
+      "s": {
+        "neil": "ambient/idle/-",
+        "zhang": "act/standing_relax/armsUp",
+        "zwhy": "watch/idle/-",
+        "kezi": "ambient/idle/-"
+      }
+    },
+    {
+      "t": 54,
+      "aiNow": 54,
+      "d": null,
+      "b": 0,
+      "s": {
+        "neil": "ambient/idle/-",
+        "zhang": "ambient/idle/-",
+        "zwhy": "watch/idle/-",
+        "kezi": "ambient/idle/-"
+      }
+    },
+    {
+      "t": 55,
+      "aiNow": 55,
+      "d": null,
+      "b": 0,
+      "s": {
+        "neil": "ambient/idle/-",
+        "zhang": "ambient/idle/-",
+        "zwhy": "watch/idle/-",
+        "kezi": "ambient/idle/-"
+      }
+    },
+    {
+      "t": 56,
+      "aiNow": 56,
+      "d": null,
+      "b": 0,
+      "s": {
+        "neil": "ambient/idle/-",
+        "zhang": "ambient/idle/-",
+        "zwhy": "watch/idle/-",
+        "kezi": "ambient/idle/-"
+      }
+    },
+    {
+      "t": 57,
+      "aiNow": 57,
+      "d": null,
+      "b": 0,
+      "s": {
+        "neil": "act/idle/lookAround",
+        "zhang": "ambient/idle/-",
+        "zwhy": "watch/sit/rest",
+        "kezi": "act/wait/salute"
+      }
+    },
+    {
+      "t": 58,
+      "aiNow": 58,
+      "d": null,
+      "b": 1,
+      "s": {
+        "neil": "act/idle/lookAround",
+        "zhang": "ambient/idle/-",
+        "zwhy": "watch/sit/rest",
+        "kezi": "act/wait/salute"
+      }
+    },
+    {
+      "t": 59,
+      "aiNow": 59,
+      "d": null,
+      "b": 1,
+      "s": {
+        "neil": "ambient/idle/-",
+        "zhang": "ambient/idle/-",
+        "zwhy": "watch/sit/rest",
+        "kezi": "act/wait/salute"
+      }
+    },
+    {
+      "t": 60,
+      "aiNow": 60,
+      "d": null,
+      "b": 0,
+      "s": {
+        "neil": "ambient/idle/-",
+        "zhang": "ambient/idle/-",
+        "zwhy": "watch/idle/-",
+        "kezi": "ambient/idle/-"
+      }
+    }
+  ]
+}

@@ -105,6 +105,8 @@ async function runCase({ name, qs, settle = 2600, shot = true, extra = null }) {
         state: c.state(),
         room: c.room(),
         textures: c.textures(),
+        // 深化轮：三档布光（gray / partial / all）与角落点光强度，供 CDP 逐档核对
+        lights: typeof c.lights === 'function' ? c.lights() : null,
         npcai: c.npcai(),
         aiDebug: c.aiDebug(),
         npcs: Object.fromEntries(Object.entries(c.npcs()).map(([k,v]) => [k, {

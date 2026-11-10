@@ -73,11 +73,18 @@ function std(dir, name, tone, { repeat = null, color = '#ffffff', ...extra } = {
     color, roughness: 1, metalness: 0, ...extra,
   });
 }
-/** 只有 albedo 的牌面 / 球面 / 圆锥面。 */
-function basic(dir, name, tone, { color = '#ffffff', ...extra } = {}) {
-  return new THREE.MeshBasicMaterial({
-    map: albedo(dir, name, tone), color, ...extra,
+/**
+ * 只有 albedo 的面。牌面 / 文字牌保持 MeshBasicMaterial（不吃光，保证字可读）；
+ * 立体小道具（球 / 锥桶 / 保温杯 / 印章 / 金属单杠）用 lit:true 走 Standard ——
+ * 仍然只用同一张现成 albedo，不新增任何贴图或材质资源（§5.1「不另做材质」），
+ * 目的只是让它们参与布光、和石头/木头拉开材质层次（深化轮诊断 ③）。
+ */
+function basic(dir, name, tone, { color = '#ffffff', lit = false, ...extra } = {}) {
+  const map = albedo(dir, name, tone);
+  if (lit) return new THREE.MeshStandardMaterial({
+    map, color, roughness: 0.7, metalness: 0, ...extra,
   });
+  return new THREE.MeshBasicMaterial({ map, color, ...extra });
 }
 /** 带 alpha 的透明贴花（起跑线 / 苔藓）。 */
 function decal(file, { external = false, ...extra } = {}) {
@@ -93,59 +100,76 @@ function decal(file, { external = false, ...extra } = {}) {
  * 返回 DECAL：所有牌面、贴花、门面、道具面的灰/彩成对材质。
  */
 export function bindCh1Textures({ G, C }) {
-  const assign = (mat, dir, name, tone, { color = '#ffffff', repeat = null, pbr = true } = {}) => {
+  const assign = (mat, dir, name, tone, {
+    color = '#ffffff', repeat = null, pbr = true, roughness = 1, metalness = 0,
+  } = {}) => {
     mat.map = albedo(dir, name, tone, { repeat });
     if (pbr) {
       mat.normalMap = dataMap(dir, name, tone, 'normal', { repeat });
       mat.roughnessMap = dataMap(dir, name, tone, 'roughness', { repeat });
+      // 深化轮诊断 ①：room.js 的 M() 默认 flatShading:true，three.js 在 FLAT_SHADED
+      // 分支会跳过 USE_NORMALMAP —— 这批贴图的 normal 一张都没生效，表面只剩 albedo
+      // 平涂，正是「纯色填充感」的技术根因。绑定了法线的材质必须关掉 flatShading。
+      mat.flatShading = false;
     }
     mat.color.set(color);
+    mat.roughness = roughness;   // 与 roughnessMap 相乘；按材质族分层
+    mat.metalness = metalness;
     mat.needsUpdate = true;
     return mat;
   };
 
   // 地面：floor_flagstone 无缝平铺，沿用旧版 0.38 的 UV 尺度
   const FLOOR = [0.38, 0.38];
-  assign(G.floor, 'floor', 'floor_flagstone', 'grey', { repeat: FLOOR });
-  assign(G.floorB, 'floor', 'floor_flagstone', 'grey', { repeat: FLOOR, color: '#eceaf2' });
-  assign(C.floor, 'floor', 'floor_flagstone', 'color', { repeat: FLOOR });
-  assign(C.floorB, 'floor', 'floor_flagstone', 'color', { repeat: FLOOR, color: '#e9e2f5' });
+  assign(G.floor, 'floor', 'floor_flagstone', 'grey', { repeat: FLOOR, roughness: 0.94 });
+  assign(G.floorB, 'floor', 'floor_flagstone', 'grey', { repeat: FLOOR, color: '#eceaf2', roughness: 0.94 });
+  assign(C.floor, 'floor', 'floor_flagstone', 'color', { repeat: FLOOR, roughness: 0.9 });
+  // 深化轮诊断 ②：彩版 albedo 本身已带完整紫/青色相与石板明暗，再乘一层紫
+  // (#e9e2f5) 会把对比压平、整间糊成同一片淡紫。这里改成只保留极轻的中性明度差。
+  assign(C.floorB, 'floor', 'floor_flagstone', 'color', { repeat: FLOOR, color: '#f1eff6', roughness: 0.9 });
 
   // 墙面：整圈石砌，灰盒 / 上色各一套
+  // 灰版乘色一个字不改，保证「默认全灰盒」截图与深化前逐像素一致。
   const wallGrey = {
     wall: '#ffffff', wallB: '#f1eff6', wallC: '#ffffff', rim: '#fbf9ff',
     dark: '#dcdae4', white: '#ffffff', cube: '#ffffff', panel: '#e4e2ea',
   };
   for (const [key, tint] of Object.entries(wallGrey)) assign(G[key], 'wall', 'wall_stone', 'grey', { color: tint });
-  const wallColor = { wall: '#ffffff', wallB: '#e9dff4', wallC: '#f4edf9', rim: '#e7dcf1', white: '#f4eef9' };
-  for (const [key, tint] of Object.entries(wallColor)) assign(C[key], 'wall', 'wall_stone', 'color', { color: tint });
+  // 彩版同样只做行间明度差，不再二次乘紫（诊断 ②）。
+  const wallColor = {
+    wall: '#ffffff', wallB: '#f0eef5', wallC: '#ffffff', rim: '#f3f1f7', white: '#ffffff',
+  };
+  for (const [key, tint] of Object.entries(wallColor)) {
+    assign(C[key], 'wall', 'wall_stone', 'color', { color: tint, roughness: 1 });
+  }
 
-  // 木质：摊位 / 小凳 / 货箱共用 stall_wood；工位另用 desk_wood
-  assign(G.wood, 'stall', 'stall_wood', 'grey', { color: '#f0eef4' });
-  assign(G.woodDark, 'stall', 'stall_wood', 'grey', { color: '#d7d5df' });
-  assign(C.wood, 'stall', 'stall_wood', 'color');
-  assign(C.woodDark, 'stall', 'stall_wood', 'color', { color: '#d3c6b2' });
+  // 木质：摊位 / 小凳 / 货箱共用 stall_wood；工位另用 desk_wood。
+  // 木材 roughness 比石头低，暖主光下会有一层柔和高光，与石地/石墙拉开层次（诊断 ③）。
+  assign(G.wood, 'stall', 'stall_wood', 'grey', { color: '#f0eef4', roughness: 0.76 });
+  assign(G.woodDark, 'stall', 'stall_wood', 'grey', { color: '#d7d5df', roughness: 0.76 });
+  assign(C.wood, 'stall', 'stall_wood', 'color', { roughness: 0.72 });
+  assign(C.woodDark, 'stall', 'stall_wood', 'color', { color: '#e3dac9', roughness: 0.72 });
 
   const SIDE = THREE.DoubleSide;
   const D = {
     // 贴图说明 §6：苔藓团块贴花复用序章 moss/moss_patch_1_albedo.png
     moss: decal('', { external: MOSS_ROOT + 'moss_patch_1_albedo.png', opacity: 0.92 }),
 
-    // 老张摊位
-    awningGrey: std('stall', 'awning_stripe', 'grey', { side: SIDE }),
-    awningColor: std('stall', 'awning_stripe', 'color', { side: SIDE }),
-    coverCloth: std('stall', 'cover_cloth', 'grey', { side: SIDE }),
-    crateAGrey: std('stall', 'crate_a', 'grey'), crateAColor: std('stall', 'crate_a', 'color'),
-    crateBGrey: std('stall', 'crate_b', 'grey'), crateBColor: std('stall', 'crate_b', 'color'),
-    crateCGrey: std('stall', 'crate_c', 'grey'), crateCColor: std('stall', 'crate_c', 'color'),
+    // 老张摊位（布料最哑光，木箱居中，仍只用现成贴图）
+    awningGrey: std('stall', 'awning_stripe', 'grey', { side: SIDE, roughness: 0.95 }),
+    awningColor: std('stall', 'awning_stripe', 'color', { side: SIDE, roughness: 0.95 }),
+    coverCloth: std('stall', 'cover_cloth', 'grey', { side: SIDE, roughness: 1 }),
+    crateAGrey: std('stall', 'crate_a', 'grey', { roughness: 0.82 }), crateAColor: std('stall', 'crate_a', 'color', { roughness: 0.82 }),
+    crateBGrey: std('stall', 'crate_b', 'grey', { roughness: 0.82 }), crateBColor: std('stall', 'crate_b', 'color', { roughness: 0.82 }),
+    crateCGrey: std('stall', 'crate_c', 'grey', { roughness: 0.82 }), crateCColor: std('stall', 'crate_c', 'color', { roughness: 0.82 }),
     price: basic('stall', 'price_board', 'grey', { side: SIDE }),
     priceC: basic('stall', 'price_board', 'color', { side: SIDE }),
 
-    // 尼尔篮筐 / 篮球
+    // 尼尔篮筐 / 篮球（球是立体件，改 lit 让它参与布光）
     hoopLabel: basic('hoop', 'backboard', 'grey', { side: SIDE }),
     hoopLabelC: basic('hoop', 'backboard', 'color', { side: SIDE }),
-    ball: basic('hoop', 'basketball', 'grey'),
-    ballC: basic('hoop', 'basketball', 'color'),
+    ball: basic('hoop', 'basketball', 'grey', { lit: true, roughness: 0.78 }),
+    ballC: basic('hoop', 'basketball', 'color', { lit: true, roughness: 0.78 }),
 
     // zwhy 起跑线 / 纪录牌
     startLineGrey: decal('zwhy/start_line_grey_decal.png'),
@@ -153,16 +177,22 @@ export function bindCh1Textures({ G, C }) {
     record: basic('zwhy', 'record_board_dash', 'grey', { side: SIDE }),
     recordC: basic('zwhy', 'record_board_dash', 'color', { side: SIDE }),
 
-    // 稞子哥工位
-    deskGrey: std('kezi', 'desk_wood', 'grey'), deskColor: std('kezi', 'desk_wood', 'color'),
-    thermosGrey: basic('kezi', 'thermos', 'grey'), thermosColor: basic('kezi', 'thermos', 'color'),
+    // 稞子哥工位：桌面木 / 保温杯 / 印章 / 金属单杠 / 锥桶是立体件，走 lit 参与布光；
+    // 证件、挂绳、文件、指示牌是文字/平面牌，继续 basic 保证可读。
+    deskGrey: std('kezi', 'desk_wood', 'grey', { roughness: 0.74 }),
+    deskColor: std('kezi', 'desk_wood', 'color', { roughness: 0.7 }),
+    thermosGrey: basic('kezi', 'thermos', 'grey', { lit: true, roughness: 0.42, metalness: 0.5 }),
+    thermosColor: basic('kezi', 'thermos', 'color', { lit: true, roughness: 0.42, metalness: 0.5 }),
     badgeGrey: basic('kezi', 'badge', 'grey', { side: SIDE }), badgeColor: basic('kezi', 'badge', 'color', { side: SIDE }),
     lanyardGrey: basic('kezi', 'lanyard', 'grey'), lanyardColor: basic('kezi', 'lanyard', 'color'),
     fileSideGrey: basic('kezi', 'file_stack_side', 'grey'), fileSideColor: basic('kezi', 'file_stack_side', 'color'),
     fileTopGrey: basic('kezi', 'file_stack_top', 'grey'), fileTopColor: basic('kezi', 'file_stack_top', 'color'),
-    stampGrey: basic('kezi', 'stamp', 'grey'), stampColor: basic('kezi', 'stamp', 'color'),
-    metalGrey: basic('kezi', 'pullup_bar_metal', 'grey'), metalColor: basic('kezi', 'pullup_bar_metal', 'color'),
-    coneGrey: basic('kezi', 'cone', 'grey'), coneColor: basic('kezi', 'cone', 'color'),
+    stampGrey: basic('kezi', 'stamp', 'grey', { lit: true, roughness: 0.66 }),
+    stampColor: basic('kezi', 'stamp', 'color', { lit: true, roughness: 0.66 }),
+    metalGrey: basic('kezi', 'pullup_bar_metal', 'grey', { lit: true, roughness: 0.4, metalness: 0.55 }),
+    metalColor: basic('kezi', 'pullup_bar_metal', 'color', { lit: true, roughness: 0.4, metalness: 0.55 }),
+    coneGrey: basic('kezi', 'cone', 'grey', { lit: true, roughness: 0.72 }),
+    coneColor: basic('kezi', 'cone', 'color', { lit: true, roughness: 0.72 }),
     signPauseGrey: basic('kezi', 'sign_pause', 'grey', { side: SIDE }),
     signPauseColor: basic('kezi', 'sign_pause', 'color', { side: SIDE }),
     signOpenGrey: basic('kezi', 'sign_open', 'grey', { side: SIDE }),
@@ -171,11 +201,14 @@ export function bindCh1Textures({ G, C }) {
     // 右后方门框：默认暗空灰面（不发光）；?tint=all 才换发光新门
     doorEmpty: basic('door', 'door_empty', 'grey', { side: SIDE }),
   };
+  // 深化轮诊断 ⑤：原来 toneMapped:false + emissiveIntensity 1.35 让门面直接过曝成
+  // 一整块纯白青色，丢掉了贴图里的渐变。改回参与 ACES 色调映射，保留从上到下的
+  // 亮度层次；实际「亮起来」交给 main.js 新增的门青点光照亮周围墙地面。
   D.doorLit = new THREE.MeshStandardMaterial({
     map: albedo('door', 'door_lit', 'color'),
     emissiveMap: read('door/door_lit_color_emissive.png', { srgb: true }),
-    emissive: '#ffffff', emissiveIntensity: 1.35, color: '#ffffff',
-    roughness: 1, metalness: 0, side: SIDE, toneMapped: false,
+    emissive: '#ffffff', emissiveIntensity: 1.0, color: '#ffffff',
+    roughness: 0.6, metalness: 0.05, side: SIDE, toneMapped: true,
   });
   return D;
 }

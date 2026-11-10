@@ -30,6 +30,18 @@ export const NEIL_BOSS = {                      // 1-3 后尼尔移向 Boss 入�
   B: { x: 5.55, z: -4.75 },                    // B 版挡在入口正前方
 };
 
+// 深化轮：局部上色的「角落中心」，取 NPC 站位与该角落主要道具之间。
+// room.js 用它给地面石板 / 墙段归属颜色，main.js 用它摆局部补光；单点定义防漂移。
+export const CORNER_CENTERS = {
+  // 键必须跟 TINT_KEYS / room.js 的 extras 一致（都是 `niel`），
+  // 而不是 NPC id `neil`（SPOTS / CORNER_OF 用的是后者）。
+  niel:  { x: 0.0, z: -6.4 },
+  zhang: { x: -5.4, z: -3.9 },
+  zwhy:  { x: -7.0, z: 1.4 },
+  kezi:  { x: 6.6, z: 0.4 },
+};
+export const CORNER_KEYS = Object.keys(CORNER_CENTERS);
+
 // §3.4 场景道具坐标。全部贴墙 / 在本人活动圈内，默认灰盒。
 export const PROPS = {
   hoop:      { x: -1.95, z: -9.55, y: 3.65 },  // 后墙，尼尔左侧、头顶往上，不压气泡

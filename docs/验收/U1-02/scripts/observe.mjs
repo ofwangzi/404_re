@@ -160,6 +160,17 @@ try {
     bigOwnerSamples: [...new Set(bigOwners)],
     bubblesMax: Math.max(...samples.map((x) => x.bubbles)),
     aiNowRange: [samples[0].aiNow, samples.at(-1).aiNow],
+    // 深化轮：转头平滑 / NPC 互看 / 久留反应的运行时证据（不改变 §3.6 判定）
+    deepening: {
+      lingerFiredTotal: samples.at(-1)?.debug?.lingerFired ?? null,
+      socialCountMax: Math.max(...samples.map((x) => x.debug?.socialCount ?? 0)),
+      socialSamples: samples.filter((x) => (x.debug?.socialCount ?? 0) > 0).length,
+      lookYawActiveSamples: samples.filter((x) => ids.some((id) => Math.abs(x.states[id]?.lookYaw ?? 0) > 0.05)).length,
+      lingeringSamples: samples.filter((x) => ids.some((id) => x.states[id]?.lingering)).length,
+      lookYawRange: Object.fromEntries(ids.map((id) => [
+        id, [Math.min(...samples.map((x) => x.states[id]?.lookYaw ?? 0)), Math.max(...samples.map((x) => x.states[id]?.lookYaw ?? 0))],
+      ])),
+    },
     samples: samples.map((x) => ({ t: x.t, aiNow: x.aiNow, d: x.debug.bigOwner, b: x.bubbles, s: Object.fromEntries(ids.map((id) => [id, `${x.states[id].mode}/${x.states[id].clip}/${x.states[id].act || '-'}`])) })),
   };
   fs.writeFileSync(path.join(OUT, '60秒连续观察.json'), JSON.stringify(report, null, 2));

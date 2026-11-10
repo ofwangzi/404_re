@@ -3,7 +3,9 @@ import {
   rbox, rubble, stone, extrude, roundedPoly, clipPoly, frame, cyl, mesh, smooth, tube,
 } from '../room/shapes.js';
 import { rng } from '../room/helpers.js';
-import { R, SPAWN, SPOTS, STALL, STOOL, PROPS, CORRIDOR_HALF, corridorDistance } from './layout.js';
+import {
+  R, SPAWN, SPOTS, STALL, STOOL, PROPS, CORRIDOR_HALF, corridorDistance, CORNER_CENTERS,
+} from './layout.js';
 import { bindCh1Textures, composeRecord, texturesReady } from './textures.js';
 
 // U1-01 场景 + U1-02 §5.1「先修房间」/ §3.4「场景道具」。
@@ -51,6 +53,23 @@ const P = (r, a, y = 0) => {
   return new THREE.Vector3(Math.sin(t) * r, y, -Math.cos(t) * r);
 };
 const faceCenter = (o) => { o.rotation.y = Math.atan2(-o.position.x, -o.position.z); return o; };
+
+// ── 深化轮：局部上色的「颜色归属」──────────────────────────────────────
+// 以前 ?tint=niel 只是在地上贴 13 个硬边紫色八边形（groundPatch），跟周围灰石板
+// 没有任何过渡，看起来像泼了一块颜料。现在改成：把贴近该角落的地面石板 / 墙段
+// 直接切成现成 color 版贴图（灰彩成对，贴图说明 §0.1），颜色由石板缝隙自然收边。
+// 中心取「NPC 站位 + 该角落主要道具」之间，让摊位 / 纪录牌 / 工位那一片一起上色
+// （坐标单点定义在 layout.js 的 CORNER_CENTERS，灯光也用它）。
+const CORNER_FLOOR_R = 4.2;   // 地面石板上色半径
+const CORNER_WALL_R = 7.2;    // 墙段更靠外，半径放大才能覆盖到贴墙道具
+function cornerAt(x, z, radius) {
+  let best = null, bd = radius;
+  for (const [k, p] of Object.entries(CORNER_CENTERS)) {
+    const d = Math.hypot(x - p.x, z - p.z);
+    if (d < bd) { bd = d; best = k; }
+  }
+  return best;
+}
 
 // ── 贴图绑定（729b788 / U1-02 §5.1：只用现成贴图分层，不另做材质）──────
 // 旧版的程序化 CanvasTexture 白模、文字牌、篮球纹理、AI 贴图覆盖全部撤掉。
@@ -413,23 +432,22 @@ function makeVine(x, y, z) {
   }
   return g;
 }
+// 深化轮诊断 ⑥：原来的 13 片硬边紫色八边形跟灰石板毫无过渡，像贴上去的色块。
+// 现在地面变色交给石板本身（见 cornerAt / slab 的 key），这里只用现成苔藓贴花做
+// 软边界过渡：越靠外越小越淡。仍是复用序章 moss 贴图（贴图说明 §6），不新增资源。
 function groundPatch(cx, cz, seed) {
   const g = new THREE.Group();
   const r = rng(seed);
-  for (let i = 0; i < 13; i++) {
-    const a = r() * Math.PI * 2, d = Math.sqrt(r()) * 1.85;
-    const rad = 0.72 + r() * 0.82;
-    const patch = new THREE.Mesh(new THREE.CircleGeometry(rad, 8), i % 3 ? C.floorB : C.floor);
-    patch.rotation.x = -Math.PI / 2; patch.rotation.z = r() * 3;
-    patch.position.set(cx + Math.cos(a) * d, 0.012 + i * 0.0008, cz + Math.sin(a) * d);
-    patch.receiveShadow = true; g.add(patch);
-  }
-  for (let i = 0; i < 7; i++) {
-    const a = r() * Math.PI * 2, d = 1.7 + r() * 0.85;
-    const moss = new THREE.Mesh(new THREE.CircleGeometry(0.2 + r() * 0.34, 7), DECAL.moss);
+  for (let i = 0; i < 14; i++) {
+    const a = r() * Math.PI * 2, d = Math.sqrt(r()) * 3.1;
+    const fall = Math.max(0, 1 - d / 3.6);
+    const rad = (0.28 + r() * 0.42) * (0.55 + fall * 0.7);
+    const mat = DECAL.moss.clone();
+    mat.opacity = 0.3 + fall * 0.4;
+    const moss = new THREE.Mesh(new THREE.CircleGeometry(rad, 9), mat);
     moss.rotation.x = -Math.PI / 2; moss.rotation.z = r() * 3;
-    moss.position.set(cx + Math.cos(a) * d, 0.03, cz + Math.sin(a) * d);
-    g.add(moss);
+    moss.position.set(cx + Math.cos(a) * d, 0.028 + i * 0.0006, cz + Math.sin(a) * d);
+    moss.receiveShadow = true; g.add(moss);
   }
   return g;
 }
@@ -456,7 +474,10 @@ function makeDoor() {
   const ring = frame(2.15, 4.25, 0.23, 0.42, 0.18, PLAIN.color, 0.05);
   ring.position.y = 2.15; newDoor.add(ring);
   const halo = glowSprite('#9fe8ff', 4.2, 0.28); halo.position.set(0, 2.1, 0.55); newDoor.add(halo);
-  const pl = new THREE.PointLight('#bff0ff', 3.2, 8, 2); pl.position.set(0, 2.1, 0.8); newDoor.add(pl);
+  // 深化轮诊断 ⑤：原来 intensity 3.2 / distance 8 / decay 2 太弱，门只是自己亮，
+  // 周围墙地面没有青色回光。放大到能真正照亮门口一片（灯挂在 newDoor 组内，
+  // setCh2(all) 时随新门一起显示，默认灰盒状态完全不存在这盏灯）。
+  const pl = new THREE.PointLight('#8fe4ff', 16, 13, 1.6); pl.position.set(0, 2.1, 1.1); newDoor.add(pl);
   g.add(newDoor);
   return { group: g, setCh2(on) { newDoor.visible = on; greyFrame.visible = !on; } };
 }
@@ -503,7 +524,9 @@ export function buildCh1Room() {
     o.geometry.rotateX(-Math.PI / 2);
     o.position.set(c.x, -0.2 + (r() - 0.5) * 0.05, c.y);
     o.castShadow = false; o.receiveShadow = true;
-    reg(o, gm, cm);
+    // 局部上色：这块石板归哪个角落就只跟着那个角落切 color 版；
+    // 不在任何角落半径内的石板保持 key=null，只有 ?tint=all 才整间变色。
+    reg(o, gm, cm, cornerAt(c.x, c.y, CORNER_FLOOR_R));
     return o;
   };
   cells.forEach((poly) => {
@@ -569,16 +592,20 @@ export function buildCh1Room() {
     const gm = r() < 0.32 ? G.wallB : G.wall;
     const b = rbox(w, h, 1.02, gm, p.x, h / 2, p.z, 0.09);
     b.rotation.y = -deg(a) + (r() - 0.5) * 0.03;
-    reg(b, gm, r() < 0.4 ? C.wallB : C.wall); group.add(b);
+    // 墙段按方位归到最近的角落：?tint=zhang 时左后那一片石墙跟着摊位一起上色，
+    // 而不是整间房换光（诊断 ⑩）。
+    const ck = cornerAt(p.x, p.z, CORNER_WALL_R);
+    reg(b, gm, r() < 0.4 ? C.wallB : C.wall, ck); group.add(b);
     if (r() < 0.55) {
       const cap = rbox(w * 1.04, 0.28, 1.1, G.wallC, p.x, h + 0.09, p.z, 0.08);
-      cap.rotation.y = b.rotation.y; reg(cap, G.wallC, C.wallC); group.add(cap);
+      cap.rotation.y = b.rotation.y; reg(cap, G.wallC, C.wallC, ck); group.add(cap);
     }
   }
+  const backKey = cornerAt(0, -(R + 0.16), CORNER_WALL_R); // 中央高背板归尼尔区
   const back = rbox(3.7, 5.25, 0.92, G.wall, 0, 2.62, -(R + 0.16), 0.16);
-  reg(back, G.wall, C.wall); group.add(back);
+  reg(back, G.wall, C.wall, backKey); group.add(back);
   const backCap = rbox(3.82, 0.16, 0.98, G.wall, 0, 5.28, -(R + 0.16), 0.07);
-  reg(backCap, G.wall, C.wall); group.add(backCap);
+  reg(backCap, G.wall, C.wall, backKey); group.add(backCap);
 
   // 墙面小方块像素群：灰盒也保留（浅灰），上色后变彩色点缀
   const pixGroups = [
@@ -593,7 +620,8 @@ export function buildCh1Room() {
       const gm = gi === 1 ? G.wallC : G.panel;
       const q = rbox(0.31, 0.31, 0.08, gm, p.x, p.y, p.z, 0.02);
       q.rotation.y = -deg(a);
-      reg(q, gm, ACCENTS[(gi + ci) % ACCENTS.length]); group.add(q);
+      reg(q, gm, ACCENTS[(gi + ci) % ACCENTS.length], cornerAt(p.x, p.z, CORNER_WALL_R));
+      group.add(q);
     });
   });
   // 棋盘格贴片 / 海报 / 吊灯 / 街机 / 长椅：贴图说明 §7 明确「不做」，全部撤掉。
@@ -623,7 +651,7 @@ export function buildCh1Room() {
   colliders.push({ x: -2.6, z: -6.5, r: 1.05, name: '石墩' });
 
   // ── §3.4 四角道具：默认全部灰，按角落 key 一起上色 ──
-  const cornerSpot = { niel: SPOTS.neil, zhang: SPOTS.zhang, zwhy: SPOTS.zwhy, kezi: SPOTS.kezi };
+  // 角落中心统一取 layout.js 的 CORNER_CENTERS（石板 / 墙段 / 苔藓 / 补光共用）
   const extras = { niel: new THREE.Group(), zhang: new THREE.Group(), zwhy: new THREE.Group(), kezi: new THREE.Group() };
   const patches = {};
   const propHandles = {};
@@ -678,7 +706,7 @@ export function buildCh1Room() {
   extras.kezi.add(plant(SPOTS.kezi.x + 1.0, SPOTS.kezi.z + 2.3, { scale: 0.8 }));
   for (const k of Object.keys(extras)) {
     extras[k].visible = false; group.add(extras[k]);
-    patches[k] = groundPatch(cornerSpot[k].x, cornerSpot[k].z, 71 + k.length * 13);
+    patches[k] = groundPatch(CORNER_CENTERS[k].x, CORNER_CENTERS[k].z, 71 + k.length * 13);
     patches[k].visible = false; group.add(patches[k]);
   }
   // 整间上色才有的全局苔藓（沿外圈 / 墙根，中央留白）

@@ -28,11 +28,16 @@ export const BEHAVIORS = {
       A({ id: 'shot', clip: 'basketball_shot', weight: 1, dur: [1.8, 2.4], big: false, ball: true, bubbles: ['B2'], procAfter: 'ballReturn' }),
       A({ id: 'lookDoor', clip: 'idle', weight: 2, dur: [1.4, 1.8], big: false, facing: 'door', bubbles: ['B3'] }),
       A({ id: 'shift', clip: 'walk', weight: 1, dur: [1.6, 2.4], big: true, move: 'shift' }),
+      // 深化轮：扩充待机行为库，让 60 秒里不总是「运球 / 看门 / 挪一步」三件套
+      A({ id: 'lookAround', clip: 'idle', weight: 2, dur: [1.6, 2.2], big: false, proc: 'lookAround' }),
+      A({ id: 'pace', clip: 'run', weight: 1, dur: [1.4, 2.0], big: true, move: 'shift' }),
     ],
     boss: [
       A({ id: 'dribble', clip: 'crossover_dribble', weight: 5, dur: [4, 6], big: false, ball: true, bubbles: ['B4'] }),
       A({ id: 'lookBoss', clip: 'idle', weight: 2, dur: [1.5, 2.0], big: false, facing: 'boss', bubbles: ['B4'] }),
       A({ id: 'shift', clip: 'walk', weight: 2, dur: [1.6, 2.4], big: true, move: 'shift' }),
+      A({ id: 'lookAround', clip: 'idle', weight: 2, dur: [1.6, 2.2], big: false, proc: 'lookAround' }),
+      A({ id: 'pace', clip: 'run', weight: 1, dur: [1.4, 2.0], big: true, move: 'shift' }),
     ],
   },
   zhang: {
@@ -41,12 +46,16 @@ export const BEHAVIORS = {
       A({ id: 'turn', clip: 'turn', weight: 1, dur: [1.2, 1.6], big: false }),
       A({ id: 'doze', clip: 'idle', weight: 2, dur: [2, 3], big: false, proc: 'nod', bubbles: ['Z2'] }),
       A({ id: 'straighten', clip: 'wait', weight: 2, dur: [2, 3], big: false, proc: 'stretch' }),
+      A({ id: 'armsUp', clip: 'standing_relax', weight: 2, dur: [2, 3], big: false, proc: 'stretch' }),
+      A({ id: 'sitStill', clip: 'sit', weight: 2, dur: [2.4, 3.6], big: false, proc: 'nod' }),
     ],
     open: [
       A({ id: 'stock', clip: 'turn', weight: 4, dur: [1.8, 2.6], big: true, move: 'stock', bubbles: ['Z4'] }),
       A({ id: 'fold', clip: 'fold_arms', weight: 3, dur: [2.5, 4], big: false, bubbles: ['Z3', 'Z5'] }),
       A({ id: 'game', clip: 'play_mobile_game', weight: 2, dur: [3, 5], big: false, interruptOnNear: true, bubbles: ['Z5'] }),
       A({ id: 'rest', clip: 'idle', weight: 2, dur: [1.8, 2.6], big: false, proc: 'shake' }),
+      A({ id: 'armsUp', clip: 'standing_relax', weight: 2, dur: [2, 3], big: false, proc: 'stretch' }),
+      A({ id: 'pace', clip: 'walk', weight: 1, dur: [1.8, 2.6], big: true, move: 'stock' }),
       A({ id: 'greet', clip: 'standing_relax', weight: 0, dur: [1.6, 1.6], trigger: 'enter6', cooldown: 15, icon: 'dollar' }),
     ],
   },
@@ -56,6 +65,7 @@ export const BEHAVIORS = {
       A({ id: 'jump', clip: 'jump', weight: 2, dur: [1.1, 1.6], big: true }),
       A({ id: 'rest', clip: 'sit', weight: 2, dur: [2.2, 3.4], big: false, bubbles: ['W2'] }),
       A({ id: 'shakeOff', clip: 'idle', weight: 2, dur: [1.8, 2.6], big: false, proc: 'shake' }),
+      A({ id: 'pace', clip: 'walk', weight: 2, dur: [1.8, 2.6], big: true, move: 'shift' }),
       // U1-02 §2.3：玩家进 3.4m 先转身背对 1 秒，按 E 才转回来
       A({ id: 'ignore', clip: 'wait', weight: 0, dur: [1.0, 1.0], trigger: 'enter34', cooldown: 6, facing: 'away', icon: 'bang' }),
     ],
@@ -64,6 +74,7 @@ export const BEHAVIORS = {
       A({ id: 'jump', clip: 'jump', weight: 2, dur: [1.1, 1.6], big: true }),
       A({ id: 'lineUp', clip: 'wait', weight: 3, dur: [2, 3.2], big: false, bubbles: ['W3'] }),
       A({ id: 'stretch', clip: 'idle', weight: 2, dur: [2, 3], big: false, proc: 'stretch' }),
+      A({ id: 'pace', clip: 'walk', weight: 2, dur: [1.8, 2.6], big: true, move: 'shift' }),
       A({ id: 'mirrorJump', clip: 'jump', weight: 0, dur: [1.0, 1.0], trigger: 'heroJump', cooldown: 3, big: false, bubbles: ['W5'] }),
     ],
   },
@@ -72,12 +83,16 @@ export const BEHAVIORS = {
       A({ id: 'laps', clip: 'walk', weight: 4, dur: [5, 8], big: true, move: 'cones', speed: 1.6, facing: 'laps', bubbles: ['K2'] }),
       A({ id: 'files', clip: 'wait', weight: 3, dur: [2.5, 4], big: false, facing: 'desk', bubbles: ['K1'] }),
       A({ id: 'check', clip: 'idle', weight: 2, dur: [2, 3], big: false, proc: 'nod', bubbles: ['K1'] }),
+      A({ id: 'salute', clip: 'wait', weight: 2, dur: [1.8, 2.6], big: false, proc: 'nod' }),
+      A({ id: 'stampPaper', clip: 'idle', weight: 2, dur: [1.8, 2.6], big: false, proc: 'slapTable' }),
       A({ id: 'official', clip: 'wait', weight: 0, dur: [1.2, 1.2], trigger: 'enter34', cooldown: 8, icon: 'dots' }),
     ],
     open: [
       A({ id: 'laps', clip: 'walk', weight: 3, dur: [5, 8], big: true, move: 'cones', speed: 1.6, bubbles: ['K5'] }),
       A({ id: 'files', clip: 'wait', weight: 2, dur: [2.5, 4], big: false, facing: 'desk', bubbles: ['K3', 'K4'] }),
       A({ id: 'check', clip: 'idle', weight: 3, dur: [2, 3], big: false, proc: 'nod', bubbles: ['K3'] }),
+      A({ id: 'salute', clip: 'wait', weight: 2, dur: [1.8, 2.6], big: false, proc: 'nod' }),
+      A({ id: 'stampPaper', clip: 'idle', weight: 2, dur: [1.8, 2.6], big: false, proc: 'slapTable' }),
       A({ id: 'greet', clip: 'wait', weight: 0, dur: [1.4, 1.4], trigger: 'enter6', cooldown: 15, move: 'backToDesk', icon: 'bang' }),
     ],
   },
@@ -91,6 +106,8 @@ export const BUBBLE_LINES = {
   W1: '啧。', W2: '这手速也敢来？', W3: '纪录还是我的。', W4: '来不来？', W5: '跳得挺高嘛。',
   K1: '还没到办理时间。', K2: '……今天才走了八千步。',
   K3: '材料带齐了吗？', K4: '锁着的先登记，别硬撬。', K5: '巡查完毕，一切正常。',
+  // 深化轮：玩家久留反应短句（编号接台词稿，一次性、带冷却）
+  L1: '……还站着？', L2: '看够了没，随便看。', L3: '盯着我干嘛。', L4: '要办什么，说。',
 };
 // 表情气泡（无字）；与短句共用一个气泡框，图形由程序画。
 export const BUBBLE_ICONS = {
@@ -119,14 +136,23 @@ export const REACTIONS = {
     zwhy: { id: 'zwhy', proc: 'fist', dur: 1.0 },
     kezi: { id: 'kezi', proc: 'stretch', dur: 1.0 },
   },
+  // 深化轮：玩家在同一个 NPC 的 6m 内久留时的一次性反应。
+  // 刻意不 breakAct —— 只叠加转头 / 程序姿态 / 一句气泡，不打断当前 act，
+  // 因此不会干扰 §3.6「60 秒每人 ≥3 种待机行为」的抽样统计。
+  linger: {
+    neil:  { proc: 'lookAround', dur: 1.4, bubble: 'L1' },
+    zhang: { proc: 'stretch',    dur: 1.4, bubble: 'L2' },
+    zwhy:  { proc: 'shake',      dur: 1.2, bubble: 'L3' },
+    kezi:  { proc: 'nod',        dur: 1.2, bubble: 'L4' },
+  },
 };
 
-// 调度常量（§2.1 / §2.2 / §2.5 / §1）
+// 调度常量（§2.1 / §2.2 / §2.5 / §1）+ 深化轮新增的表现参数
 export const AI = {
   actGap: [4, 8],       // 同一 NPC 两次 act 间隔
   bigOnlyOne: true,     // 同一时刻最多一个大动作
   walkSpeed: 1.2,       // 位移速度 m/s
-  crossFade: 0.2,       // 打断 / 进 talk 的交叉淡入
+  crossFade: 0.32,      // 打断 / 进 talk 的交叉淡入（深化轮 0.2→0.32，过渡更柔和）
   turnTime: 0.4,        // engage 整个人转向玩家
   watchLeave: 2.0,      // 离开 6m 后 2 秒退回 ambient
   bubbleMs: 2000,       // 气泡显示 2 秒
@@ -135,6 +161,15 @@ export const AI = {
   headMax: 60,          // 头最多转 60 度，超出部分转上身
   breathAmp: 0.01,      // 呼吸：上身缩放约 1%
   breathPeriod: [3, 4],
+
+  // ── 深化轮：更自然的过渡 / 互看 / 避让 / 久留 ──
+  breakGrace: 0.55,     // act 剩余不足 0.55s 时改用正常收尾，不硬切（避免抽搐）
+  lookEase: 4.0,        // 转头插值速度（1/s），watch 离开时头不再瞬间弹回
+  socialRadius: [2.5, 9], // 互看生效的 NPC 间距区间
+  socialRate: 0.9,      // 每秒尝试让附近 NPC 互看的频率
+  avoidRadius: 0.95,    // 位移时的局部排斥半径（不做寻路，只沿切向推开）
+  lingerTime: 18,       // 玩家在 6m 内累计停留多久触发久留反应
+  lingerCd: 26,         // 久留反应冷却
 };
 
 // 从一套行为里按权重抽一条（weight=0 的触发型不参与）

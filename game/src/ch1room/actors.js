@@ -163,6 +163,13 @@ function makePose(n) {
       // 1-3 回房：稞子哥停下健步走、回到工位前（位移由 makePath('backToDesk') 完成）
       case 'backToDesk': rot(bones.spine2, 'x', 0.16 * s); rot(bones.head, 'x', -0.14 * s); break;
       case 'lookAtDoor': rot(bones.head, 'y', 0.3 * s); break;
+      // 深化轮：左右张望（尼尔待机 / 玩家久留时的「注意到你了」）
+      case 'lookAround': {
+        const w = Math.sin(procT * Math.PI * 2) * s;
+        rot(bones.head, 'y', 0.46 * w);
+        rot(bones.spine2, 'y', 0.14 * w);
+        break;
+      }
       default: break;
     }
     // 坐姿时整体下沉一点点，避免悬在凳面上

@@ -15,7 +15,7 @@ import { createCh1Ui } from './ui.js';
 import { createNpcAI } from './npcAI.js';
 import {
   SPAWN, SPOTS, STAGES, BOUND_R, HERO_R, CAM, MOVE, INTERACT_R, WATCH_R,
-  NPCS, TINT_ALIASES,
+  NPCS, TINT_ALIASES, CORNER_CENTERS, CORNER_KEYS,
 } from './layout.js';
 import { OPENING, DOOR_EMPTY, DOOR_CH2, NEIL, ZHANG, ZWHY, KEZI } from './lines.js';
 import { makeHero, HERO_FILL } from '../room/hero.js';
@@ -78,24 +78,70 @@ export function startCh1Room() {
   camera.lookAt(target);
 
   // 参考图是「低多边形 + 平涂卡通光，但有明确明暗面与落地软阴影」。
-  const hemi = new THREE.HemisphereLight('#F4F1F8', '#8E8A9E', 1.25); scene.add(hemi);
-  const key = new THREE.DirectionalLight('#FFF4E8', 2.0);
+  // 初始值即灰盒档，与 U1-02 验收版逐值一致（applyLighting 启动时会再设一次）。
+  const hemi = new THREE.HemisphereLight('#F4F1F8', '#8E8A9E', 1.02); scene.add(hemi);
+  const key = new THREE.DirectionalLight('#FFF4E8', 2.15);
   key.position.set(-16, 22, 14); key.castShadow = true;
   key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0004; key.shadow.radius = 3;
   Object.assign(key.shadow.camera, { left: -16, right: 16, top: 16, bottom: -16, far: 60 });
   key.target.position.set(0, 0, 0); scene.add(key, key.target);
-  const fill = new THREE.DirectionalLight('#EDE9FF', 0.42); fill.position.set(12, 10, -14); scene.add(fill);
+  const fill = new THREE.DirectionalLight('#EDE9FF', 0.3); fill.position.set(12, 10, -14); scene.add(fill);
 
-  // 灰盒 / 上色两套灯光：上色后主光偏暖、地面反射偏紫、补光更弱。
+  // 深化轮：冷色轮廓补光。原来只有一盏暖 fill，彩版整间紫墙紫地会糊在一起，
+  // 从右后方补一层冷蓝把边缘剥出来，形成明确的冷暖对比。
+  const rim = new THREE.DirectionalLight('#9FB4FF', 0); rim.position.set(9, 7, -16); scene.add(rim);
+  // 局部上色时「那个角落有一束暖光回来」；all 时四盏压低，只做局部暖点。
+  const cornerLights = {};
+  for (const k of CORNER_KEYS) {
+    const p = CORNER_CENTERS[k];
+    const l = new THREE.PointLight('#FFD7A0', 0, 6.8, 1.8);
+    l.position.set(p.x, 2.6, p.z);
+    l.visible = false;
+    scene.add(l); cornerLights[k] = l;
+  }
+
+  // 深化轮诊断 ④ / ⑩：原来只有「有/无上色」两档，且局部与整间共用同一套
+  // 提亮+微暖，等于把灰盒曝光整体拉高，局部上色反而失去叙事。改成三档：
+  //   gray    逐值沿用验收版，默认全灰盒画面一张不改
+  //   partial 全局仍灰盒档，只给上色角落开暖点光（颜色是「局部回来」的）
+  //   all     压低环境光、加冷暖分离、曝光不再冲高，门青点光由 room.js 新门组带出
   function applyLighting(tint) {
-    const colored = tint.all || tint.corners.size > 0;
-    hemi.color.set(colored ? '#FFF4E6' : '#F4F1F8');
-    hemi.groundColor.set(colored ? '#6B5A8C' : '#8E8A9E');
-    hemi.intensity = colored ? 0.92 : 1.02;
-    key.color.set(colored ? '#FFE6C4' : '#FFF4E8');
-    key.intensity = colored ? 2.25 : 2.15;
-    fill.intensity = colored ? 0.24 : 0.3;
-    renderer.toneMappingExposure = colored ? 1.16 : 1.06;
+    const all = !!tint.all;
+    const partial = !all && tint.corners.size > 0;
+
+    if (!all && !partial) {
+      hemi.color.set('#F4F1F8'); hemi.groundColor.set('#8E8A9E'); hemi.intensity = 1.02;
+      key.color.set('#FFF4E8'); key.intensity = 2.15;
+      fill.color.set('#EDE9FF'); fill.intensity = 0.3;
+      rim.intensity = 0;
+      renderer.toneMappingExposure = 1.06;
+      CORNER_KEYS.forEach((k) => { cornerLights[k].visible = false; cornerLights[k].intensity = 0; });
+      return { level: 'gray' };
+    }
+
+    if (all) {
+      hemi.color.set('#FFF0DC'); hemi.groundColor.set('#5B4B7E'); hemi.intensity = 0.72;
+      key.color.set('#FFD6A2'); key.intensity = 2.75;
+      fill.color.set('#C9C0FF'); fill.intensity = 0.34;
+      rim.color.set('#9FB4FF'); rim.intensity = 0.62;
+      renderer.toneMappingExposure = 1.02;  // 原来 1.16 把紫石面冲成一片淡紫
+      CORNER_KEYS.forEach((k) => {
+        const l = cornerLights[k]; l.visible = true; l.intensity = 2.2; l.distance = 7;
+      });
+      return { level: 'all' };
+    }
+
+    // 局部上色：全局光与灰盒一致，只有对应角落亮起一束暖光
+    hemi.color.set('#F4F1F8'); hemi.groundColor.set('#8E8A9E'); hemi.intensity = 1.02;
+    key.color.set('#FFF4E8'); key.intensity = 2.15;
+    fill.color.set('#EDE9FF'); fill.intensity = 0.3;
+    rim.intensity = 0.16;
+    renderer.toneMappingExposure = 1.06;
+    CORNER_KEYS.forEach((k) => {
+      const on = tint.corners.has(k);
+      const l = cornerLights[k]; l.visible = on; l.intensity = on ? 9 : 0; l.distance = 6.8;
+    });
+    return { level: 'partial', corners: [...tint.corners] };
   }
 
   // ── 房间（729b788：只用现成贴图分层；灰盒 / 上色开关）──
@@ -477,6 +523,15 @@ export function startCh1Room() {
     tint: () => room.tint,
     textures: () => room.textures,
     texturesReady: room.texturesReady,
+    // 深化轮：CDP 验收可直接读三档布光状态（gray / partial / all）
+    lights: () => ({
+      exposure: +renderer.toneMappingExposure.toFixed(2),
+      hemi: +hemi.intensity.toFixed(2), key: +key.intensity.toFixed(2),
+      fill: +fill.intensity.toFixed(2), rim: +rim.intensity.toFixed(2),
+      corner: Object.fromEntries(CORNER_KEYS.map((k) => [
+        k, cornerLights[k].visible ? +cornerLights[k].intensity.toFixed(1) : 0,
+      ])),
+    }),
     npcai: () => npcAI.states(),
     activity: (id) => npcAI.activity(id),
     stepSim,
