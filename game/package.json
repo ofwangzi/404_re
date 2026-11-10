@@ -4,10 +4,13 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
+    "predev": "node scripts/sync-ch1-textures.mjs",
     "dev": "vite --host 0.0.0.0",
+    "prebuild": "node scripts/sync-ch1-textures.mjs",
     "build": "vite build",
     "preview": "vite preview --host 0.0.0.0",
     "test": "node tests/sys.test.mjs && node tests/outfit.test.mjs && node tests/chapter1.test.mjs && node tests/motion.test.mjs",
+    "sync:ch1tex": "node scripts/sync-ch1-textures.mjs",
     "sync-tex": "mkdir -p public/tex && cp -r ../art/reference/序章初始房间/贴图分层/common ../art/reference/序章初始房间/贴图分层/screen ../art/reference/序章初始房间/贴图分层/sign ../art/reference/序章初始房间/贴图分层/moss ../art/reference/序章初始房间/贴图分层/portal public/tex/ && rm -f public/tex/moss/_*.png public/tex/portal/_*.png && rm -f public/tex/sign/*.svg && cp ../art/reference/序章初始房间/贴图分层/sign/sign_arrow_glyph.svg src/assets/"
   },
   "dependencies": {
