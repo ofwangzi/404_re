@@ -1,0 +1,204 @@
+{
+  "version": 3,
+  "reference": "art/reference/第一章房间_完整贴图_重绘V2.png",
+  "model": "ch1-room-v3.glb",
+  "embeddedTextures": 5,
+  "radius": 10,
+  "floorTiles": 91,
+  "wallBlocks": 120,
+  "meshCount": 22,
+  "triangles": 95968,
+  "roles": [
+    "Architecture",
+    "StallCover",
+    "StallStock",
+    "ExitStructure",
+    "BossEntrance",
+    "RecordFace"
+  ],
+  "materials": {
+    "floor": {
+      "color": 11969736,
+      "roughness": 0.94,
+      "texture": "v3/stone-lavender-albedo.png"
+    },
+    "stone": {
+      "color": 14933220,
+      "roughness": 0.9,
+      "texture": "v3/stone-lavender-albedo.png"
+    },
+    "darkStone": {
+      "color": 4801101,
+      "roughness": 0.96,
+      "texture": "v3/stone-lavender-albedo.png"
+    },
+    "wood": {
+      "color": 15916998,
+      "roughness": 0.78,
+      "texture": "v3/oak-wood-albedo.png"
+    },
+    "violet": {
+      "color": 16777215,
+      "roughness": 0.98,
+      "texture": "v3/canvas-violet-albedo.png",
+      "doubleSide": true
+    },
+    "ivory": {
+      "color": 16777215,
+      "roughness": 0.98,
+      "texture": "v3/canvas-ivory-albedo.png",
+      "doubleSide": true
+    },
+    "metal": {
+      "color": 11182754,
+      "roughness": 0.5,
+      "metalness": 0.5
+    },
+    "brass": {
+      "color": 11965528,
+      "roughness": 0.45,
+      "metalness": 0.65
+    },
+    "teal": {
+      "color": 6990758,
+      "roughness": 0.4,
+      "metalness": 0.15
+    },
+    "orange": {
+      "color": 14974249,
+      "roughness": 0.65
+    },
+    "red": {
+      "color": 10433322,
+      "roughness": 0.4
+    },
+    "paper": {
+      "color": 14932938,
+      "roughness": 0.94
+    },
+    "foliage": {
+      "color": 7308868,
+      "roughness": 0.93
+    },
+    "screen": {
+      "color": 16777215,
+      "roughness": 0.86
+    },
+    "badge": {
+      "color": 16777215,
+      "roughness": 0.86,
+      "texture": "kezi/badge_color_albedo.png"
+    }
+  },
+  "colliders": [
+    {
+      "id": "counter",
+      "x": -6,
+      "z": -5.5,
+      "w": 3.3,
+      "d": 1.25
+    },
+    {
+      "id": "stool",
+      "x": -4.15,
+      "z": -5.6,
+      "w": 0.62,
+      "d": 0.62
+    },
+    {
+      "id": "door-left",
+      "x": 3.98,
+      "z": -7.2,
+      "w": 0.33,
+      "d": 0.78
+    },
+    {
+      "id": "door-right",
+      "x": 6.02,
+      "z": -7.2,
+      "w": 0.33,
+      "d": 0.78
+    },
+    {
+      "id": "door-left-infill",
+      "x": 3.94,
+      "z": -8.03,
+      "w": 0.4,
+      "d": 1.6
+    },
+    {
+      "id": "door-right-infill",
+      "x": 6.18,
+      "z": -8.03,
+      "w": 0.6,
+      "d": 1.6
+    },
+    {
+      "id": "record-board",
+      "x": -8.05,
+      "z": -1,
+      "w": 0.5,
+      "d": 0.5
+    },
+    {
+      "id": "desk",
+      "x": 7.9,
+      "z": -2,
+      "w": 1.9,
+      "d": 1.02
+    },
+    {
+      "id": "bar",
+      "x": 8.25,
+      "z": 2,
+      "w": 0.65,
+      "d": 0.48
+    },
+    {
+      "id": "bar",
+      "x": 8.25,
+      "z": 3.4,
+      "w": 0.65,
+      "d": 0.48
+    },
+    {
+      "id": "cone",
+      "x": 6.15,
+      "z": -0.55,
+      "w": 0.38,
+      "d": 0.38
+    },
+    {
+      "id": "cone",
+      "x": 7.15,
+      "z": -0.55,
+      "w": 0.38,
+      "d": 0.38
+    },
+    {
+      "id": "cone",
+      "x": 6.15,
+      "z": 0.55,
+      "w": 0.38,
+      "d": 0.38
+    },
+    {
+      "id": "cone",
+      "x": 7.15,
+      "z": 0.55,
+      "w": 0.38,
+      "d": 0.38
+    },
+    {
+      "id": "plant-pot",
+      "x": -8.18,
+      "z": 2.25,
+      "w": 0.6,
+      "d": 0.6
+    }
+  ],
+  "workstation": {
+    "x": 7.9,
+    "z": -2
+  }
+}

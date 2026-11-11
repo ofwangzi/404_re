@@ -2,7 +2,11 @@
   "viewport": "1440x900",
   "videoViewport": "1280x800",
   "errors": [],
-  "finish": "textured",
+  "modelVersion": 3,
+  "floorTiles": 91,
+  "wallBlocks": 120,
+  "meshes": 22,
+  "embeddedImages": 5,
   "videoDurationSeconds": 30,
-  "videoEdit": "Removed leading loading frames; remaining gameplay is continuous."
+  "videoEdit": "Removed initial loading frames; remaining gameplay is continuous."
 }

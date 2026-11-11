@@ -17,9 +17,11 @@
 
 旧存档无需清空，直接按新的贴图方案显示；旧 `tint` 字段只保留兼容性。`?tint=` 不再控制灰/彩切换，调试进度请用 `?stage=1-1|1-2|1-3|1-B`。
 
-### 场景参考图 V2（待确认）
+### 场景参考图 V2 与重建模型 V3
 
-新增 [第一章房间 · 完整贴图重绘 V2](art/reference/第一章房间_完整贴图_重绘V2.png)，用于后续场景美术制作，待用户确认后再作为实现目标。[生成说明与完整提示词](art/reference/第一章房间_完整贴图_重绘V2_生成说明.md) 随图保存。旧图保留；游戏实机画面见 `game/review/u1/`。
+用户已要求按 [第一章房间 · 完整贴图重绘 V2](art/reference/第一章房间_完整贴图_重绘V2.png) 重新建模并使用 imagegen 生成贴图。现已接入 [V3 场景 GLB](art/models/scenes/ch1-room-v3/ch1-room-v3.glb)：91 块独立倒角石板、120 块错缝墙砖、分板木摊、曲面条纹篷、褶皱盖布、带深度的门洞与完整工位道具。四张新贴图由内置 image_gen 生成，并内嵌在 GLB 中，模型可单独打开查看材质。
+
+[模型与制作说明](art/models/scenes/ch1-room-v3/README.md) · [贴图生成提示词](art/textures/ch1-v3/generation.json) · [参考图生成提示词](art/reference/第一章房间_完整贴图_重绘V2_生成说明.md)。程序实机截图与录屏见 `game/review/u1/`。人物继续使用既有四个 GLB，房间位置、操控、对话和通关进度保留。
 
 ## 本地运行
 
@@ -30,3 +32,5 @@ npm run dev
 ```
 
 打开终端给出的地址。`?ch1room=1` 直接试玩第一章房间；`&view=overview` 切换总览镜头。审阅与测试说明见 [U1 审阅与验收报告](game/docs/U1_审阅与验收报告.md)。
+
+修改场景网格后运行 `npm run model:ch1` 重新生成带贴图 GLB；`npm run sync-ch1` 同步运行用资源。

@@ -23,3 +23,12 @@ await copyTree(
   path.join(target, "tex"),
 );
 console.log("Synced approved chapter-one runtime assets.");
+await copyTree(
+  path.join(root, "art/textures/ch1-v3"),
+  path.join(target, "tex/v3"),
+);
+await mkdir(path.join(target, "models"), { recursive: true });
+await cp(
+  path.join(root, "art/models/scenes/ch1-room-v3/ch1-room-v3.glb"),
+  path.join(target, "models/ch1-room-v3.glb"),
+);

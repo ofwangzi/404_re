@@ -187,9 +187,7 @@ export function createResidents(parent, initial, world, params, bubble) {
       next = collide(
         p.group.position.x + (dx / d) * step,
         p.group.position.z + (dz / d) * step,
-        world.obstacles.filter(
-          (b) => !(p.id === "zhang" && b.mesh.position.x === -4.15),
-        ),
+        world.obstacles.filter((b) => !(p.id === "zhang" && b.id === "stool")),
         0.2,
       );
     // Clamp to the authored activity region, except the one-time opening relocation.
@@ -364,7 +362,15 @@ export function createResidents(parent, initial, world, params, bubble) {
             Math.atan2(-1.15 - pos.x, -8.65 - pos.z),
             dt * 6,
           );
-        if (a.id === "files") p.yaw = lerpAngle(p.yaw, Math.PI / 2, dt * 5);
+        if (a.id === "files")
+          p.yaw = lerpAngle(
+            p.yaw,
+            Math.atan2(
+              world.workstation.x - pos.x,
+              world.workstation.z - pos.z,
+            ),
+            dt * 5,
+          );
         if (a.id === "turn")
           p.yaw = lerpAngle(
             p.yaw,

@@ -7,11 +7,12 @@
     "dev": "vite --host 0.0.0.0",
     "build": "vite build",
     "preview": "vite preview --host 0.0.0.0",
-    "test": "node tests/sys.test.mjs && node tests/outfit.test.mjs && node tests/chapter1.test.mjs && node tests/motion.test.mjs && node tests/ch1-room.test.mjs",
+    "test": "node tests/sys.test.mjs && node tests/outfit.test.mjs && node tests/chapter1.test.mjs && node tests/motion.test.mjs && node tests/ch1-room.test.mjs && node tests/ch1-model.test.mjs",
     "sync-tex": "mkdir -p public/tex && cp -r ../art/reference/序章初始房间/贴图分层/common ../art/reference/序章初始房间/贴图分层/screen ../art/reference/序章初始房间/贴图分层/sign ../art/reference/序章初始房间/贴图分层/moss ../art/reference/序章初始房间/贴图分层/portal public/tex/ && rm -f public/tex/moss/_*.png public/tex/portal/_*.png && rm -f public/tex/sign/*.svg && cp ../art/reference/序章初始房间/贴图分层/sign/sign_arrow_glyph.svg src/assets/",
     "sync-ch1": "node scripts/sync-ch1-assets.mjs",
     "test:browser": "node tests/ch1-room.browser.mjs",
-    "capture:ch1": "node scripts/capture-ch1.mjs"
+    "capture:ch1": "node scripts/capture-ch1.mjs",
+    "model:ch1": "node scripts/build-ch1-room-v3.mjs"
   },
   "dependencies": {
     "three": "^0.187.0"

@@ -420,7 +420,7 @@ export function mountChapterRoom({
       cast.dispose();
       world.dispose();
     },
-    ready: cast.ready,
+    ready: Promise.all([cast.ready, world.ready]),
     // Debug-only interface for acceptance and future 2D settlement integration.
     snapshot: () => ({
       state: structuredClone(state),

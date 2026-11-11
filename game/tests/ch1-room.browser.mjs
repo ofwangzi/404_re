@@ -28,16 +28,21 @@ try {
   s = await page.evaluate(() => window.__ch1.snapshot());
   assert.equal(s.appearance.finish, "textured");
   assert.ok(
-    s.appearance.materialPaths.includes(
-      "floor/floor_flagstone_color_albedo.png",
-    ),
+    s.appearance.materialPaths.includes("v3/stone-lavender-albedo.png"),
+  );
+  assert.ok(s.appearance.materialPaths.includes("v3/canvas-violet-albedo.png"));
+  assert.ok(s.appearance.materialPaths.includes("v3/oak-wood-albedo.png"));
+  assert.equal(s.appearance.modelVersion, 3);
+  assert.equal(
+    s.appearance.modelLoaded,
+    true,
+    s.appearance.error || "remodeled GLB must load",
   );
   assert.ok(
-    s.appearance.materialPaths.includes("wall/wall_stone_color_albedo.png"),
+    s.appearance.embeddedTextureCount >= 4,
+    "generated textures are embedded in the GLB",
   );
-  assert.ok(
-    s.appearance.materialPaths.includes("stall/stall_wood_color_albedo.png"),
-  );
+  assert.ok(s.appearance.floorTiles > 50 && s.appearance.wallBlocks > 80);
   assert.ok(
     s.appearance.materialPaths.every(
       (path) => !path.includes("_grey_") || /cover_cloth|door_empty/.test(path),
