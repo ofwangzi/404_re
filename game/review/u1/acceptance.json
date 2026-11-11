@@ -1,0 +1,180 @@
+{
+  "passed": true,
+  "audit": {
+    "violations": [],
+    "snapshot": {
+      "state": {
+        "clearedStages": [],
+        "unlockedStages": [
+          "1-1"
+        ],
+        "npcOpen": {
+          "niel": true,
+          "zhang": false,
+          "zwhy": false,
+          "kezi": false
+        },
+        "tint": {
+          "niel": 0,
+          "zhang": false,
+          "zwhy": false,
+          "kezi": false,
+          "roomFull": false
+        },
+        "doorState": "empty",
+        "neilVariant": "B",
+        "returnNpcId": null,
+        "seen": [],
+        "record": 90
+      },
+      "player": [
+        0,
+        0,
+        4
+      ],
+      "bigOwner": null,
+      "npcs": [
+        {
+          "id": "niel",
+          "loaded": true,
+          "error": null,
+          "mode": "act",
+          "action": "dribble",
+          "reaction": null,
+          "big": false,
+          "anchor": {
+            "x": 0,
+            "z": -6.4,
+            "yaw": 0
+          },
+          "position": [
+            0,
+            0,
+            -6.4
+          ],
+          "clips": [
+            "run",
+            "walk",
+            "crossover_dribble",
+            "idle",
+            "basketball_shot"
+          ],
+          "history": [
+            "dribble",
+            "door",
+            "shot",
+            "dribble",
+            "door",
+            "shot",
+            "dribble"
+          ]
+        },
+        {
+          "id": "zhang",
+          "loaded": true,
+          "error": null,
+          "mode": "ambient",
+          "reaction": null,
+          "big": false,
+          "anchor": {
+            "x": -4.15,
+            "z": -5.6,
+            "yaw": 0
+          },
+          "position": [
+            -4.15,
+            0,
+            -5.6
+          ],
+          "clips": [
+            "jump",
+            "play_mobile_game",
+            "idle",
+            "sit",
+            "fold_arms",
+            "run",
+            "walk",
+            "wait",
+            "standing_relax",
+            "turn"
+          ],
+          "history": [
+            "phone",
+            "turn",
+            "rest",
+            "phone",
+            "turn",
+            "rest"
+          ]
+        },
+        {
+          "id": "zwhy",
+          "loaded": true,
+          "error": null,
+          "mode": "ambient",
+          "reaction": null,
+          "big": false,
+          "anchor": {
+            "x": -6.7,
+            "z": 0,
+            "yaw": -1.5707963267948966
+          },
+          "position": [
+            -6.7,
+            0,
+            0
+          ],
+          "clips": [
+            "wait",
+            "jump",
+            "run",
+            "walk",
+            "sit",
+            "idle"
+          ],
+          "history": [
+            "jump",
+            "warmup",
+            "turn",
+            "jump",
+            "warmup",
+            "turn",
+            "jump"
+          ]
+        },
+        {
+          "id": "kezi",
+          "loaded": true,
+          "error": null,
+          "mode": "ambient",
+          "reaction": null,
+          "big": false,
+          "anchor": {
+            "x": 6.7,
+            "z": 0,
+            "yaw": -1.5707963267948966
+          },
+          "position": [
+            6.750000000000008,
+            0,
+            -1.7864598689245738e-14
+          ],
+          "clips": [
+            "idle",
+            "wait",
+            "walk"
+          ],
+          "history": [
+            "files",
+            "lap",
+            "stretch",
+            "files",
+            "lap",
+            "stretch"
+          ]
+        }
+      ]
+    }
+  },
+  "errors": []
+}

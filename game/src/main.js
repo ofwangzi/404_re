@@ -16,7 +16,7 @@ import { createHud } from './ui/hud.js';
 import { P03, P04, AI_LINE } from './data/prologue.js';
 import { sfx } from './core/audio.js';
 import { bootRouter } from './sys/router.js';
-import { mountField } from './field/play.js';
+import { mountChapterRoom } from './ch1Room/play.js';
 import './ui/sys.css';
 import { tickMaterials } from './s4/materials.js';
 import { setScreenRenderer, setScreenBloomPass } from './s4/screens.js';
@@ -496,11 +496,11 @@ const roomApi = {
     if (!glitch) return hero.setAppearance(app);
     hero.setOverride(glitchMat); glitchUntil = vnow + 0.4; setTimeout(() => hero.setAppearance(app), 150);
   },
-  setPaused(b) { paused = b; keys.clear(); if (b) hud.prompt(null); },
+  setPaused(b) { paused = b; fieldSession?.pause(); keys.clear(); if (b) hud.prompt(null); },
   get paused() { return paused; },
-  get escAllowed() { return state === 'field' || ['play', 'static', 'wait'].includes(state) || (state === 'lit'); },
+  get escAllowed() { return (state === 'field' && !fieldSession?.modal) || ['play', 'static', 'wait'].includes(state) || (state === 'lit'); },
   get state() { return state; },
-  setVisible(b) { visible = b; },
+  setVisible(b) { visible = b; fieldSession?.setVisible(b); },
   setBloom(k) { bloomK = k; bloom.strength = BLOOM.strength * k; },
   setQuality(q) { const pr = { low: 0.75, mid: 1 }[q] ?? Math.min(devicePixelRatio, 2); if (renderer.getPixelRatio() === pr) return; renderer.setPixelRatio(pr); composer.setPixelRatio?.(pr); bloomComposer.setPixelRatio?.(pr); resize(); }, // 08 画质：低 / 中 / 高 = 渲染分辨率（高 = 定稿）
   autoConfirmAfter: autoClick,
@@ -523,21 +523,22 @@ const roomApi = {
     camHold = true;
     camAnim = null;
     ctl = false;
-    hemi.color.set('#e6e2ee'); hemi.groundColor.set('#8d8798'); hemi.intensity = 1.15;
-    key.color.set('#f6f1e6'); key.intensity = 1.45; key.position.set(-78, 96, 46);
-    Object.assign(key.shadow.camera, { left: -150, right: 150, top: 150, bottom: -150, near: 8, far: 320 });
+    hemi.color.set('#f4f0f7'); hemi.groundColor.set('#80758e'); hemi.intensity = 2.0;
+    key.color.set('#fff2e5'); key.intensity = 2.0; key.position.set(-12, 20, 12);
+    Object.assign(key.shadow.camera, { left: -12, right: 12, top: 12, bottom: -12, near: .1, far: 60 });
     key.shadow.camera.updateProjectionMatrix();
-    key.shadow.bias = -0.00035;
-    scene.background = new THREE.Color('#8d87a2');
-    scene.fog = new THREE.Fog('#b7b2c6', 90, 360);
-    renderer.toneMappingExposure = 1.06;
-    camera.fov = 46; camera.near = 0.15; camera.far = 700; camera.updateProjectionMatrix();
-    room.visible = false; // 初始房间留在场景里，只是离开传送门后不再叠在运动场上
+    key.shadow.normalBias = .025;
+    scene.background = new THREE.Color('#21192f'); scene.fog = null;
+    renderer.toneMappingExposure = 1.1;
+    camera.near = .1; camera.far = 200; camera.updateProjectionMatrix();
+    room.visible = false;
     hud.dark(false); hud.whiteout(0); hud.clear();
     hero.group.visible = true;
     if (data?.appearance) hero.setAppearance(data.appearance);
     setState('field');
-    fieldSession = mountField({ scene, camera, params, heroGroup: hero.group, fromPortal: true, initialQuest: data?.flags?.ch1 || null, onSave: (payload) => hooks.chapterSave?.(payload) });
+    fieldSession = mountChapterRoom({ scene, camera, params, heroGroup: hero.group,
+      initial: data?.flags?.ch1Room, onSave: (ch1Room) => hooks.chapterRoomSave?.(ch1Room),
+      isPaused: () => paused, sensitivity: () => hooks.sensitivity?.() || 1 });
     return fieldSession;
   },
 };
@@ -562,7 +563,7 @@ renderer.setAnimationLoop(() => {
   controls?.update();
   if (!paused && state === 'field' && fieldSession) fieldSession.tick(Math.min(rawDt, 0.25));
   else if (!paused) { ai.update(t + 5, vnow); tickFlow(vnow, t, dt); } // AI 动画时间 +5s：避开开场那段“低压变暗”
-  if (!paused && !params.has('anim')) { hero.animate(state === 'field' ? Math.min(rawDt, 0.25) : dt, { speed: state === 'field' ? (fieldSession?.speed?.() || 0) : (state === 'enter' ? 3.4 : heroSpeed), air: state === 'field' ? false : (jumpY > 0 || vy !== 0), jumpStart: state === 'field' ? false : jumpStart }); jumpStart = false; }
+  if (!paused && !params.has('anim')) { hero.animate(state === 'field' ? Math.min(rawDt, 0.25) : dt, { speed: state === 'field' ? (fieldSession?.speed?.() || 0) : (state === 'enter' ? 3.4 : heroSpeed), air: state === 'field' ? fieldSession?.air() : (jumpY > 0 || vy !== 0), jumpStart: state === 'field' ? fieldSession?.consumeJump() : jumpStart }); jumpStart = false; }
   if (state !== 'field') { tickCam(); applyCam(); }
   fillDir(); hud.tick();
   if (params.has('glblog') && (++dbgFrames === 20)) { let n = 0, v = 0, sc = []; hero.group.traverse((o) => { if (o.isMesh) { n++; if (o.visible) v++; if (sc.length < 3) sc.push(o.scale.x.toFixed(2)); } }); let p = hero.group.parent; console.log('[hero@20]', state, 'vis', hero.group.visible, 'inScene', !!p, p?.type, 'meshes', n, v, sc.join(','), JSON.stringify(hero.group.getWorldPosition(new THREE.Vector3())), 'scale', hero.group.scale.x); }

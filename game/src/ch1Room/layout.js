@@ -1,0 +1,85 @@
+export const RADIUS = 10;
+export const CONTROL = {
+  speed: 3.4,
+  jump: 4.6,
+  gravity: 13,
+  yaw: 0.75,
+  interact: 3.4,
+  watch: 6,
+};
+export const SPAWN = { x: -0.5, z: 1.5 };
+export const DOOR = { x: 5.0, z: -6.9 };
+export const RESERVED = [
+  { x: -5, z: 5 },
+  { x: 5, z: 5 },
+];
+export const NPCS = [
+  {
+    id: "niel",
+    name: "信仰尼尔",
+    file: "信仰尼尔",
+    x: 0,
+    z: -6.4,
+    yaw: 0,
+    radius: 1.5,
+  },
+  {
+    id: "zhang",
+    name: "老张",
+    file: "老张",
+    x: -4.15,
+    z: -5.6,
+    yaw: 0,
+    radius: 1.2,
+  },
+  {
+    id: "zwhy",
+    name: "zwhy",
+    file: "zwhy",
+    x: -6.7,
+    z: 0,
+    yaw: -Math.PI / 2,
+    radius: 1.5,
+  },
+  {
+    id: "kezi",
+    name: "稞子哥",
+    file: "稞子哥",
+    x: 6.7,
+    z: 0,
+    yaw: -Math.PI / 2,
+    radius: 2,
+  },
+];
+export function anchorFor(id, state) {
+  const p = NPCS.find((n) => n.id === id);
+  if (id === "zhang" && state.npcOpen.zhang) return { x: -6, z: -6.7, yaw: 0 };
+  if (id === "niel" && state.clearedStages.includes("1-3"))
+    return { x: state.neilVariant === "A" ? 1.2 : 0, z: -6.7, yaw: Math.PI };
+  return { x: p.x, z: p.z, yaw: p.yaw };
+}
+export function collide(x, z, obstacles, radius = 0.28) {
+  const d = Math.hypot(x, z),
+    limit = RADIUS - 0.65 - radius;
+  if (d > limit) {
+    x *= limit / d;
+    z *= limit / d;
+  }
+  for (const b of obstacles) {
+    if (b.disabled) continue;
+    const dx = x - b.x,
+      dz = z - b.z,
+      px = b.w / 2 + radius - Math.abs(dx),
+      pz = b.d / 2 + radius - Math.abs(dz);
+    if (px > 0 && pz > 0) {
+      if (px < pz) x += (dx < 0 ? -1 : 1) * px;
+      else z += (dz < 0 ? -1 : 1) * pz;
+    }
+  }
+  const bounded = Math.hypot(x, z);
+  if (bounded > limit) {
+    x *= limit / bounded;
+    z *= limit / bounded;
+  }
+  return { x, z };
+}
