@@ -424,6 +424,7 @@ export function mountChapterRoom({
     // Debug-only interface for acceptance and future 2D settlement integration.
     snapshot: () => ({
       state: structuredClone(state),
+      appearance: world.appearance(),
       player: position.toArray(),
       bigOwner: cast.bigOwner,
       npcs: cast.people.map((p) => ({

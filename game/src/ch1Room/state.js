@@ -32,6 +32,7 @@ export function normalizeState(raw = {}) {
       zwhy: has("1-2"),
       kezi: has("1-3"),
     },
+    // Legacy progress fields remain readable; they no longer select room materials.
     tint: {
       niel: ["1-1", "1-2", "1-3"].filter(has).length,
       zhang: has("1-1"),
@@ -95,8 +96,6 @@ export function pendingReactions(s) {
   for (const id of IDS) {
     if (id !== "niel" && s.npcOpen[id])
       events.push({ id, type: "open", key: `reaction:${id}:open` });
-    if (s.tint[id])
-      events.push({ id, type: "tint", key: `reaction:${id}:tint` });
   }
   if (s.clearedStages.includes("1-3"))
     events.push({ id: "niel", type: "open", key: "reaction:niel:boss" });

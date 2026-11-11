@@ -26,6 +26,31 @@ try {
   await page.waitForTimeout(1200);
   await page.keyboard.up("w");
   s = await page.evaluate(() => window.__ch1.snapshot());
+  assert.equal(s.appearance.finish, "textured");
+  assert.ok(
+    s.appearance.materialPaths.includes(
+      "floor/floor_flagstone_color_albedo.png",
+    ),
+  );
+  assert.ok(
+    s.appearance.materialPaths.includes("wall/wall_stone_color_albedo.png"),
+  );
+  assert.ok(
+    s.appearance.materialPaths.includes("stall/stall_wood_color_albedo.png"),
+  );
+  assert.ok(
+    s.appearance.materialPaths.every(
+      (path) => !path.includes("_grey_") || /cover_cloth|door_empty/.test(path),
+    ),
+    "fresh game uses finished textures, with only the actual cover/empty-door neutral textures",
+  );
+  assert.deepEqual(
+    s.state.clearedStages,
+    [],
+    "finished materials must not grant stage clears",
+  );
+  assert.equal(s.state.npcOpen.zhang, false);
+  assert.equal(s.state.doorState, "empty");
   assert.ok(s.player[2] < start[2] - 0.4, "W moves in real browser");
   s = await page.evaluate(() => {
     window.dispatchEvent(new KeyboardEvent("keydown", { code: "Space" }));

@@ -2,6 +2,7 @@
   "viewport": "1440x900",
   "videoViewport": "1280x800",
   "errors": [],
+  "finish": "textured",
   "videoDurationSeconds": 30,
-  "videoEdit": "Removed initial loading frames; remaining gameplay is continuous."
+  "videoEdit": "Removed leading loading frames; remaining gameplay is continuous."
 }

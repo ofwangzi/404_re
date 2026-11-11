@@ -7,8 +7,8 @@ const errors = [],
   base = process.env.GAME_URL || "http://localhost:5175/";
 for (const [name, query] of [
   ["01-default", "view=overview"],
-  ["02-niel", "view=overview&tint=niel"],
-  ["03-all", "view=overview&tint=all"],
+  ["02-shop-open", "view=overview&stage=1-1"],
+  ["03-chapter-complete", "view=overview&stage=1-B"],
   ["04-play", ""],
 ]) {
   const context = await browser.newContext({
@@ -19,7 +19,7 @@ for (const [name, query] of [
   await page.goto(base + "?ch1room=1&" + query);
   await page.waitForFunction(() => window.__ch1, { timeout: 60000 });
   await page.evaluate(() => window.__ch1.ready);
-  if (query.includes("tint=all"))
+  if (query.includes("stage="))
     await page.evaluate(() => {
       // Finish the one-time opening reactions before the end-state review still.
       for (let i = 0; i < 600; i++) window.__ch1.tick(0.05);

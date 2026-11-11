@@ -18,6 +18,7 @@ export function buildWorld(scene, state) {
         : THREE.SRGBColorSpace;
       t.wrapS = t.wrapT = THREE.RepeatWrapping;
       t.repeat.set(repeat, repeat);
+      t.userData.path = file;
       textures.set(key, t);
     }
     return textures.get(key);
@@ -28,7 +29,7 @@ export function buildWorld(scene, state) {
     { repeat = 1, transparent = false, greyOnly = false, ...opts } = {},
   ) {
     const m = new THREE.MeshStandardMaterial({
-      map: texture(file.replace("{s}", "grey"), repeat),
+      map: texture(file.replace("{s}", "color"), repeat),
       roughness: 0.88,
       transparent,
       ...opts,
@@ -60,7 +61,7 @@ export function buildWorld(scene, state) {
     if (solid) obstacles.push({ x, z, w: rb * 2, d: rb * 2, mesh: o });
     return o;
   }
-  // Floor is split into sectors; each resident can color only their own corner.
+  // Keep the authored floor sectors, with finished textures in every sector.
   // CircleGeometry starts at +X and becomes -Z after rotation onto the ground.
   const sectors = [
     ["kezi", -0.35, 0.8],
@@ -169,7 +170,7 @@ export function buildWorld(scene, state) {
     material("niel", "hoop/backboard_{s}_albedo.png"),
   );
   const rimMat = new THREE.MeshStandardMaterial({
-    color: "#9c99a2",
+    color: "#e26f2a",
     roughness: 0.65,
   });
   const rim = new THREE.Mesh(
@@ -310,7 +311,7 @@ export function buildWorld(scene, state) {
   let recordVersion = 0;
   async function updateRecord(s) {
     const version = ++recordVersion,
-      color = s.tint.roomFull || s.tint.zwhy ? "color" : "grey";
+      color = "color";
     if (!s.npcOpen.zwhy) {
       board.material.map = texture(
         `zwhy/record_board_dash_${color}_albedo.png`,
@@ -357,13 +358,9 @@ export function buildWorld(scene, state) {
   }
   function apply(s) {
     for (const b of bindings) {
-      const colored =
-        s.tint.roomFull ||
-        (/^niel[123]$/.test(b.zone)
-          ? s.tint.niel >= Number(b.zone.at(-1))
-          : s.tint[b.zone]);
-      const color = !b.greyOnly && colored,
-        file = b.file.replace("{s}", color ? "color" : "grey");
+      // 2026-11-11: finished materials are independent from quest progress.
+      // The covered counter and unlit doorway retain their actual fabric/dark textures.
+      const file = b.file.replace("{s}", "color");
       b.m.map = texture(file, b.repeat);
       if (
         /floor_flagstone|wall_stone|desk_wood|stall_wood|awning_stripe|cover_cloth|crate_[abc]_/.test(
@@ -380,7 +377,6 @@ export function buildWorld(scene, state) {
     }
     cloth.visible = !s.npcOpen.zhang;
     crates.forEach((c) => (c.visible = s.npcOpen.zhang));
-    rimMat.color.set(s.tint.niel || s.tint.roomFull ? "#e26f2a" : "#9c99a2");
     const lit = s.doorState === "ch2";
     door.material.map = texture(
       `door/door_${lit ? "lit_color" : "empty_grey"}_albedo.png`,
@@ -402,6 +398,15 @@ export function buildWorld(scene, state) {
     ball,
     cloth,
     apply,
+    appearance() {
+      return {
+        finish: "textured",
+        materialPaths: bindings
+          .map(({ m }) => m.map?.userData.path)
+          .filter(Boolean),
+        recordTexture: board.material.map?.userData.path || "digit-atlas-color",
+      };
+    },
     dispose() {
       group.removeFromParent();
       textures.forEach((t) => t.dispose());
