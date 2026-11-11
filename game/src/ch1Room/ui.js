@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import "./room.css";
+import { RESIDENT_HEIGHT } from "./design.js";
 export function createRoomUI(camera) {
   const root = document.createElement("div");
   root.className = "ch1-ui";
@@ -60,7 +61,7 @@ export function createRoomUI(camera) {
         return;
       }
       projected.copy(p.group.position);
-      projected.y = 2.2;
+      projected.y = RESIDENT_HEIGHT + 0.4;
       projected.project(camera);
       bubbleEl.style.left = `${((projected.x + 1) * innerWidth) / 2}px`;
       bubbleEl.style.top = `${((1 - projected.y) * innerHeight) / 2}px`;

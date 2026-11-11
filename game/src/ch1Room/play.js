@@ -10,6 +10,7 @@ import {
 } from "./state.js";
 import { CONTROL, SPAWN, DOOR, NPCS, collide, anchorFor } from "./layout.js";
 import { linesFor, endingLines } from "./dialogue.js";
+import { PLAYER_SCALE } from "./design.js";
 
 export function mountChapterRoom({
   scene,
@@ -48,6 +49,8 @@ export function mountChapterRoom({
     ui = createRoomUI(camera),
     cast = createResidents(world.group, state, world, params, ui.bubble);
   const position = heroGroup.position;
+  const previousHeroScale = heroGroup.scale.clone();
+  heroGroup.scale.multiplyScalar(PLAYER_SCALE);
   position.set(SPAWN.x, 0, SPAWN.z);
   heroGroup.rotation.y = Math.PI;
   const abort = new AbortController(),
@@ -320,8 +323,8 @@ export function mountChapterRoom({
           ...cast.people.map((p) => ({
             x: p.group.position.x,
             z: p.group.position.z,
-            w: 0.4,
-            d: 0.4,
+            w: 0.8,
+            d: 0.8,
           })),
         ];
         const next = collide(
@@ -346,11 +349,11 @@ export function mountChapterRoom({
       line.position.z = activity ? p.anchor.z : p.group.position.z;
     }
     const overview = params.get("view") === "overview",
-      dist = overview ? 60 : 56,
-      pitch = overview ? 0.65 : 0.58,
+      dist = (overview ? 41.5 : 40) * Math.max(1, 1.15 / camera.aspect),
+      pitch = overview ? 0.5 : 0.48,
       target = new THREE.Vector3(
         overview ? 0 : position.x * 0.14,
-        1,
+        1.05,
         overview ? -0.4 : position.z * 0.14 - 0.5,
       );
     camera.fov = 18;
@@ -415,6 +418,7 @@ export function mountChapterRoom({
       ui.root.hidden = !v || isPaused();
     },
     dispose() {
+      heroGroup.scale.copy(previousHeroScale);
       abort.abort();
       ui.dispose();
       cast.dispose();
@@ -437,10 +441,26 @@ export function mountChapterRoom({
         big: !!(p.act?.big || p.reaction),
         anchor: { ...p.anchor },
         position: p.group.position.toArray(),
+        height: p.rig?.height || null,
+        clip: p.rig?.clip || null,
+        head: p.rig?.head?.getWorldPosition(new THREE.Vector3()).toArray() || null,
         clips: Object.keys(p.rig?.actions || {}),
         history: p.history.slice(),
       })),
     }),
+    inspectHeadVisibility() {
+      scene.updateMatrixWorld(true);
+      const environment = world.group.getObjectByName("modeled-environment-v4");
+      return cast.people.map((p) => {
+        if (!p.rig?.head || !environment) return { id: p.id, visible: false };
+        const head = p.rig.head.getWorldPosition(new THREE.Vector3()),
+          direction = head.clone().sub(camera.position),
+          distance = direction.length(),
+          ray = new THREE.Raycaster(camera.position, direction.normalize(), 0, distance - 0.05),
+          hit = ray.intersectObject(environment, true)[0];
+        return { id: p.id, visible: !hit, occluder: hit?.object.name || null };
+      });
+    },
     interact,
     settle,
     teleport(x, z) {

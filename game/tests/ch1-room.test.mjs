@@ -125,7 +125,7 @@ for (const id of ["niel", "zhang", "zwhy", "kezi"])
 const p2 = collide(20, 20, []);
 assert.ok(Math.hypot(p2.x, p2.z) < 10);
 const blocked = collide(0.6, 0, [{ x: 0, z: 0, w: 1, d: 1 }]);
-assert.ok(blocked.x >= 0.78);
+assert.ok(blocked.x >= 0.92 - 1e-9);
 assert.deepEqual(CONTROL, {
   speed: 3.4,
   jump: 4.6,

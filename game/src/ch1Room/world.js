@@ -2,12 +2,14 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import manifest from "./modelManifest.json";
 import { DOOR } from "./layout.js";
+import { createPracticalLighting } from "./lighting.js";
 
 const BASE = `${import.meta.env.BASE_URL}ch1/`;
 export function buildWorld(scene, initial) {
   const group = new THREE.Group();
-  group.name = "chapter-one-room-v3";
+  group.name = "chapter-one-room-v4";
   scene.add(group);
+  const practicals = createPracticalLighting(group, manifest.practicalLights);
   const textureLoader = new THREE.TextureLoader(),
     textures = new Map(),
     loads = [],
@@ -53,7 +55,7 @@ export function buildWorld(scene, initial) {
   const boss = new THREE.Group();
   group.add(boss);
   const ball = new THREE.Mesh(
-    new THREE.SphereGeometry(0.22, 24, 18),
+    new THREE.SphereGeometry(0.3, 24, 18),
     new THREE.MeshStandardMaterial({
       map: tex("hoop/basketball_color_albedo.png"),
       roughness: 0.76,
@@ -69,10 +71,10 @@ export function buildWorld(scene, initial) {
     roughness: 0.7,
   });
   const door = new THREE.Mesh(
-    new THREE.PlaneGeometry(1.65, 2.72),
+    new THREE.PlaneGeometry(manifest.portal.width, manifest.portal.height),
     doorMaterial,
   );
-  door.position.set(DOOR.x, 1.4, -8.9);
+  door.position.fromArray(manifest.portal.position);
   group.add(door);
   const glow = new THREE.PointLight("#9cf2ff", 0, 5);
   glow.position.set(DOOR.x, 1.7, DOOR.z + 0.7);
@@ -144,13 +146,14 @@ export function buildWorld(scene, initial) {
     .then(async (gltf) => {
       if (disposed) return false;
       const root = gltf.scene;
-      root.name = "modeled-environment-v3";
+      root.name = "modeled-environment-v4";
       group.add(root);
       root.traverse((o) => {
         if (!o.isMesh) return;
         o.castShadow = o.receiveShadow = true;
         const key = o.material.name,
           def = manifest.materials[key];
+        if (key === "warmGlass") o.castShadow = false;
         if (def) {
           o.material.roughness = def.roughness;
           o.material.metalness = def.metalness || 0;
@@ -199,7 +202,7 @@ export function buildWorld(scene, initial) {
     appearance() {
       return {
         finish: "textured",
-        modelVersion: 3,
+        modelVersion: manifest.version,
         modelLoaded,
         error: loadError,
         model: manifest.model,
@@ -207,6 +210,10 @@ export function buildWorld(scene, initial) {
         floorTiles: manifest.floorTiles,
         wallBlocks: manifest.wallBlocks,
         triangles: manifest.triangles,
+        radius: manifest.radius,
+        residentHeight: manifest.residentHeight,
+        practicalLights: practicals.snapshot(),
+        exitLightIntensity: glow.intensity,
         materialPaths: [...materialPaths],
         recordTexture:
           board?.material.map?.userData.path || "digit-atlas-color",
@@ -214,6 +221,7 @@ export function buildWorld(scene, initial) {
     },
     dispose() {
       disposed = true;
+      practicals.dispose();
       group.removeFromParent();
       textures.forEach((t) => t.dispose());
       embeddedMaps.forEach((t) => t.dispose());

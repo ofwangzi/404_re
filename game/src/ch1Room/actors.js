@@ -2,6 +2,7 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { NPCS, anchorFor, collide, DOOR } from "./layout.js";
 import { chooseBehavior, desiredState, CHAT } from "./behaviors.js";
+import { RESIDENT_HEIGHT, BASKET } from "./design.js";
 const loader = new GLTFLoader();
 const lerpAngle = (a, b, k) =>
   a + Math.atan2(Math.sin(b - a), Math.cos(b - a)) * Math.min(1, k);
@@ -77,10 +78,10 @@ export function createResidents(parent, initial, world, params, bubble) {
         );
         if (disposed) return;
         const model = gltf.scene,
-          box = new THREE.Box3().setFromObject(model, true),
-          scale = 1.75 / (box.max.y - box.min.y);
+          box = new THREE.Box3().setFromObject(model, true);
+        let scale = RESIDENT_HEIGHT / (box.max.y - box.min.y);
         const pivot = new THREE.Group();
-        pivot.rotation.y = Math.PI / 2;
+        pivot.rotation.y = 0;
         model.scale.setScalar(scale);
         pivot.add(model);
         p.group.add(pivot);
@@ -89,6 +90,20 @@ export function createResidents(parent, initial, world, params, bubble) {
           actions = {};
         for (const clip of gltf.animations)
           actions[clip.name] = mixer.clipAction(clip);
+        if (p.id === "zhang") {
+          // Keep the phone's upper-body motion after opening, with standing legs.
+          // The source phone clip is seated and otherwise hides him behind the counter.
+          const phone = gltf.animations.find((c) => c.name === "play_mobile_game"),
+            idle = gltf.animations.find((c) => c.name === "idle"),
+            lower = (track) => /(hips|upleg|leg|foot|toe)/i.test(track.name);
+          if (phone && idle) {
+            const clip = new THREE.AnimationClip("phone_standing", phone.duration, [
+              ...phone.tracks.filter((t) => !lower(t)).map((t) => t.clone()),
+              ...idle.tracks.filter(lower).map((t) => t.clone()),
+            ]);
+            actions.phone_standing = mixer.clipAction(clip);
+          }
+        }
         let hips, head, spine, rightArm, leftArm;
         model.traverse((o) => {
           if (o.isMesh) {
@@ -105,6 +120,10 @@ export function createResidents(parent, initial, world, params, bubble) {
         });
         actions.idle?.play();
         mixer.update(0);
+        model.updateMatrixWorld(true);
+        const standing = new THREE.Box3().setFromObject(model, true);
+        scale *= RESIDENT_HEIGHT / (standing.max.y - standing.min.y);
+        model.scale.setScalar(scale);
         const baseHips = hips?.position.clone();
         if (hips) {
           model.position.x = -hips.position.x * scale;
@@ -125,6 +144,7 @@ export function createResidents(parent, initial, world, params, bubble) {
           rightArm,
           leftArm,
           scale,
+          height: grounded.max.y - grounded.min.y,
           clip: "idle",
           y: model.position.y,
         };
@@ -157,7 +177,7 @@ export function createResidents(parent, initial, world, params, bubble) {
     p.act = { ...act, start: time, origin: p.group.position.clone() };
     p.history.push(act.id);
     if (act.big) bigOwner = p.id;
-    play(p, act.clip);
+    play(p, p.id === "zhang" && state.npcOpen.zhang && act.id === "phone" ? "phone_standing" : act.clip);
     if (p.id === "zhang" && act.id === "phone" && !state.npcOpen.zhang)
       say(p, "🎮", true);
     if (p.id === "niel" && act.id === "door") say(p, "…", true);
@@ -188,7 +208,7 @@ export function createResidents(parent, initial, world, params, bubble) {
         p.group.position.x + (dx / d) * step,
         p.group.position.z + (dz / d) * step,
         world.obstacles.filter((b) => !(p.id === "zhang" && b.id === "stool")),
-        0.2,
+        0.32,
       );
     // Clamp to the authored activity region, except the one-time opening relocation.
     p.group.position.x = next.x;
@@ -327,8 +347,8 @@ export function createResidents(parent, initial, world, params, bubble) {
             const angle = u * Math.PI * 2;
             move(
               p,
-              p.anchor.x + Math.cos(angle) * 1.25,
-              p.anchor.z + Math.sin(angle) * 1.25,
+              p.anchor.x + Math.cos(angle) * 1.0,
+              p.anchor.z + Math.sin(angle) * 1.0,
               dt,
               1.6,
             );
@@ -337,7 +357,7 @@ export function createResidents(parent, initial, world, params, bubble) {
             move(
               p,
               p.anchor.x,
-              p.anchor.z + (u < 0.5 ? -1.2 : 0),
+              p.anchor.z + (u < 0.5 ? -0.9 : 0),
               dt,
               u < 0.5 ? 2.5 : 1.2,
             );
@@ -345,7 +365,7 @@ export function createResidents(parent, initial, world, params, bubble) {
             move(
               p,
               p.anchor.x +
-                Math.sin(u * Math.PI * 2) * (a.id === "pace" ? 1.2 : 0.7),
+                Math.sin(u * Math.PI * 2) * (a.id === "pace" ? 0.9 : 0.5),
               p.anchor.z,
               dt,
             );
@@ -359,7 +379,7 @@ export function createResidents(parent, initial, world, params, bubble) {
         if (a.id === "shot")
           p.yaw = lerpAngle(
             p.yaw,
-            Math.atan2(-1.15 - pos.x, -8.65 - pos.z),
+            Math.atan2(BASKET[0] - pos.x, BASKET[2] - pos.z),
             dt * 6,
           );
         if (a.id === "files")
@@ -470,33 +490,33 @@ export function createResidents(parent, initial, world, params, bubble) {
       a = n.act,
       t = a ? time - a.start : 0;
     world.ball.position.set(
-      n.group.position.x - 0.42,
-      0.24,
-      n.group.position.z + 0.3,
+      n.group.position.x - 0.55,
+      0.31,
+      n.group.position.z + 0.4,
     );
     if (a?.id === "dribble")
-      world.ball.position.y = 0.24 + Math.abs(Math.sin(t * 6)) * 0.8;
+      world.ball.position.y = 0.31 + Math.abs(Math.sin(t * 6)) * 1.25;
     if (a?.id === "shot") {
       if (t < 1.4) {
         const u = t / 1.4;
         world.ball.position.set(
-          THREE.MathUtils.lerp(n.group.position.x, -1.15, u),
-          THREE.MathUtils.lerp(1.4, 2.65, u) + Math.sin(u * Math.PI) * 1.3,
-          THREE.MathUtils.lerp(n.group.position.z, -8.65, u),
+          THREE.MathUtils.lerp(n.group.position.x, BASKET[0], u),
+          THREE.MathUtils.lerp(2.1, BASKET[1], u) + Math.sin(u * Math.PI) * 1.3,
+          THREE.MathUtils.lerp(n.group.position.z, BASKET[2], u),
         );
       } else if (t < 2.2) {
         const u = (t - 1.4) / 0.8;
         world.ball.position.set(
-          -1.15,
-          THREE.MathUtils.lerp(2.65, 0.24, u * u),
-          -8.65,
+          BASKET[0],
+          THREE.MathUtils.lerp(BASKET[1], 0.31, u * u),
+          BASKET[2],
         );
       } else {
         const u = Math.min(1, (t - 2.2) / 1.8);
         world.ball.position.set(
-          THREE.MathUtils.lerp(-1.15, n.group.position.x - 0.42, u),
-          0.24,
-          THREE.MathUtils.lerp(-8.65, n.group.position.z + 0.3, u),
+          THREE.MathUtils.lerp(BASKET[0], n.group.position.x - 0.55, u),
+          0.31,
+          THREE.MathUtils.lerp(BASKET[2], n.group.position.z + 0.4, u),
         );
       }
     }

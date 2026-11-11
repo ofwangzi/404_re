@@ -1,4 +1,5 @@
-export const RADIUS = 10;
+import { ROOM_RADIUS, PLAYER_RADIUS, modelPoint } from "./design.js";
+export const RADIUS = ROOM_RADIUS;
 export const CONTROL = {
   speed: 3.4,
   jump: 4.6,
@@ -7,11 +8,11 @@ export const CONTROL = {
   interact: 3.4,
   watch: 6,
 };
-export const SPAWN = { x: -0.5, z: 1.5 };
-export const DOOR = { x: 5.0, z: -6.9 };
+export const SPAWN = { x: -0.3, z: 1.8 };
+export const DOOR = { x: 3.8, z: -5.3 };
 export const RESERVED = [
-  { x: -5, z: 5 },
-  { x: 5, z: 5 },
+  { x: -3.9, z: 3.9 },
+  { x: 3.9, z: 3.9 },
 ];
 export const NPCS = [
   {
@@ -19,46 +20,49 @@ export const NPCS = [
     name: "信仰尼尔",
     file: "信仰尼尔",
     x: 0,
-    z: -6.4,
+    z: -4.7,
     yaw: 0,
-    radius: 1.5,
+    radius: 1.2,
   },
   {
     id: "zhang",
     name: "老张",
     file: "老张",
-    x: -4.15,
-    z: -5.6,
+    x: -1.9,
+    z: -4.0,
     yaw: 0,
-    radius: 1.2,
+    radius: 1.0,
   },
   {
     id: "zwhy",
     name: "zwhy",
     file: "zwhy",
-    x: -6.7,
-    z: 0,
-    yaw: -Math.PI / 2,
-    radius: 1.5,
+    x: -4.9,
+    z: 0.2,
+    yaw: 0,
+    radius: 1.2,
   },
   {
     id: "kezi",
     name: "稞子哥",
     file: "稞子哥",
-    x: 6.7,
-    z: 0,
-    yaw: -Math.PI / 2,
-    radius: 2,
+    x: 5.0,
+    z: 0.35,
+    yaw: 0,
+    radius: 1.4,
   },
 ];
 export function anchorFor(id, state) {
   const p = NPCS.find((n) => n.id === id);
-  if (id === "zhang" && state.npcOpen.zhang) return { x: -6, z: -6.7, yaw: 0 };
+  if (id === "zhang" && state.npcOpen.zhang) {
+    const [x, , z] = modelPoint("Stall", -6, 0, -6.45);
+    return { x, z, yaw: 0 };
+  }
   if (id === "niel" && state.clearedStages.includes("1-3"))
-    return { x: state.neilVariant === "A" ? 1.2 : 0, z: -6.7, yaw: Math.PI };
+    return { x: state.neilVariant === "A" ? 1.0 : 0, z: -5.2, yaw: Math.PI };
   return { x: p.x, z: p.z, yaw: p.yaw };
 }
-export function collide(x, z, obstacles, radius = 0.28) {
+export function collide(x, z, obstacles, radius = PLAYER_RADIUS) {
   const d = Math.hypot(x, z),
     limit = RADIUS - 0.65 - radius;
   if (d > limit) {

@@ -5,12 +5,13 @@ await mkdir(out, { recursive: true });
 const browser = await chromium.launch({ headless: true });
 const errors = [],
   base = process.env.GAME_URL || "http://localhost:5175/";
-for (const [name, query] of [
+const stillViews = [
   ["01-default", "view=overview"],
   ["02-shop-open", "view=overview&stage=1-1"],
   ["03-chapter-complete", "view=overview&stage=1-B"],
   ["04-play", ""],
-]) {
+];
+for (const [name, query] of process.env.CAPTURE_ONLY_VIDEO === "1" ? [] : stillViews) {
   const context = await browser.newContext({
       viewport: { width: 1440, height: 900 },
     }),
@@ -25,6 +26,8 @@ for (const [name, query] of [
       for (let i = 0; i < 600; i++) window.__ch1.tick(0.05);
     });
   await page.waitForTimeout(2000);
+  // Scene review stills omit transient chat bubbles; the video retains the live UI.
+  await page.addStyleTag({ content: ".ch1-bubble { visibility: hidden !important; }" });
   await page.screenshot({ path: `${out}/${name}.png` });
   await context.close();
 }
@@ -71,7 +74,7 @@ await copyFile(await video.path(), `${out}/npc-behavior.webm`);
 await writeFile(
   `${out}/capture.json`,
   JSON.stringify(
-    { viewport: "1440x900", videoViewport: "1280x800", errors },
+    { viewport: "1440x900", videoViewport: "1280x800", modelVersion: 4, stillsHideChatBubbles: true, errors },
     null,
     2,
   ),

@@ -1,5 +1,27 @@
 {
   "passed": true,
+  "openedVisibility": [
+    {
+      "id": "niel",
+      "visible": true,
+      "occluder": null
+    },
+    {
+      "id": "zhang",
+      "visible": true,
+      "occluder": null
+    },
+    {
+      "id": "zwhy",
+      "visible": true,
+      "occluder": null
+    },
+    {
+      "id": "kezi",
+      "visible": true,
+      "occluder": null
+    }
+  ],
   "audit": {
     "violations": [],
     "snapshot": {
@@ -29,14 +51,52 @@
       },
       "appearance": {
         "finish": "textured",
-        "modelVersion": 3,
+        "modelVersion": 4,
         "modelLoaded": true,
         "error": null,
-        "model": "ch1-room-v3.glb",
+        "model": "ch1-room-v4.glb",
         "embeddedTextureCount": 7,
-        "floorTiles": 91,
+        "floorTiles": 65,
         "wallBlocks": 120,
-        "triangles": 95968,
+        "triangles": 95638,
+        "radius": 7.8,
+        "residentHeight": 3,
+        "practicalLights": [
+          {
+            "id": "stall-strip",
+            "type": "RectAreaLight",
+            "kelvin": 2700,
+            "intensity": 24,
+            "position": [
+              -4.15,
+              3.608,
+              -3.2719999999999994
+            ]
+          },
+          {
+            "id": "wall-sconce",
+            "type": "PointLight",
+            "kelvin": 3000,
+            "intensity": 3.2,
+            "position": [
+              -2.0500000000000003,
+              3.35,
+              -6.6
+            ]
+          },
+          {
+            "id": "desk-reading",
+            "type": "SpotLight",
+            "kelvin": 3200,
+            "intensity": 0.65,
+            "position": [
+              6.236,
+              1.9919999999999998,
+              -2.192
+            ]
+          }
+        ],
+        "exitLightIntensity": 0,
         "materialPaths": [
           "hoop/basketball_color_albedo.png",
           "door/door_lit_color_albedo.png",
@@ -55,7 +115,7 @@
         0,
         4
       ],
-      "bigOwner": null,
+      "bigOwner": "kezi",
       "npcs": [
         {
           "id": "niel",
@@ -66,13 +126,20 @@
           "big": false,
           "anchor": {
             "x": 0,
-            "z": -6.4,
+            "z": -4.7,
             "yaw": 0
           },
           "position": [
-            -0.04076951545860252,
+            -0.06883034292960799,
             0,
-            -6.4
+            -4.7
+          ],
+          "height": 3,
+          "clip": "idle",
+          "head": [
+            -0.031237610130103677,
+            2.0545496952054805,
+            -4.751940963448611
           ],
           "clips": [
             "run",
@@ -83,10 +150,10 @@
           ],
           "history": [
             "dribble",
+            "door",
             "pace",
-            "shot",
             "dribble",
-            "pace",
+            "door",
             "shot"
           ]
         },
@@ -98,14 +165,21 @@
           "reaction": null,
           "big": false,
           "anchor": {
-            "x": -4.15,
-            "z": -5.6,
+            "x": -1.9,
+            "z": -4,
             "yaw": 0
           },
           "position": [
-            -4.15,
+            -1.9,
             0,
-            -5.6
+            -4
+          ],
+          "height": 2.9999999999999987,
+          "clip": "play_mobile_game",
+          "head": [
+            -1.8924214094933032,
+            1.927216312942921,
+            -3.9697778016932292
           ],
           "clips": [
             "jump",
@@ -117,33 +191,42 @@
             "walk",
             "wait",
             "standing_relax",
-            "turn"
+            "turn",
+            "phone_standing"
           ],
           "history": [
             "phone",
-            "turn",
             "rest",
-            "phone",
             "turn",
-            "rest"
+            "phone",
+            "rest",
+            "turn"
           ]
         },
         {
           "id": "zwhy",
           "loaded": true,
           "error": null,
-          "mode": "ambient",
+          "mode": "act",
+          "action": "warmup",
           "reaction": null,
           "big": false,
           "anchor": {
-            "x": -6.7,
-            "z": 0,
-            "yaw": -1.5707963267948966
+            "x": -4.9,
+            "z": 0.2,
+            "yaw": 0
           },
           "position": [
-            -6.7,
+            -4.9,
             0,
-            0
+            0.2
+          ],
+          "height": 3.0000000000000018,
+          "clip": "wait",
+          "head": [
+            -4.893729826897201,
+            2.085339812112234,
+            0.22018659364464385
           ],
           "clips": [
             "wait",
@@ -155,11 +238,11 @@
           ],
           "history": [
             "warmup",
-            "jump",
             "turn",
+            "jump",
             "warmup",
-            "jump",
             "turn",
+            "jump",
             "warmup"
           ]
         },
@@ -167,18 +250,26 @@
           "id": "kezi",
           "loaded": true,
           "error": null,
-          "mode": "ambient",
+          "mode": "watch",
+          "action": "lap",
           "reaction": null,
-          "big": false,
+          "big": true,
           "anchor": {
-            "x": 6.7,
-            "z": 0,
-            "yaw": -1.5707963267948966
+            "x": 5,
+            "z": 0.35,
+            "yaw": 0
           },
           "position": [
-            6.750000000000008,
+            4.558512944544684,
             0,
-            -1.7864598689245738e-14
+            0.12999999999999984
+          ],
+          "height": 3.000000000000001,
+          "clip": "walk",
+          "head": [
+            4.557106164571979,
+            2.2756230643270032,
+            0.10173732013718512
           ],
           "clips": [
             "idle",
@@ -191,7 +282,8 @@
             "stretch",
             "lap",
             "files",
-            "stretch"
+            "stretch",
+            "lap"
           ]
         }
       ]
