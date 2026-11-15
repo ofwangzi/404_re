@@ -32,12 +32,19 @@ try {
   );
   assert.ok(s.appearance.materialPaths.includes("v3/canvas-violet-albedo.png"));
   assert.ok(s.appearance.materialPaths.includes("v3/oak-wood-albedo.png"));
-  assert.equal(s.appearance.modelVersion, 4);
+  assert.equal(s.appearance.modelVersion, 5);
   assert.equal(s.appearance.radius, 7.8);
   assert.ok(s.npcs.every((p) => p.height >= 2.9));
-  assert.deepEqual(s.appearance.practicalLights.map((p) => p.id), ["stall-strip", "wall-sconce", "desk-reading"]);
+  assert.deepEqual(
+    s.appearance.practicalLights.map((p) => p.id),
+    ["stall-strip", "wall-sconce", "left-sconce", "desk-reading"],
+  );
   assert.ok(s.appearance.practicalLights.every((p) => p.intensity > 0));
-  assert.equal(s.appearance.exitLightIntensity, 0, "opening exit remains unlit");
+  assert.equal(
+    s.appearance.exitLightIntensity,
+    0,
+    "opening exit remains unlit",
+  );
   assert.equal(
     s.appearance.modelLoaded,
     true,
@@ -61,7 +68,12 @@ try {
   );
   assert.equal(s.state.npcOpen.zhang, false);
   assert.equal(s.state.doorState, "empty");
-  assert.ok((await page.evaluate(() => window.__ch1.inspectHeadVisibility())).every((p) => p.visible), "opening NPC heads are not hidden by furniture");
+  assert.ok(
+    (await page.evaluate(() => window.__ch1.inspectHeadVisibility())).every(
+      (p) => p.visible,
+    ),
+    "opening NPC heads are not hidden by furniture",
+  );
   assert.ok(s.player[2] < start[2] - 0.4, "W moves in real browser");
   s = await page.evaluate(() => {
     window.dispatchEvent(new KeyboardEvent("keydown", { code: "Space" }));
@@ -88,7 +100,7 @@ try {
     await page.getByText("关卡尚未实装。", { exact: true }).isVisible(),
   );
   await page.getByRole("button", { name: "返回房间" }).click();
-  await page.evaluate(() => window.__ch1.teleport(-2.0, -2.5));
+  await page.evaluate(() => window.__ch1.teleport(-2.7, -1.2));
   await page.keyboard.press("e");
   assert.ok(
     await page
@@ -105,7 +117,10 @@ try {
     for (let i = 0; i < 600; i++) window.__ch1.tick(0.05);
     return window.__ch1.inspectHeadVisibility();
   });
-  assert.ok(openedVisibility.find((p) => p.id === "zhang").visible, JSON.stringify(openedVisibility));
+  assert.ok(
+    openedVisibility.find((p) => p.id === "zhang").visible,
+    JSON.stringify(openedVisibility),
+  );
   for (const stage of ["1-2", "1-3"])
     assert.equal(
       await page.evaluate((s) => window.__ch1.settle(s), stage),
@@ -123,7 +138,10 @@ try {
   await open();
   s = await page.evaluate(() => window.__ch1.snapshot());
   assert.equal(s.state.doorState, "ch2");
-  assert.ok(s.appearance.exitLightIntensity > 0, "only cleared chapter lights the exit");
+  assert.ok(
+    s.appearance.exitLightIntensity > 0,
+    "only cleared chapter lights the exit",
+  );
   assert.equal(s.state.record, 70);
   assert.ok(s.state.seen.includes("reaction:zhang:open"));
   const saved = await page.evaluate(() =>

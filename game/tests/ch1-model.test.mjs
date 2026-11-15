@@ -3,8 +3,8 @@ import { readFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { collide, NPCS, SPAWN, DOOR } from "../src/ch1Room/layout.js";
 const root = new URL("../../", import.meta.url),
-  asset = new URL("art/models/scenes/ch1-room-v4/", root);
-const bytes = await readFile(new URL("ch1-room-v4.glb", asset));
+  asset = new URL("art/models/scenes/ch1-room-v5/", root);
+const bytes = await readFile(new URL("ch1-room-v5.glb", asset));
 assert.equal(bytes.readUInt32LE(0), 0x46546c67);
 assert.equal(bytes.readUInt32LE(4), 2);
 assert.equal(bytes.readUInt32LE(8), bytes.length);
@@ -40,8 +40,12 @@ for (const role of [
   "StallStock",
   "BossEntrance",
   "RecordFace",
+  "StallSign",
   "StallLighting",
   "WallLight",
+  "WallLightLeft",
+  "Bench",
+  "StageBoard",
   "DeskLighting",
 ])
   assert.ok(
@@ -57,7 +61,7 @@ for (const mesh of doc.meshes)
       assert.ok(Number.isFinite(bytes.readFloatLE(start + i * 4)));
   }
 const runtime = await readFile(
-  new URL("game/public/ch1/models/ch1-room-v4.glb", root),
+  new URL("game/public/ch1/models/ch1-room-v5.glb", root),
 );
 assert.equal(
   createHash("sha256").update(bytes).digest("hex"),
@@ -66,10 +70,14 @@ assert.equal(
 const manifest = JSON.parse(
   await readFile(new URL("manifest.json", asset), "utf8"),
 );
-assert.equal(manifest.version, 4);
+assert.equal(manifest.version, 5);
 assert.equal(manifest.radius, 7.8);
-assert.equal(manifest.practicalLights.length, 3);
-assert.ok(doc.materials.some((m) => m.name === "warmGlass" && m.emissiveFactor.some((v) => v > 0)));
+assert.equal(manifest.practicalLights.length, 4);
+assert.ok(
+  doc.materials.some(
+    (m) => m.name === "warmGlass" && m.emissiveFactor.some((v) => v > 0),
+  ),
+);
 for (const target of [...NPCS, DOOR]) {
   let p = { ...SPAWN };
   for (

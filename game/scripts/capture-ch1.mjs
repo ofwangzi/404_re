@@ -11,7 +11,9 @@ const stillViews = [
   ["03-chapter-complete", "view=overview&stage=1-B"],
   ["04-play", ""],
 ];
-for (const [name, query] of process.env.CAPTURE_ONLY_VIDEO === "1" ? [] : stillViews) {
+for (const [name, query] of process.env.CAPTURE_ONLY_VIDEO === "1"
+  ? []
+  : stillViews) {
   const context = await browser.newContext({
       viewport: { width: 1440, height: 900 },
     }),
@@ -27,7 +29,9 @@ for (const [name, query] of process.env.CAPTURE_ONLY_VIDEO === "1" ? [] : stillV
     });
   await page.waitForTimeout(2000);
   // Scene review stills omit transient chat bubbles; the video retains the live UI.
-  await page.addStyleTag({ content: ".ch1-bubble { visibility: hidden !important; }" });
+  await page.addStyleTag({
+    content: ".ch1-bubble { visibility: hidden !important; }",
+  });
   await page.screenshot({ path: `${out}/${name}.png` });
   await context.close();
 }
@@ -74,7 +78,13 @@ await copyFile(await video.path(), `${out}/npc-behavior.webm`);
 await writeFile(
   `${out}/capture.json`,
   JSON.stringify(
-    { viewport: "1440x900", videoViewport: "1280x800", modelVersion: 4, stillsHideChatBubbles: true, errors },
+    {
+      viewport: "1440x900",
+      videoViewport: "1280x800",
+      modelVersion: 5,
+      stillsHideChatBubbles: true,
+      errors,
+    },
     null,
     2,
   ),

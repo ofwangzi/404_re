@@ -29,6 +29,6 @@ await copyTree(
 );
 await mkdir(path.join(target, "models"), { recursive: true });
 await cp(
-  path.join(root, "art/models/scenes/ch1-room-v4/ch1-room-v4.glb"),
-  path.join(target, "models/ch1-room-v4.glb"),
+  path.join(root, "art/models/scenes/ch1-room-v5/ch1-room-v5.glb"),
+  path.join(target, "models/ch1-room-v5.glb"),
 );

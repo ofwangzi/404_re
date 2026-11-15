@@ -93,14 +93,20 @@ export function createResidents(parent, initial, world, params, bubble) {
         if (p.id === "zhang") {
           // Keep the phone's upper-body motion after opening, with standing legs.
           // The source phone clip is seated and otherwise hides him behind the counter.
-          const phone = gltf.animations.find((c) => c.name === "play_mobile_game"),
+          const phone = gltf.animations.find(
+              (c) => c.name === "play_mobile_game",
+            ),
             idle = gltf.animations.find((c) => c.name === "idle"),
             lower = (track) => /(hips|upleg|leg|foot|toe)/i.test(track.name);
           if (phone && idle) {
-            const clip = new THREE.AnimationClip("phone_standing", phone.duration, [
-              ...phone.tracks.filter((t) => !lower(t)).map((t) => t.clone()),
-              ...idle.tracks.filter(lower).map((t) => t.clone()),
-            ]);
+            const clip = new THREE.AnimationClip(
+              "phone_standing",
+              phone.duration,
+              [
+                ...phone.tracks.filter((t) => !lower(t)).map((t) => t.clone()),
+                ...idle.tracks.filter(lower).map((t) => t.clone()),
+              ],
+            );
             actions.phone_standing = mixer.clipAction(clip);
           }
         }
@@ -177,7 +183,12 @@ export function createResidents(parent, initial, world, params, bubble) {
     p.act = { ...act, start: time, origin: p.group.position.clone() };
     p.history.push(act.id);
     if (act.big) bigOwner = p.id;
-    play(p, p.id === "zhang" && state.npcOpen.zhang && act.id === "phone" ? "phone_standing" : act.clip);
+    play(
+      p,
+      p.id === "zhang" && state.npcOpen.zhang && act.id === "phone"
+        ? "phone_standing"
+        : act.clip,
+    );
     if (p.id === "zhang" && act.id === "phone" && !state.npcOpen.zhang)
       say(p, "🎮", true);
     if (p.id === "niel" && act.id === "door") say(p, "…", true);
@@ -207,7 +218,7 @@ export function createResidents(parent, initial, world, params, bubble) {
       next = collide(
         p.group.position.x + (dx / d) * step,
         p.group.position.z + (dz / d) * step,
-        world.obstacles.filter((b) => !(p.id === "zhang" && b.id === "stool")),
+        world.obstacles.filter((b) => !(p.id === "zhang" && b.id === "bench")),
         0.32,
       );
     // Clamp to the authored activity region, except the one-time opening relocation.

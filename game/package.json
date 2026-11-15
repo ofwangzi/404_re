@@ -12,7 +12,7 @@
     "sync-ch1": "node scripts/sync-ch1-assets.mjs",
     "test:browser": "node tests/ch1-room.browser.mjs",
     "capture:ch1": "node scripts/capture-ch1.mjs",
-    "model:ch1": "node scripts/build-ch1-room-v4.mjs"
+    "model:ch1": "node scripts/build-ch1-room-v5.mjs"
   },
   "dependencies": {
     "three": "^0.187.0"

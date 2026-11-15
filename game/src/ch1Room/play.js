@@ -443,20 +443,26 @@ export function mountChapterRoom({
         position: p.group.position.toArray(),
         height: p.rig?.height || null,
         clip: p.rig?.clip || null,
-        head: p.rig?.head?.getWorldPosition(new THREE.Vector3()).toArray() || null,
+        head:
+          p.rig?.head?.getWorldPosition(new THREE.Vector3()).toArray() || null,
         clips: Object.keys(p.rig?.actions || {}),
         history: p.history.slice(),
       })),
     }),
     inspectHeadVisibility() {
       scene.updateMatrixWorld(true);
-      const environment = world.group.getObjectByName("modeled-environment-v4");
+      const environment = world.group.getObjectByName("modeled-environment-v5");
       return cast.people.map((p) => {
         if (!p.rig?.head || !environment) return { id: p.id, visible: false };
         const head = p.rig.head.getWorldPosition(new THREE.Vector3()),
           direction = head.clone().sub(camera.position),
           distance = direction.length(),
-          ray = new THREE.Raycaster(camera.position, direction.normalize(), 0, distance - 0.05),
+          ray = new THREE.Raycaster(
+            camera.position,
+            direction.normalize(),
+            0,
+            distance - 0.05,
+          ),
           hit = ray.intersectObject(environment, true)[0];
         return { id: p.id, visible: !hit, occluder: hit?.object.name || null };
       });

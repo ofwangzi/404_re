@@ -8,8 +8,11 @@ export const CONTROL = {
   interact: 3.4,
   watch: 6,
 };
-export const SPAWN = { x: -0.3, z: 1.8 };
-export const DOOR = { x: 3.8, z: -5.3 };
+export const SPAWN = { x: 0, z: 5.8 };
+export const DOOR = (() => {
+  const [x, , z] = modelPoint("ExitStructure", 0, 0, -0.5);
+  return { x, z };
+})();
 export const RESERVED = [
   { x: -3.9, z: 3.9 },
   { x: 3.9, z: 3.9 },
@@ -19,8 +22,8 @@ export const NPCS = [
     id: "niel",
     name: "信仰尼尔",
     file: "信仰尼尔",
-    x: 0,
-    z: -4.7,
+    x: -1.2,
+    z: -3.6,
     yaw: 0,
     radius: 1.2,
   },
@@ -28,17 +31,17 @@ export const NPCS = [
     id: "zhang",
     name: "老张",
     file: "老张",
-    x: -1.9,
-    z: -4.0,
-    yaw: 0,
+    x: -2.59,
+    z: -2.23,
+    yaw: 0.5,
     radius: 1.0,
   },
   {
     id: "zwhy",
     name: "zwhy",
     file: "zwhy",
-    x: -4.9,
-    z: 0.2,
+    x: -4.6,
+    z: 0.6,
     yaw: 0,
     radius: 1.2,
   },
@@ -46,17 +49,17 @@ export const NPCS = [
     id: "kezi",
     name: "稞子哥",
     file: "稞子哥",
-    x: 5.0,
-    z: 0.35,
-    yaw: 0,
+    x: 4.66,
+    z: -0.47,
+    yaw: -1.0,
     radius: 1.4,
   },
 ];
 export function anchorFor(id, state) {
   const p = NPCS.find((n) => n.id === id);
   if (id === "zhang" && state.npcOpen.zhang) {
-    const [x, , z] = modelPoint("Stall", -6, 0, -6.45);
-    return { x, z, yaw: 0 };
+    const [x, , z] = modelPoint("Stall", 0, 0, -0.85);
+    return { x, z, yaw: 0.42 };
   }
   if (id === "niel" && state.clearedStages.includes("1-3"))
     return { x: state.neilVariant === "A" ? 1.0 : 0, z: -5.2, yaw: Math.PI };

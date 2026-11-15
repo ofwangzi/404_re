@@ -1,7 +1,7 @@
 {
   "viewport": "1440x900",
   "videoViewport": "1280x800",
-  "modelVersion": 4,
+  "modelVersion": 5,
   "stillsHideChatBubbles": true,
   "errors": []
 }
