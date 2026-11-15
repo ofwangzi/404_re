@@ -423,7 +423,8 @@ for (let i = 0; i < 4; i++)
 box("countertop", 3.2, 0.14, 1.2, 0, 1.06, 0, "wood", 0.045);
 for (const x of [-1.5, 1.5])
   for (const z of [-0.55, 0.55]) {
-    const height = z < 0 ? 3.3 : 3.1;
+    // Post tops stay just under the sagging canopy cloth at their depth.
+    const height = z < 0 ? 3.12 : 2.94;
     box(
       "corner post",
       0.15,
@@ -437,7 +438,6 @@ for (const x of [-1.5, 1.5])
     );
     if (z < 0)
       beam([x, 2.6, z], [x + (x < 0 ? 0.5 : -0.5), 3.15, z], 0.055, "wood");
-    cylinder(0.045, 0.045, 0.035, x, 3.05, z + 0.1, "brass");
   }
 box("sign frame", 1.5, 0.42, 0.06, 0, 0.78, 0.62, "wood", 0.02);
 add(
@@ -591,16 +591,17 @@ for (let i = 0; i < 6; i++) {
 
 // Recessed exit at the back-right, angled toward the room center.
 architectureRole = "ExitStructure";
+// Clear opening 2.7 high: the chapter-1 player stands 2.28 tall.
 for (const x of [-1.02, 1.02])
-  box("exit jamb", 0.3, 2.4, 0.7, x, 1.2, 0, "stone", 0.06);
-box("exit lintel", 2.35, 0.3, 0.8, 0, 2.42, 0, "stone", 0.06);
+  box("exit jamb", 0.3, 2.8, 0.7, x, 1.4, 0, "stone", 0.06);
+box("exit lintel", 2.35, 0.3, 0.8, 0, 2.85, 0, "stone", 0.06);
 for (const x of [-0.88, 0.88])
-  box("inside wall", 0.12, 2.3, 1.8, x, 1.15, -0.95, "darkStone", 0.02);
-box("inside ceiling", 1.8, 0.12, 1.8, 0, 2.3, -0.95, "darkStone", 0.02);
+  box("inside wall", 0.12, 2.75, 1.8, x, 1.375, -0.95, "darkStone", 0.02);
+box("inside ceiling", 1.8, 0.12, 1.8, 0, 2.75, -0.95, "darkStone", 0.02);
 box("passage floor", 1.8, 0.08, 1.9, 0, -0.03, -0.95, "darkStone", 0.015);
-box("passage darkness", 1.8, 2.3, 0.12, 0, 1.15, -1.85, "darkStone", 0.005);
-box("left wall infill", 0.4, 2.3, 1.5, -1.1, 1.15, -0.8, "stone", 0.035);
-box("right wall infill", 0.6, 2.3, 1.5, 1.2, 1.15, -0.8, "stone", 0.035);
+box("passage darkness", 1.8, 2.75, 0.12, 0, 1.375, -1.85, "darkStone", 0.005);
+box("left wall infill", 0.4, 2.75, 1.5, -1.1, 1.375, -0.8, "stone", 0.035);
+box("right wall infill", 0.6, 2.75, 1.5, 1.2, 1.375, -0.8, "stone", 0.035);
 solid("door-left", -1.02, 0, 0.3, 0.7);
 solid("door-right", 1.02, 0, 0.3, 0.7);
 solid("door-left-infill", -1.1, -0.8, 0.4, 1.5);
@@ -768,10 +769,10 @@ function leaf(x, y, z, size, angle = 0) {
 architectureRole = "Plants";
 for (const [px, pz] of [
   [-6.7, 0.9],
-  [-4.0, -5.7],
+  [-3.0, -6.2],
   [1.5, -6.8],
   [5.6, -4.2],
-  [6.8, 0.9],
+  [5.9, 3.6],
   [4.8, 4.6],
   [-4.8, 4.6],
 ]) {
@@ -796,7 +797,7 @@ for (const [px, pz] of [
 }
 const vine = [];
 for (let i = 0; i < 12; i++) {
-  const p = modelPoint("ExitStructure", 1.25, 3.3 - i * 0.16, -0.1);
+  const p = modelPoint("ExitStructure", 1.3, 2.6 - i * 0.16, 0.3);
   vine.push([p[0] + Math.sin(i * 0.8) * 0.1, p[1], p[2]]);
   if (i % 2 === 0) {
     leaf(p[0] + 0.1, p[1], p[2] + 0.07, 0.15, 0.6);
@@ -825,19 +826,19 @@ box("strip diffuser", 2.8, 0.035, 0.13, 0, 3.0, 0.62, "warmGlass", 0.008);
 
 function sconce(role) {
   architectureRole = role;
-  box("sconce wall plate", 0.23, 0.48, 0.08, 0, 3.48, 0, "brass", 0.07);
+  box("sconce wall plate", 0.23, 0.48, 0.08, 0, 2.2, 0, "brass", 0.07);
   tube(
     [
-      [0, 3.62, 0.03],
-      [0, 3.79, 0.26],
-      [0, 3.61, 0.43],
+      [0, 2.34, 0.03],
+      [0, 2.51, 0.26],
+      [0, 2.33, 0.43],
     ],
     0.037,
     "brass",
   );
-  cylinder(0.15, 0.15, 0.36, 0, 3.35, 0.43, "warmGlass");
-  cylinder(0.17, 0.17, 0.065, 0, 3.565, 0.43, "brass");
-  cylinder(0.17, 0.12, 0.065, 0, 3.135, 0.43, "brass");
+  cylinder(0.15, 0.15, 0.36, 0, 2.07, 0.43, "warmGlass");
+  cylinder(0.17, 0.17, 0.065, 0, 2.285, 0.43, "brass");
+  cylinder(0.17, 0.12, 0.065, 0, 1.855, 0.43, "brass");
 }
 sconce("WallLight");
 sconce("WallLightLeft");
@@ -950,9 +951,9 @@ const manifest = {
   playerScale: PLAYER_SCALE,
   practicalLights: PRACTICALS,
   portal: {
-    position: modelPoint("ExitStructure", 0, 1.15, -1.7),
+    position: modelPoint("ExitStructure", 0, 1.35, -1.7),
     width: 1.7,
-    height: 2.2,
+    height: 2.7,
   },
   floorTiles: tiles,
   wallBlocks,

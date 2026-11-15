@@ -23,9 +23,9 @@ const frames = {
   StageSign: { to: [-5.5, -0.4], yaw: 0.5 },
   Workstation: { to: [6.15, -0.7], yaw: -1.35 },
   DeskLighting: { to: [6.15, -0.7], yaw: -1.35 },
-  PullUpBar: { to: [6.5, 2.3], yaw: -1.2 },
-  WallLight: { to: [-3.3, -6.5], yaw: 0 },
-  WallLightLeft: { to: [-6.55, -3.6], yaw: Math.PI / 2 },
+  PullUpBar: { to: [6.3, 2.2], yaw: -0.34 },
+  WallLight: { to: [-3.26, -6.43], yaw: 0 },
+  WallLightLeft: { to: [-6.32, -3.47], yaw: Math.PI / 2 },
 };
 export function frameFor(role) {
   const f = frames[role];
@@ -62,7 +62,7 @@ export const PRACTICALS = [
     type: "point",
     color: "#ffc589",
     kelvin: 3000,
-    position: modelPoint("WallLight", 0, 3.35, 0.43),
+    position: modelPoint("WallLight", 0, 2.07, 0.43),
     intensity: 3.2,
     distance: 3.8,
   },
@@ -72,7 +72,7 @@ export const PRACTICALS = [
     type: "point",
     color: "#ffc589",
     kelvin: 3000,
-    position: modelPoint("WallLightLeft", 0, 3.35, 0.43),
+    position: modelPoint("WallLightLeft", 0, 2.07, 0.43),
     intensity: 3.2,
     distance: 3.8,
   },
