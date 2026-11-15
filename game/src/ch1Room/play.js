@@ -348,26 +348,28 @@ export function mountChapterRoom({
       line.position.x = activity ? p.anchor.x : p.group.position.x;
       line.position.z = activity ? p.anchor.z : p.group.position.z;
     }
-    const overview = params.get("view") === "overview",
-      dist = (overview ? 41.5 : 40) * Math.max(1, 1.15 / camera.aspect),
-      pitch = overview ? 0.5 : 0.48,
-      target = new THREE.Vector3(
-        overview ? 0 : position.x * 0.14,
-        1.05,
-        overview ? -0.4 : position.z * 0.14 - 0.5,
-      );
-    camera.fov = 18;
-    camera.updateProjectionMatrix();
-    camera.position
-      .copy(target)
-      .add(
-        new THREE.Vector3(
-          Math.sin(yaw) * Math.cos(pitch),
-          Math.sin(pitch),
-          Math.cos(yaw) * Math.cos(pitch),
-        ).multiplyScalar(dist),
-      );
-    camera.lookAt(target);
+    if (!params.has("camfree")) {
+      const overview = params.get("view") === "overview",
+        dist = (overview ? 41.5 : 40) * Math.max(1, 1.15 / camera.aspect),
+        pitch = overview ? 0.5 : 0.48,
+        target = new THREE.Vector3(
+          overview ? 0 : position.x * 0.14,
+          1.05,
+          overview ? -0.4 : position.z * 0.14 - 0.5,
+        );
+      camera.fov = 18;
+      camera.updateProjectionMatrix();
+      camera.position
+        .copy(target)
+        .add(
+          new THREE.Vector3(
+            Math.sin(yaw) * Math.cos(pitch),
+            Math.sin(pitch),
+            Math.cos(yaw) * Math.cos(pitch),
+          ).multiplyScalar(dist),
+        );
+      camera.lookAt(target);
+    }
     const near = nearest();
     ui.prompt(
       !ui.modal && near
@@ -469,6 +471,21 @@ export function mountChapterRoom({
     },
     interact,
     settle,
+    camera,
+    handheldInfo() {
+      const p = cast.people.find((q) => q.id === "zhang");
+      if (!p?.rig) return null;
+      const v = (o) =>
+        o?.getWorldPosition(new THREE.Vector3()).toArray() || null;
+      return {
+        clip: p.rig.clip,
+        visible: !!p.handheld?.visible,
+        leftHand: v(p.rig.leftHand),
+        rightHand: v(p.rig.rightHand),
+        head: v(p.rig.head),
+        prop: v(p.handheld),
+      };
+    },
     teleport(x, z) {
       const p = collide(x, z, world.obstacles);
       position.set(p.x, 0, p.z);

@@ -42,11 +42,21 @@
 - 摊后盆栽再移到 `(-1.9, -6.4)`，让开绕柜台右端的落脚点和走道。
 - 头部可见性验收对开张老张放宽为「允许被自家摊位（Stall*）遮挡」：他站在柜台后篷下，单射线擦到灯架属正常经营位，不算埋进建筑；墙／看板／长椅遮挡仍判失败。
 
+## 老张掌上游戏机道具（2026-11-16 实机反馈）
+
+用户指出老张玩手机片段「拿的是空手」，要求补一个游戏机模型。道具为运行时程序化生成（不进 GLB），见 `game/src/ch1Room/handheld.js`：
+
+- 横版掌机：外壳＋左右圆握把＋像素游戏屏＋十字键＋四色按键。屏幕是 128×80 canvas 小游戏（星空／地面／水管／SCORE 0404），NearestFilter 像素风、自发光，近看能读出画面。
+- 抓握由 `actors.js` 每帧驱动：读 Mixamo `LeftHand/RightHand/Head`，把掌机放在两手中点并略向头抬升，屏幕朝上贴合俯视机位与低头视线；仅 `play_mobile_game`／`phone_standing` 显示，行走／idle／对话隐藏。
+- 握把跨度按实机手距标定约 0.54，两拳握住两端；屏幕近水平，避免俯视机位下退化为侧边一条。
+- 特写验收：`game/review/u1/handheld-seated.png`、`handheld-standing.png`；调试机位 `?camfree=1` 与 `__ch1.handheldInfo()`。
+
 ## 文件与重建
 
 - `ch1-room-v5.glb`：57 个网格，95,564 个三角形；内嵌原 ImageGen PNG 原图字节，未新增或伪造贴图。
 - `manifest.json`：几何、材质、4 处光源、出口面、工位锚点与碰撞数据。
 - 制作源：`game/scripts/build-ch1-room-v5.mjs`；共用尺寸、坐标帧与灯位：`game/src/ch1Room/design.js`。
+- 老张掌机为运行时道具：`game/src/ch1Room/handheld.js`（不占 GLB 网格／三角形）。
 - 在 `game/` 执行 `npm run model:ch1` 生成美术模型、运行副本与清单；`npm run sync-ch1` 同步材质与模型；`npm run build` 构建游戏。
 
 ## 验收

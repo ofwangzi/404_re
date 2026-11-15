@@ -3,6 +3,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { NPCS, anchorFor, collide, DOOR } from "./layout.js";
 import { chooseBehavior, desiredState, CHAT } from "./behaviors.js";
 import { RESIDENT_HEIGHT, BASKET, modelPoint } from "./design.js";
+import { createHandheld, gripHandheld } from "./handheld.js";
 const loader = new GLTFLoader();
 const lerpAngle = (a, b, k) =>
   a + Math.atan2(Math.sin(b - a), Math.cos(b - a)) * Math.min(1, k);
@@ -110,7 +111,7 @@ export function createResidents(parent, initial, world, params, bubble) {
             actions.phone_standing = mixer.clipAction(clip);
           }
         }
-        let hips, head, spine, rightArm, leftArm;
+        let hips, head, spine, rightArm, leftArm, leftHand, rightHand;
         model.traverse((o) => {
           if (o.isMesh) {
             o.castShadow = o.receiveShadow = true;
@@ -122,6 +123,8 @@ export function createResidents(parent, initial, world, params, bubble) {
             if (/spine2$/i.test(o.name)) spine = o;
             if (/rightarm$/i.test(o.name)) rightArm = o;
             if (/leftarm$/i.test(o.name)) leftArm = o;
+            if (/lefthand$/i.test(o.name)) leftHand = o;
+            if (/righthand$/i.test(o.name)) rightHand = o;
           }
         });
         actions.idle?.play();
@@ -149,11 +152,17 @@ export function createResidents(parent, initial, world, params, bubble) {
           spine,
           rightArm,
           leftArm,
+          leftHand,
+          rightHand,
           scale,
           height: grounded.max.y - grounded.min.y,
           clip: "idle",
           y: model.position.y,
         };
+        if (p.id === "zhang") {
+          p.handheld = createHandheld();
+          p.group.add(p.handheld);
+        }
         p.loaded = true;
         p.next = time + 4 + Math.random() * 3;
         if (p.id === "zhang" && !state.npcOpen.zhang)
@@ -275,6 +284,7 @@ export function createResidents(parent, initial, world, params, bubble) {
         p.mode = "ambient";
         play(p, "idle");
         p.rig?.mixer.update(dt);
+        if (p.handheld) p.handheld.visible = false;
         continue;
       }
       const waiting =
@@ -490,6 +500,12 @@ export function createResidents(parent, initial, world, params, bubble) {
         if (p.reaction?.type === "shake" && r.head)
           r.head.rotation.y +=
             Math.sin((time - p.reaction.start) * Math.PI * 4) * 0.22;
+        if (p.handheld)
+          gripHandheld(
+            p.handheld,
+            r,
+            r.clip === "play_mobile_game" || r.clip === "phone_standing",
+          );
         // Mobile-game clip has a seated lower-body pose in this asset.
       }
       if (d <= 6 && !talking && time - p.lastChat >= 20) {
