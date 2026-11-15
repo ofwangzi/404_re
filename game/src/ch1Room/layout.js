@@ -31,8 +31,8 @@ export const NPCS = [
     id: "zhang",
     name: "老张",
     file: "老张",
-    x: -2.59,
-    z: -2.23,
+    x: -2.595,
+    z: -2.107,
     yaw: 0.5,
     radius: 1.0,
   },
@@ -58,7 +58,7 @@ export const NPCS = [
 export function anchorFor(id, state) {
   const p = NPCS.find((n) => n.id === id);
   if (id === "zhang" && state.npcOpen.zhang) {
-    const [x, , z] = modelPoint("Stall", 0, 0, -0.85);
+    const [x, , z] = modelPoint("Stall", 0, 0, -1.05);
     return { x, z, yaw: 0.42 };
   }
   if (id === "niel" && state.clearedStages.includes("1-3"))
@@ -74,13 +74,21 @@ export function collide(x, z, obstacles, radius = PLAYER_RADIUS) {
   }
   for (const b of obstacles) {
     if (b.disabled) continue;
-    const dx = x - b.x,
-      dz = z - b.z,
-      px = b.w / 2 + radius - Math.abs(dx),
-      pz = b.d / 2 + radius - Math.abs(dz);
+    // Resolve in the obstacle's local frame so rotated counters keep a tight
+    // footprint; a world AABB would swallow the lane behind the stall.
+    const c = Math.cos(b.yaw || 0),
+      s = Math.sin(b.yaw || 0),
+      dx = x - b.x,
+      dz = z - b.z;
+    let lx = dx * c - dz * s,
+      lz = dx * s + dz * c;
+    const px = b.w / 2 + radius - Math.abs(lx),
+      pz = b.d / 2 + radius - Math.abs(lz);
     if (px > 0 && pz > 0) {
-      if (px < pz) x += (dx < 0 ? -1 : 1) * px;
-      else z += (dz < 0 ? -1 : 1) * pz;
+      if (px < pz) lx += (lx < 0 ? -1 : 1) * px;
+      else lz += (lz < 0 ? -1 : 1) * pz;
+      x = b.x + lx * c + lz * s;
+      z = b.z - lx * s + lz * c;
     }
   }
   const bounded = Math.hypot(x, z);

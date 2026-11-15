@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { NPCS, anchorFor, collide, DOOR } from "./layout.js";
 import { chooseBehavior, desiredState, CHAT } from "./behaviors.js";
-import { RESIDENT_HEIGHT, BASKET } from "./design.js";
+import { RESIDENT_HEIGHT, BASKET, modelPoint } from "./design.js";
 const loader = new GLTFLoader();
 const lerpAngle = (a, b, k) =>
   a + Math.atan2(Math.sin(b - a), Math.cos(b - a)) * Math.min(1, k);
@@ -221,7 +221,6 @@ export function createResidents(parent, initial, world, params, bubble) {
         world.obstacles.filter((b) => !(p.id === "zhang" && b.id === "bench")),
         0.32,
       );
-    // Clamp to the authored activity region, except the one-time opening relocation.
     p.group.position.x = next.x;
     p.group.position.z = next.z;
     p.yaw = lerpAngle(p.yaw, Math.atan2(dx, dz), dt * 8);
@@ -306,8 +305,22 @@ export function createResidents(parent, initial, world, params, bubble) {
         const r = p.reaction,
           elapsed = time - r.start;
         if (r.type === "open" && p.id === "zhang") {
-          play(p, "walk");
-          move(p, p.anchor.x, p.anchor.z, dt);
+          // Slide off the seat still seated, then round the bench end: standing
+          // up in place or walking straight would pass through seat/backrest.
+          const legs = [
+            modelPoint("Bench", 0, 0, 0.55),
+            modelPoint("Bench", 1.45, 0, 0.6),
+            modelPoint("Stall", 2.2, 0, 0.9),
+            modelPoint("Stall", 2.2, 0, -1.0),
+            [p.anchor.x, 0, p.anchor.z],
+          ];
+          r.leg ??= 0;
+          const done = r.leg >= legs.length,
+            [lx, , lz] = legs[Math.min(r.leg, legs.length - 1)];
+          play(p, done ? "idle" : r.leg === 0 ? "play_mobile_game" : "walk");
+          if (!done && move(p, lx, lz, dt)) r.leg++;
+          // End the relocation once he reaches the post, not on a fixed clock.
+          if (done) r.duration = Math.min(r.duration, elapsed + 0.05);
           world.cloth.visible = elapsed < 0.7;
         } else if (r.type === "open" && p.id === "niel") {
           play(p, "walk");
@@ -332,7 +345,11 @@ export function createResidents(parent, initial, world, params, bubble) {
         }
       } else if (!p.act && p.reactions.length && !bigOwner && !talking) {
         const type = p.reactions.shift();
-        p.reaction = { type, start: time, duration: type === "open" ? 3 : 1.3 };
+        p.reaction = {
+          type,
+          start: time,
+          duration: type === "open" ? (p.id === "zhang" ? 12 : 3) : 1.3,
+        };
         bigOwner = p.id;
         say(p, type === "ending" ? "！" : p.id === "zhang" ? "$" : "！", true);
       } else if (!p.act && time >= p.next && !talking) {

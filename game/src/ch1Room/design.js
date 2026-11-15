@@ -9,17 +9,20 @@ export const PLAYER_RADIUS = 0.42;
 // Furniture is authored in local coordinates (front = +Z) and placed with a
 // yaw so counters and boards face into the room like the reference.
 const frames = {
-  Stall: { to: [-4.9, -4.3], yaw: 0.42 },
-  StallCover: { to: [-4.9, -4.3], yaw: 0.42 },
-  StallStock: { to: [-4.9, -4.3], yaw: 0.42 },
-  StallLighting: { to: [-4.9, -4.3], yaw: 0.42 },
-  StallSign: { to: [-4.9, -4.3], yaw: 0.42 },
+  // Stall stands off the wall so a walkable lane remains behind the counter.
+  Stall: { to: [-4.45, -3.9], yaw: 0.42 },
+  StallCover: { to: [-4.45, -3.9], yaw: 0.42 },
+  StallStock: { to: [-4.45, -3.9], yaw: 0.42 },
+  StallLighting: { to: [-4.45, -3.9], yaw: 0.42 },
+  StallSign: { to: [-4.45, -3.9], yaw: 0.42 },
   Bench: { to: [-2.7, -2.3], yaw: 0.5 },
   ExitStructure: { to: [4.3, -6.1], yaw: -0.6 },
   BossEntrance: { to: [0.4, -7.3], yaw: 0 },
-  RecordBoard: { to: [6.35, -3.25], yaw: -1.25 },
-  RecordFace: { to: [6.35, -3.25], yaw: -1.25 },
-  StageBoard: { to: [-6.9, -2.2], yaw: 1.25 },
+  // Boards stand in front of the coping inner face (7.16) so wall caps never
+  // cut across their faces where the wall drops from three courses to two.
+  RecordBoard: { to: [6.18, -3.16], yaw: -1.25 },
+  RecordFace: { to: [6.18, -3.16], yaw: -1.25 },
+  StageBoard: { to: [-6.72, -2.14], yaw: 1.25 },
   StageSign: { to: [-5.5, -0.4], yaw: 0.5 },
   Workstation: { to: [6.15, -0.7], yaw: -1.35 },
   DeskLighting: { to: [6.15, -0.7], yaw: -1.35 },

@@ -244,15 +244,14 @@ function tube(points, r, key, role = architectureRole) {
 }
 function solid(id, x, z, w, d) {
   const frame = frameFor(architectureRole),
-    c = Math.cos(frame.yaw),
-    s = Math.sin(frame.yaw),
     point = modelPoint(architectureRole, x, 0, z);
   colliders.push({
     id,
     x: point[0],
     z: point[2],
-    w: Math.abs(w * c) + Math.abs(d * s),
-    d: Math.abs(w * s) + Math.abs(d * c),
+    w,
+    d,
+    yaw: frame.yaw,
   });
 }
 function clip(poly, a, b, c) {
@@ -663,6 +662,8 @@ add(
 solid("record-board", 0, 0, 0.4, 0.3);
 architectureRole = "StageBoard";
 box("stage frame", 1.7, 1.0, 0.12, 0, 1.9, 0, "darkStone", 0.06);
+for (const x of [-0.6, 0.6])
+  box("stage bracket", 0.12, 0.12, 0.2, x, 1.9, -0.12, "metal", 0.02);
 box("stage header", 1.4, 0.14, 0.02, 0, 2.22, 0.07, "ivory", 0.005);
 for (let i = 0; i < 4; i++)
   box(
@@ -769,9 +770,9 @@ function leaf(x, y, z, size, angle = 0) {
 architectureRole = "Plants";
 for (const [px, pz] of [
   [-6.7, 0.9],
-  [-3.0, -6.2],
+  [-1.9, -6.4],
   [1.5, -6.8],
-  [5.6, -4.2],
+  [5.2, -4.5],
   [5.9, 3.6],
   [4.8, 4.6],
   [-4.8, 4.6],
