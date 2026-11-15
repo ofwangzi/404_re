@@ -164,7 +164,7 @@ export function createResidents(parent, initial, world, params, bubble) {
           p.group.add(p.handheld);
         }
         p.loaded = true;
-        p.next = time + 4 + Math.random() * 3;
+        p.next = time + 1.5 + Math.random() * 2;
         if (p.id === "zhang" && !state.npcOpen.zhang)
           play(p, "play_mobile_game");
       } catch (e) {
@@ -179,14 +179,14 @@ export function createResidents(parent, initial, world, params, bubble) {
     const next = r.actions[clip] || r.actions.idle;
     if (!next) return;
     const old = r.actions[r.clip];
-    next.reset().setEffectiveTimeScale(p.recordSpeed).fadeIn(0.2).play();
-    old?.fadeOut(0.2);
+    next.reset().setEffectiveTimeScale(p.recordSpeed).fadeIn(0.3).play();
+    old?.fadeOut(0.3);
     r.clip = next.getClip().name;
   }
   function cancel(p) {
     if (bigOwner === p.id) bigOwner = null;
     p.act = null;
-    p.next = time + 4 + Math.random() * 4;
+    p.next = time + 2 + Math.random() * 2;
   }
   function start(p, act) {
     p.act = { ...act, start: time, origin: p.group.position.clone() };
@@ -351,7 +351,7 @@ export function createResidents(parent, initial, world, params, bubble) {
           p.group.rotation.z = 0;
           p.reaction = null;
           if (bigOwner === p.id) bigOwner = null;
-          p.next = time + 4;
+          p.next = time + 2;
         }
       } else if (!p.act && p.reactions.length && !bigOwner && !talking) {
         const type = p.reactions.shift();
@@ -388,7 +388,7 @@ export function createResidents(parent, initial, world, params, bubble) {
               p.anchor.x + Math.cos(angle) * 1.0,
               p.anchor.z + Math.sin(angle) * 1.0,
               dt,
-              1.6,
+              1.2,
             );
           }
           if (a.id === "sprint")
@@ -448,7 +448,17 @@ export function createResidents(parent, initial, world, params, bubble) {
         }
       }
       if (!p.act && !p.reaction && mode !== "talk" && mode !== "engage") {
-        play(p, sleepy ? "play_mobile_game" : "idle");
+        // Idle variety keeps the room alive between activities instead of four
+        // identical standing idles; each resident offsets the cycle.
+        const variants = ["idle", "standing_relax", "fold_arms", "wait"];
+        play(
+          p,
+          sleepy
+            ? "play_mobile_game"
+            : variants[
+                (Math.floor(time / 6) + people.indexOf(p)) % variants.length
+              ],
+        );
         p.yaw = lerpAngle(p.yaw, p.anchor.yaw, dt * 3);
       }
       if (d <= 6 && !p.near && time - p.greetAt >= 15) {

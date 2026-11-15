@@ -5,7 +5,7 @@
   "embeddedTextures": 5,
   "radius": 7.8,
   "residentHeight": 3,
-  "playerScale": 1.35,
+  "playerScale": 1.1475,
   "practicalLights": [
     {
       "id": "stall-strip",

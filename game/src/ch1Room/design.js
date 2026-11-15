@@ -3,7 +3,7 @@
 export const ROOM_SCALE = 0.78;
 export const ROOM_RADIUS = Number((10 * ROOM_SCALE).toFixed(2));
 export const RESIDENT_HEIGHT = 3.0;
-export const PLAYER_SCALE = 1.35;
+export const PLAYER_SCALE = 1.1475;
 export const PLAYER_RADIUS = 0.42;
 
 // Furniture is authored in local coordinates (front = +Z) and placed with a
