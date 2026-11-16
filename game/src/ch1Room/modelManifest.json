@@ -1,0 +1,388 @@
+{
+  "version": 5,
+  "reference": "用户参考图 2026-11-15（方砖地面 / NEIL SHOP / 长椅 / 入口台阶）",
+  "model": "ch1-room-v5.glb",
+  "embeddedTextures": 5,
+  "radius": 7.8,
+  "residentHeight": 3,
+  "playerScale": 1.1475,
+  "practicalLights": [
+    {
+      "id": "stall-strip",
+      "fixture": "StallLighting",
+      "type": "area",
+      "color": "#ffd3a0",
+      "kelvin": 2700,
+      "position": [
+        -4.197188519103067,
+        3,
+        -3.333884857006369
+      ],
+      "target": [
+        -4.409223954694043,
+        1,
+        -3.808691105968769
+      ],
+      "intensity": 24,
+      "width": 3,
+      "height": 0.3
+    },
+    {
+      "id": "wall-sconce",
+      "fixture": "WallLight",
+      "type": "point",
+      "color": "#ffc589",
+      "kelvin": 3000,
+      "position": [
+        -3.26,
+        2.07,
+        -6
+      ],
+      "intensity": 3.2,
+      "distance": 3.8
+    },
+    {
+      "id": "left-sconce",
+      "fixture": "WallLightLeft",
+      "type": "point",
+      "color": "#ffc589",
+      "kelvin": 3000,
+      "position": [
+        -5.890000000000001,
+        2.07,
+        -3.47
+      ],
+      "intensity": 3.2,
+      "distance": 3.8
+    },
+    {
+      "id": "desk-reading",
+      "fixture": "DeskLighting",
+      "type": "spot",
+      "color": "#ffe0b5",
+      "kelvin": 3200,
+      "position": [
+        6.367437609638317,
+        1.66,
+        -0.46183852974342204
+      ],
+      "target": [
+        6.229250969402519,
+        1.23,
+        -0.66654430020518
+      ],
+      "intensity": 0.65,
+      "distance": 3.2,
+      "angle": 0.95,
+      "penumbra": 1
+    }
+  ],
+  "portal": {
+    "position": [
+      5.25989220477156,
+      1.35,
+      -7.503070545346453
+    ],
+    "width": 1.7,
+    "height": 2.7
+  },
+  "floorTiles": 97,
+  "wallBlocks": 87,
+  "meshCount": 57,
+  "triangles": 95564,
+  "roles": [
+    "Floor",
+    "Architecture",
+    "Stall",
+    "StallSign",
+    "StallCover",
+    "StallStock",
+    "Bench",
+    "Basketball",
+    "ExitStructure",
+    "BossEntrance",
+    "RecordBoard",
+    "RecordFace",
+    "StageBoard",
+    "StageSign",
+    "Workstation",
+    "PullUpBar",
+    "Cones",
+    "Plants",
+    "StallLighting",
+    "WallLight",
+    "WallLightLeft",
+    "DeskLighting"
+  ],
+  "materials": {
+    "floor": {
+      "color": 13615834,
+      "roughness": 0.94,
+      "texture": "v3/stone-lavender-albedo.png"
+    },
+    "stone": {
+      "color": 15130601,
+      "roughness": 0.9,
+      "texture": "v3/stone-lavender-albedo.png"
+    },
+    "darkStone": {
+      "color": 4801101,
+      "roughness": 0.96,
+      "texture": "v3/stone-lavender-albedo.png"
+    },
+    "wood": {
+      "color": 15916998,
+      "roughness": 0.78,
+      "texture": "v3/oak-wood-albedo.png"
+    },
+    "violet": {
+      "color": 16777215,
+      "roughness": 0.98,
+      "texture": "v3/canvas-violet-albedo.png",
+      "doubleSide": true
+    },
+    "ivory": {
+      "color": 16777215,
+      "roughness": 0.98,
+      "texture": "v3/canvas-ivory-albedo.png",
+      "doubleSide": true
+    },
+    "metal": {
+      "color": 11182754,
+      "roughness": 0.5,
+      "metalness": 0.5
+    },
+    "brass": {
+      "color": 11965528,
+      "roughness": 0.45,
+      "metalness": 0.65
+    },
+    "teal": {
+      "color": 6990758,
+      "roughness": 0.4,
+      "metalness": 0.15
+    },
+    "orange": {
+      "color": 14974249,
+      "roughness": 0.65
+    },
+    "clay": {
+      "color": 11822399,
+      "roughness": 0.8
+    },
+    "red": {
+      "color": 10433322,
+      "roughness": 0.4
+    },
+    "paper": {
+      "color": 14932938,
+      "roughness": 0.94
+    },
+    "foliage": {
+      "color": 7308868,
+      "roughness": 0.93
+    },
+    "screen": {
+      "color": 16777215,
+      "roughness": 0.86
+    },
+    "badge": {
+      "color": 16777215,
+      "roughness": 0.86,
+      "texture": "kezi/badge_color_albedo.png"
+    },
+    "warmGlass": {
+      "color": 16771530,
+      "roughness": 0.55,
+      "emissive": 16762756,
+      "emissiveIntensity": 1.6
+    },
+    "lampShade": {
+      "color": 4865077,
+      "roughness": 0.42,
+      "metalness": 0.45
+    }
+  },
+  "colliders": [
+    {
+      "id": "counter",
+      "x": -4.45,
+      "z": -3.9,
+      "w": 3.2,
+      "d": 1.2,
+      "yaw": 0.42
+    },
+    {
+      "id": "bench",
+      "x": -2.7,
+      "z": -2.3,
+      "w": 1.8,
+      "d": 0.6,
+      "yaw": 0.5
+    },
+    {
+      "id": "door-left",
+      "x": 3.4581576727921277,
+      "z": -6.6759353228629355,
+      "w": 0.3,
+      "d": 0.7,
+      "yaw": -0.6
+    },
+    {
+      "id": "door-right",
+      "x": 5.141842327207872,
+      "z": -5.524064677137064,
+      "w": 0.3,
+      "d": 0.7,
+      "yaw": -0.6
+    },
+    {
+      "id": "door-left-infill",
+      "x": 3.843844802315382,
+      "z": -7.381375212662281,
+      "w": 0.4,
+      "d": 1.5,
+      "yaw": -0.6
+    },
+    {
+      "id": "door-right-infill",
+      "x": 5.742116716607642,
+      "z": -6.0826975238536996,
+      "w": 0.6,
+      "d": 1.5,
+      "yaw": -0.6
+    },
+    {
+      "id": "record-board",
+      "x": 6.18,
+      "z": -3.16,
+      "w": 0.4,
+      "d": 0.3,
+      "yaw": -1.25
+    },
+    {
+      "id": "stage-board",
+      "x": -6.72,
+      "z": -2.14,
+      "w": 0.4,
+      "d": 0.3,
+      "yaw": 1.25
+    },
+    {
+      "id": "stage-sign",
+      "x": -5.5,
+      "z": -0.4,
+      "w": 0.3,
+      "d": 0.3,
+      "yaw": 0.5
+    },
+    {
+      "id": "desk",
+      "x": 6.15,
+      "z": -0.7,
+      "w": 1.9,
+      "d": 1.02,
+      "yaw": -1.35
+    },
+    {
+      "id": "bar",
+      "x": 6.53344096449857,
+      "z": 1.5400717341301577,
+      "w": 0.65,
+      "d": 0.48,
+      "yaw": -0.34
+    },
+    {
+      "id": "bar",
+      "x": 6.06655903550143,
+      "z": 2.8599282658698426,
+      "w": 0.65,
+      "d": 0.48,
+      "yaw": -0.34
+    },
+    {
+      "id": "cone",
+      "x": 0.9,
+      "z": -0.9,
+      "w": 0.38,
+      "d": 0.38,
+      "yaw": 0
+    },
+    {
+      "id": "cone",
+      "x": 2.7,
+      "z": -2.3,
+      "w": 0.38,
+      "d": 0.38,
+      "yaw": 0
+    },
+    {
+      "id": "cone",
+      "x": 3.6,
+      "z": 0.9,
+      "w": 0.38,
+      "d": 0.38,
+      "yaw": 0
+    },
+    {
+      "id": "plant-pot",
+      "x": -6.7,
+      "z": 0.9,
+      "w": 0.6,
+      "d": 0.6,
+      "yaw": 0
+    },
+    {
+      "id": "plant-pot",
+      "x": -1.9,
+      "z": -6.4,
+      "w": 0.6,
+      "d": 0.6,
+      "yaw": 0
+    },
+    {
+      "id": "plant-pot",
+      "x": 1.5,
+      "z": -6.8,
+      "w": 0.6,
+      "d": 0.6,
+      "yaw": 0
+    },
+    {
+      "id": "plant-pot",
+      "x": 5.2,
+      "z": -4.5,
+      "w": 0.6,
+      "d": 0.6,
+      "yaw": 0
+    },
+    {
+      "id": "plant-pot",
+      "x": 5.9,
+      "z": 3.6,
+      "w": 0.6,
+      "d": 0.6,
+      "yaw": 0
+    },
+    {
+      "id": "plant-pot",
+      "x": 4.8,
+      "z": 4.6,
+      "w": 0.6,
+      "d": 0.6,
+      "yaw": 0
+    },
+    {
+      "id": "plant-pot",
+      "x": -4.8,
+      "z": 4.6,
+      "w": 0.6,
+      "d": 0.6,
+      "yaw": 0
+    }
+  ],
+  "workstation": {
+    "x": 6.15,
+    "z": -0.7
+  }
+}

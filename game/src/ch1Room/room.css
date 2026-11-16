@@ -1,0 +1,143 @@
+.ch1-ui {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  color: #3a3350;
+  font-family: system-ui, sans-serif;
+}
+.ch1-prompt {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 16px;
+  border: 2px solid #655970;
+  background: #f8f3e6;
+  font-size: 16px;
+}
+.ch1-dialog {
+  pointer-events: auto;
+  position: absolute;
+  left: 50%;
+  bottom: 64px;
+  transform: translateX(-50%);
+  width: min(640px, calc(100vw - 48px));
+  padding: 24px;
+  background: #f8f3e6;
+  border: 3px solid #3a3350;
+  box-shadow: 8px 8px 0 #211a3280;
+}
+.ch1-dialog h2 {
+  margin: 0 0 16px;
+  font-size: 20px;
+  font-weight: 600;
+}
+.ch1-dialog p {
+  white-space: pre-line;
+  font-size: 18px;
+  line-height: 1.7;
+  margin: 0 0 24px;
+}
+.ch1-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ch1-actions button {
+  font: inherit;
+  padding: 8px 12px;
+  border: 2px solid #655970;
+  background: #e4dced;
+  color: #3a3350;
+  cursor: pointer;
+  transition: background-color 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ch1-actions button:hover {
+  background: #cdbdeb;
+}
+.ch1-actions button:active {
+  transform: translateY(1px);
+}
+.ch1-actions button:focus-visible {
+  outline: 3px solid #7251b1;
+  outline-offset: 3px;
+}
+.ch1-actions button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.ch1-bubble {
+  position: absolute;
+  transform: translate(-50%, -100%) scale(0.7);
+  transform-origin: bottom center;
+  min-width: 64px;
+  min-height: 44px;
+  text-align: center;
+  font-size: 18px;
+  white-space: nowrap;
+  border-style: solid;
+  border-width: 40px 64px 28px;
+  border-image-slice: 40 64 28 64 fill;
+  border-image-repeat: stretch;
+}
+.ch1-icon {
+  width: 56px;
+  height: 56px;
+}
+.ch1-tail {
+  position: absolute;
+  width: 48px;
+  height: 32px;
+  bottom: -54px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.ch1-ui [hidden] {
+  display: none !important;
+}
+.ch1-debug {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  margin: 0;
+  padding: 8px;
+  background: #181818dd;
+  color: white;
+  font: 12px/1.5 monospace;
+}
+.ch1-transition {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  z-index: 3;
+}
+.ch1-transition i {
+  background: #aaa5ad;
+  animation: ch1-reveal 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes ch1-reveal {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ch1-transition i {
+    animation-name: ch1-fade;
+  }
+}
+@keyframes ch1-fade {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}

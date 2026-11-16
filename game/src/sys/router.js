@@ -87,12 +87,12 @@ export function bootRouter(room) {
     push(w);
     if (room.autoConfirmAfter !== null) setTimeout(() => w.confirm(), room.autoConfirmAfter * 1000);
   };
-  room.hooks.chapterSave = ({ checkpoint, ch1 }) => {
+  room.hooks.chapterRoomSave = (ch1Room) => {
     const s = save(); if (!s) return;
-    store.update({ checkpoint, flags: { ...s.flags, p04_door: true, ch1 } });
+    store.update({ checkpoint: 'C1-ROOM', flags: { ...s.flags, p04_door: true, ch1Room } });
   };
-  room.hooks.door = () => { // 原序章白门过曝之后：直接进入第一章运动场南门，不再停在「下一幕」占位
-    const s = save(); if (s) store.update({ flags: { ...s.flags, p04_door: true }, checkpoint: String(s.checkpoint || '').startsWith('C1') ? s.checkpoint : 'C1-00' });
+  room.hooks.door = () => { // 序章完成后接重写的第一章房间。
+    const s = save(); if (s) store.update({ flags: { ...s.flags, p04_door: true }, checkpoint: 'C1-ROOM' });
     clearAll(); mode = 'game'; bg('none'); roomStarted = true;
     room.hud.clear(); room.hud.fadeWhite(1.2);
     room.enterChapter1?.(store.load());
@@ -185,6 +185,7 @@ export function bootRouter(room) {
 
   // ── 起始画面（含调试 ?screen=）──
   const scr = params.get('screen');
+  if (params.get('ch1room') === '1') { ensureSave(); return enterRoom('C1-ROOM'); }
   if (params.get('unlock')) { ensureSave(); params.get('unlock').split(',').forEach(unlockPart); }
   if (!scr && room.legacy) { // 旧调试参数（flow=0 / state=… / fade=）：直接进房间
     mode = 'game'; roomStarted = true; bg('none'); room.startLegacy(room.legacy); return;

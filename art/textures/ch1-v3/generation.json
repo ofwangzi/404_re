@@ -1,0 +1,27 @@
+{
+  "tool": "built-in image_gen",
+  "date": "2026-11-11",
+  "reference": "art/reference/第一章房间_完整贴图_重绘V2.png",
+  "textures": [
+    {
+      "key": "stone",
+      "name": "stone-lavender-albedo.png",
+      "prompt": "Use case: stylized-concept. Asset type: game-ready seamless base-color/albedo texture, one square full-bleed texture swatch, ideally 2048x2048. Match a refined hand-painted stylized 3D game diorama: warm rose-lavender stone room, wood merchant stall, woven canvas. This is a UV texture image, NOT a rendered object, NOT a scene, NOT a material ball, NOT a texture sheet. Orthographic straight-down uniformly-lit surface. No perspective, no directional lighting, no cast shadows, no vignette, no borders, no captions, no letters, no watermark. Edges must tile seamlessly in both directions. Fine but readable brush texture, controlled low contrast, tactile finish, not photorealistic, not noisy. Surface: a single uninterrupted area of mauve-lavender limestone, dusty muted purple with warm pink mineral variations, average color approximately #92808e. No masonry lines, no tiles, no joints, no outlines, no large cracks: the separate stones and their bevels will be real model geometry. Subtle broad color mottling, soft hand-painted granular stone, small speckles and occasional tiny edge-like chips scattered sparsely; no baked highlights. Keep texture flat, matte, sophisticated and calm."
+    },
+    {
+      "key": "wood",
+      "name": "oak-wood-albedo.png",
+      "prompt": "Use case: stylized-concept. Asset type: game-ready seamless base-color/albedo texture, one square full-bleed texture swatch, ideally 2048x2048. Match a refined hand-painted stylized 3D game diorama: warm rose-lavender stone room, wood merchant stall, woven canvas. This is a UV texture image, NOT a rendered object, NOT a scene, NOT a material ball, NOT a texture sheet. Orthographic straight-down uniformly-lit surface. No perspective, no directional lighting, no cast shadows, no vignette, no borders, no captions, no letters, no watermark. Edges must tile seamlessly in both directions. Fine but readable brush texture, controlled low contrast, tactile finish, not photorealistic, not noisy. Surface: uninterrupted warm honey-brown oak wood, average color #a87145. Long natural wood grain runs horizontally across the image with some shallow curved fibers and very few tiny knots. No planks, no board boundaries, no nails, no panels, no hard shadows: actual model geometry supplies joinery. Hand-painted stylized grain of the wooden desk and market stall in a cozy fantasy game; varied amber, toasted tan and slightly darker brown fine lines, muted and not orange. Seamless full swatch."
+    },
+    {
+      "key": "canvas-violet",
+      "name": "canvas-violet-albedo.png",
+      "prompt": "Use case: stylized-concept. Asset type: game-ready seamless base-color/albedo texture, one square full-bleed texture swatch, ideally 2048x2048. Match a refined hand-painted stylized 3D game diorama: warm rose-lavender stone room, wood merchant stall, woven canvas. This is a UV texture image, NOT a rendered object, NOT a scene, NOT a material ball, NOT a texture sheet. Orthographic straight-down uniformly-lit surface. No perspective, no directional lighting, no cast shadows, no vignette, no borders, no captions, no letters, no watermark. Edges must tile seamlessly in both directions. Fine but readable brush texture, controlled low contrast, tactile finish, not photorealistic, not noisy. Surface: tightly woven heavy dusty violet canvas fabric, average color approximately #82708b, muted lilac and mauve. Fine visible irregular cross-woven threads, subtle broad color wear and soft fiber variation. No folds, no drapery, no seams, no stripes, no holes: the actual 3D cloth will contain all folds. Matte woven canvas, tactile at close inspection and calm at distance. Seamless on all sides."
+    },
+    {
+      "key": "canvas-ivory",
+      "name": "canvas-ivory-albedo.png",
+      "prompt": "Use case: stylized-concept. Asset type: game-ready seamless base-color/albedo texture, one square full-bleed texture swatch, ideally 2048x2048. Match a refined hand-painted stylized 3D game diorama: warm rose-lavender stone room, wood merchant stall, woven canvas. This is a UV texture image, NOT a rendered object, NOT a scene, NOT a material ball, NOT a texture sheet. Orthographic straight-down uniformly-lit surface. No perspective, no directional lighting, no cast shadows, no vignette, no borders, no captions, no letters, no watermark. Edges must tile seamlessly in both directions. Fine but readable brush texture, controlled low contrast, tactile finish, not photorealistic, not noisy. Surface: tightly woven warm ivory unbleached canvas fabric, average color approximately #dfd2b9, soft cream rather than stark white. Fine visible irregular cross-woven threads, subtle worn fiber variation, a few darker natural linen flecks. No folds, no drapery, no seams, no stripes, no holes: the actual 3D cloth will contain all folds. Match the violet canvas swatch's stylized fine weave density. Matte linen texture, seamless on all sides."
+    }
+  ]
+}
