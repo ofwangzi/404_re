@@ -154,6 +154,8 @@ export function createResidents(parent, initial, world, params, bubble) {
           leftArm,
           leftHand,
           rightHand,
+          restLeftArm: leftArm?.quaternion.clone(),
+          restRightArm: rightArm?.quaternion.clone(),
           scale,
           height: grounded.max.y - grounded.min.y,
           clip: "idle",
@@ -472,6 +474,15 @@ export function createResidents(parent, initial, world, params, bubble) {
         if (r.hips) {
           r.hips.position.x = r.baseHips.x;
           r.hips.position.z = r.baseHips.z;
+        }
+        // The source dribble clip flares the arms out to a T-pose on guard
+        // frames; pull them back toward the idle rest orientation so it reads
+        // as dribbling, not flailing.
+        if (p.id === "niel" && r.clip === "crossover_dribble") {
+          if (r.leftArm && r.restLeftArm)
+            r.leftArm.quaternion.slerp(r.restLeftArm, 0.7);
+          if (r.rightArm && r.restRightArm)
+            r.rightArm.quaternion.slerp(r.restRightArm, 0.7);
         }
         if (r.spine)
           r.spine.scale.y =
