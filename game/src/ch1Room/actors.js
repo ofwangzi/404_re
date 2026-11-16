@@ -448,17 +448,9 @@ export function createResidents(parent, initial, world, params, bubble) {
         }
       }
       if (!p.act && !p.reaction && mode !== "talk" && mode !== "engage") {
-        // Idle variety keeps the room alive between activities instead of four
-        // identical standing idles; each resident offsets the cycle.
-        const variants = ["idle", "standing_relax", "fold_arms", "wait"];
-        play(
-          p,
-          sleepy
-            ? "play_mobile_game"
-            : variants[
-                (Math.floor(time / 6) + people.indexOf(p)) % variants.length
-              ],
-        );
+        // Plain idle between activities: the at-ease / look-around clips read as
+        // random spinning poses when played ambient on every resident.
+        play(p, sleepy ? "play_mobile_game" : "idle");
         p.yaw = lerpAngle(p.yaw, p.anchor.yaw, dt * 3);
       }
       if (d <= 6 && !p.near && time - p.greetAt >= 15) {
@@ -469,7 +461,7 @@ export function createResidents(parent, initial, world, params, bubble) {
       }
       if (p.id === "zhang" && open && d <= 6 && p.act?.id === "phone") {
         cancel(p);
-        play(p, "standing_relax");
+        play(p, "idle");
       }
       p.near = d <= 6;
       p.mode = mode;
