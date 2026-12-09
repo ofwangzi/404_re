@@ -1,0 +1,19 @@
+# 依赖与构建产物
+node_modules/
+dist/
+.vite/
+
+# 编辑器 / 系统临时文件
+.DS_Store
+Thumbs.db
+*.log
+
+# 第一章房间运行时资源：由 `npm run sync:ch1tex`（predev / prebuild 自动调用）
+# 从 art/reference/第一章房间/贴图分层/ 与 art/models/npc/ 同步，不重复提交二进制副本
+game/public/textures/ch1/
+game/public/npc/ch1/
+
+# 本地验收 / 调试产生的临时目录（不入库；可复跑的验收脚本在 docs/验收/U1-02/scripts/）
+.tmp-cdp/
+_u102/
+.workbuddy-ai/

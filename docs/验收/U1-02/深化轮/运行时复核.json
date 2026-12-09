@@ -1,0 +1,3972 @@
+{
+  "time": "2026-11-10T19:47:51.319Z",
+  "base": "http://127.0.0.1:5173/",
+  "cases": [
+    {
+      "name": "01_默认开场_全灰盒",
+      "qs": "?ch1room=1",
+      "data": {
+        "params": {
+          "variant": "A",
+          "open": [
+            "neil"
+          ],
+          "tint": [],
+          "doorState": "empty",
+          "cam": {
+            "fov": 18,
+            "dist": 56,
+            "pitch": 0.58,
+            "ty": 1,
+            "tz": -0.5
+          },
+          "restYaw": null,
+          "npcyaw": "blend",
+          "npcai": true,
+          "npcdebug": false,
+          "stage": null
+        },
+        "state": {
+          "nearest": null,
+          "ui": "idle",
+          "interacting": false,
+          "variant": "A",
+          "doorState": "empty",
+          "open": [
+            "neil"
+          ]
+        },
+        "room": {
+          "tint": {
+            "corners": [],
+            "all": false
+          },
+          "open": [
+            "neil"
+          ],
+          "coverLift": -1,
+          "recordTime": "--:--",
+          "ballMode": "dribble",
+          "textures": {
+            "ok": 130,
+            "failed": []
+          },
+          "corridorWarnings": []
+        },
+        "textures": {
+          "ok": 130,
+          "failed": []
+        },
+        "lights": {
+          "exposure": 1.06,
+          "hemi": 1.02,
+          "key": 2.15,
+          "fill": 0.3,
+          "rim": 0,
+          "corner": {
+            "niel": 0,
+            "zhang": 0,
+            "zwhy": 0,
+            "kezi": 0
+          }
+        },
+        "npcai": {
+          "neil": {
+            "mode": "act",
+            "clip": "crossover_dribble",
+            "act": "dribble",
+            "reaction": null,
+            "gap": 0,
+            "x": 0.2,
+            "z": -6,
+            "bubbleCd": 0,
+            "lookYaw": 0,
+            "social": null,
+            "linger": 0,
+            "lingering": false
+          },
+          "zhang": {
+            "mode": "ambient",
+            "clip": "idle",
+            "act": null,
+            "reaction": null,
+            "gap": 3,
+            "x": -4.55,
+            "z": -3.5,
+            "bubbleCd": 0,
+            "lookYaw": 0,
+            "social": null,
+            "linger": 0,
+            "lingering": false
+          },
+          "zwhy": {
+            "mode": "watch",
+            "clip": "idle",
+            "act": null,
+            "reaction": null,
+            "gap": 1.1,
+            "x": -6.4,
+            "z": 1.6,
+            "bubbleCd": 0,
+            "lookYaw": 1.11,
+            "social": null,
+            "linger": 2.9,
+            "lingering": false
+          },
+          "kezi": {
+            "mode": "ambient",
+            "clip": "idle",
+            "act": null,
+            "reaction": null,
+            "gap": 2.7,
+            "x": 5.8,
+            "z": 0.6,
+            "bubbleCd": 0,
+            "lookYaw": 0,
+            "social": null,
+            "linger": 0,
+            "lingering": false
+          }
+        },
+        "aiDebug": {
+          "now": 2.9,
+          "bigOwner": null,
+          "bubbleOwner": null,
+          "talkId": null,
+          "reactionsDone": [],
+          "lingerFired": 0,
+          "socialCount": 0
+        },
+        "npcs": {
+          "neil": {
+            "state": "已加载",
+            "clip": "crossover_dribble",
+            "placeholder": false,
+            "mode": "act",
+            "x": 0.2,
+            "z": -6,
+            "yaw": -0.028,
+            "clips": [
+              "run",
+              "walk",
+              "crossover_dribble",
+              "idle",
+              "basketball_shot"
+            ],
+            "error": null
+          },
+          "zhang": {
+            "state": "已加载",
+            "clip": "idle",
+            "placeholder": false,
+            "mode": "ambient",
+            "x": -4.55,
+            "z": -3.5,
+            "yaw": 0.204,
+            "clips": [
+              "jump",
+              "play_mobile_game",
+              "idle",
+              "sit",
+              "fold_arms",
+              "run",
+              "walk",
+              "wait",
+              "standing_relax",
+              "turn"
+            ],
+            "error": null
+          },
+          "zwhy": {
+            "state": "已加载",
+            "clip": "idle",
+            "placeholder": false,
+            "mode": "watch",
+            "x": -6.4,
+            "z": 1.6,
+            "yaw": 0.476,
+            "clips": [
+              "wait",
+              "jump",
+              "run",
+              "walk",
+              "sit",
+              "idle"
+            ],
+            "error": null
+          },
+          "kezi": {
+            "state": "已加载",
+            "clip": "idle",
+            "placeholder": false,
+            "mode": "ambient",
+            "x": 5.8,
+            "z": 0.6,
+            "yaw": -0.429,
+            "clips": [
+              "idle",
+              "wait",
+              "walk"
+            ],
+            "error": null
+          }
+        },
+        "debugVisible": false,
+        "bubbleVisible": false
+      },
+      "extraResult": null,
+      "errors": [],
+      "http404": [],
+      "png": "X:\\work buddy\\404\\docs\\验收\\U1-02\\深化轮\\01_默认开场_全灰盒.png"
+    },
+    {
+      "name": "02_tint_niel_部分上色",
+      "qs": "?ch1room=1&tint=niel",
+      "data": {
+        "params": {
+          "variant": "A",
+          "open": [
+            "neil"
+          ],
+          "tint": [
+            "niel"
+          ],
+          "doorState": "empty",
+          "cam": {
+            "fov": 18,
+            "dist": 56,
+            "pitch": 0.58,
+            "ty": 1,
+            "tz": -0.5
+          },
+          "restYaw": null,
+          "npcyaw": "blend",
+          "npcai": true,
+          "npcdebug": false,
+          "stage": null
+        },
+        "state": {
+          "nearest": null,
+          "ui": "idle",
+          "interacting": false,
+          "variant": "A",
+          "doorState": "empty",
+          "open": [
+            "neil"
+          ]
+        },
+        "room": {
+          "tint": {
+            "corners": [
+              "niel"
+            ],
+            "all": false
+          },
+          "open": [
+            "neil"
+          ],
+          "coverLift": -1,
+          "recordTime": "--:--",
+          "ballMode": "ground",
+          "textures": {
+            "ok": 130,
+            "failed": []
+          },
+          "corridorWarnings": []
+        },
+        "textures": {
+          "ok": 130,
+          "failed": []
+        },
+        "lights": {
+          "exposure": 1.06,
+          "hemi": 1.02,
+          "key": 2.15,
+          "fill": 0.3,
+          "rim": 0.16,
+          "corner": {
+            "niel": 9,
+            "zhang": 0,
+            "zwhy": 0,
+            "kezi": 0
+          }
+        },
+        "npcai": {
+          "neil": {
+            "mode": "ambient",
+            "clip": "idle",
+            "act": null,
+            "reaction": null,
+            "gap": 2.2,
+            "x": 0.2,
+            "z": -6,
+            "bubbleCd": 0,
+            "lookYaw": 0,
+            "social": null,
+            "linger": 0,
+            "lingering": false
+          },
+          "zhang": {
+            "mode": "act",
+            "clip": "play_mobile_game",
+            "act": "game",
+            "reaction": null,
+            "gap": 0,
+            "x": -4.55,
+            "z": -3.5,
+            "bubbleCd": 0,
+            "lookYaw": 0,
+            "social": null,
+            "linger": 0,
+            "lingering": false
+          },
+          "zwhy": {
+            "mode": "watch",
+            "clip": "idle",
+            "act": null,
+            "reaction": null,
+            "gap": 0.3,
+            "x": -6.4,
+            "z": 1.6,
+            "bubbleCd": 0,
+            "lookYaw": 1.11,
+            "social": null,
+            "linger": 2.8,
+            "lingering": false
+          },
+          "kezi": {
+            "mode": "ambient",
+            "clip": "idle",
+            "act": null,
+            "reaction": null,
+            "gap": 2,
+            "x": 5.8,
+            "z": 0.6,
+            "bubbleCd": 0,
+            "lookYaw": 0,
+            "social": null,
+            "linger": 0,
+            "lingering": false
+          }
+        },
+        "aiDebug": {
+          "now": 2.8,
+          "bigOwner": null,
+          "bubbleOwner": null,
+          "talkId": null,
+          "reactionsDone": [],
+          "lingerFired": 0,
+          "socialCount": 0
+        },
+        "npcs": {
+          "neil": {
+            "state": "已加载",
+            "clip": "idle",
+            "placeholder": false,
+            "mode": "ambient",
+            "x": 0.2,
+            "z": -6,
+            "yaw": -0.028,
+            "clips": [
+              "run",
+              "walk",
+              "crossover_dribble",
+              "idle",
+              "basketball_shot"
+            ],
+            "error": null
+          },
+          "zhang": {
+            "state": "已加载",
+            "clip": "play_mobile_game",
+            "placeholder": false,
+            "mode": "act",
+            "x": -4.55,
+            "z": -3.5,
+            "yaw": 0.204,
+            "clips": [
+              "jump",
+              "play_mobile_game",
+              "idle",
+              "sit",
+              "fold_arms",
+              "run",
+              "walk",
+              "wait",
+              "standing_relax",
+              "turn"
+            ],
+            "error": null
+          },
+          "zwhy": {
+            "state": "已加载",
+            "clip": "idle",
+            "placeholder": false,
+            "mode": "watch",
+            "x": -6.4,
+            "z": 1.6,
+            "yaw": 0.476,
+            "clips": [
+              "wait",
+              "jump",
+              "run",
+              "walk",
+              "sit",
+              "idle"
+            ],
+            "error": null
+          },
+          "kezi": {
+            "state": "已加载",
+            "clip": "idle",
+            "placeholder": false,
+            "mode": "ambient",
+            "x": 5.8,
+            "z": 0.6,
+            "yaw": -0.429,
+            "clips": [
+              "idle",
+              "wait",
+              "walk"
+            ],
+            "error": null
+          }
+        },
+        "debugVisible": false,
+        "bubbleVisible": false
+      },
+      "extraResult": null,
+      "errors": [],
+      "http404": [],
+      "png": "X:\\work buddy\\404\\docs\\验收\\U1-02\\深化轮\\02_tint_niel_部分上色.png"
+    },
+    {
+      "name": "03_tint_all_全部上色",
+      "qs": "?ch1room=1&tint=all",
+      "data": {
+        "params": {
+          "variant": "A",
+          "open": [
+            "neil"
+          ],
+          "tint": [
+            "all"
+          ],
+          "doorState": "ch2",
+          "cam": {
+            "fov": 18,
+            "dist": 56,
+            "pitch": 0.58,
+            "ty": 1,
+            "tz": -0.5
+          },
+          "restYaw": null,
+          "npcyaw": "blend",
+          "npcai": true,
+          "npcdebug": false,
+          "stage": null
+        },
+        "state": {
+          "nearest": null,
+          "ui": "idle",
+          "interacting": false,
+          "variant": "A",
+          "doorState": "ch2",
+          "open": [
+            "neil"
+          ]
+        },
+        "room": {
+          "tint": {
+            "corners": [
+              "niel",
+              "zhang",
+              "zwhy",
+              "kezi"
+            ],
+            "all": true
+          },
+          "open": [
+            "neil"
+          ],
+          "coverLift": -1,
+          "recordTime": "--:--",
+          "ballMode": "dribble",
+          "textures": {
+            "ok": 130,
+            "failed": []
+          },
+          "corridorWarnings": []
+        },
+        "textures": {
+          "ok": 130,
+          "failed": []
+        },
+        "lights": {
+          "exposure": 1.02,
+          "hemi": 0.72,
+          "key": 2.75,
+          "fill": 0.34,
+          "rim": 0.62,
+          "corner": {
+            "niel": 2.2,
+            "zhang": 2.2,
+            "zwhy": 2.2,
+            "kezi": 2.2
+          }
+        },
+        "npcai": {
+          "neil": {
+            "mode": "act",
+            "clip": "crossover_dribble",
+            "act": "dribble",
+            "reaction": null,
+            "gap": 0,
+            "x": 0.2,
+            "z": -6,
+            "bubbleCd": 0,
+            "lookYaw": 0,
+            "social": null,
+            "linger": 0,
+            "lingering": false
+          },
+          "zhang": {
+            "mode": "ambient",
+            "clip": "idle",
+            "act": null,
+            "reaction": null,
+            "gap": 1.6,
+            "x": -4.55,
+            "z": -3.5,
+            "bubbleCd": 0,
+            "lookYaw": 0,
+            "social": null,
+            "linger": 0,
+            "lingering": false
+          },
+          "zwhy": {
+            "mode": "watch",
+            "clip": "idle",
+            "act": null,
+            "reaction": null,
+            "gap": 0.3,
+            "x": -6.4,
+            "z": 1.6,
+            "bubbleCd": 0,
+            "lookYaw": 1.11,
+            "social": null,
+            "linger": 3,
+            "lingering": false
+          },
+          "kezi": {
+            "mode": "ambient",
+            "clip": "idle",
+            "act": null,
+            "reaction": null,
+            "gap": 2.1,
+            "x": 5.8,
+            "z": 0.6,
+            "bubbleCd": 0,
+            "lookYaw": 0,
+            "social": null,
+            "linger": 0,
+            "lingering": false
+          }
+        },
+        "aiDebug": {
+          "now": 3,
+          "bigOwner": null,
+          "bubbleOwner": null,
+          "talkId": null,
+          "reactionsDone": [],
+          "lingerFired": 0,
+          "socialCount": 0
+        },
+        "npcs": {
+          "neil": {
+            "state": "已加载",
+            "clip": "crossover_dribble",
+            "placeholder": false,
+            "mode": "act",
+            "x": 0.2,
+            "z": -6,
+            "yaw": -0.028,
+            "clips": [
+              "run",
+              "walk",
+              "crossover_dribble",
+              "idle",
+              "basketball_shot"
+            ],
+            "error": null
+          },
+          "zhang": {
+            "state": "已加载",
+            "clip": "idle",
+            "placeholder": false,
+            "mode": "ambient",
+            "x": -4.55,
+            "z": -3.5,
+            "yaw": 0.204,
+            "clips": [
+              "jump",
+              "play_mobile_game",
+              "idle",
+              "sit",
+              "fold_arms",
+              "run",
+              "walk",
+              "wait",
+              "standing_relax",
+              "turn"
+            ],
+            "error": null
+          },
+          "zwhy": {
+            "state": "已加载",
+            "clip": "idle",
+            "placeholder": false,
+            "mode": "watch",
+            "x": -6.4,
+            "z": 1.6,
+            "yaw": 0.476,
+            "clips": [
+              "wait",
+              "jump",
+              "run",
+              "walk",
+              "sit",
+              "idle"
+            ],
+            "error": null
+          },
+          "kezi": {
+            "state": "已加载",
+            "clip": "idle",
+            "placeholder": false,
+            "mode": "ambient",
+            "x": 5.8,
+            "z": 0.6,
+            "yaw": -0.429,
+            "clips": [
+              "idle",
+              "wait",
+              "walk"
+            ],
+            "error": null
+          }
+        },
+        "debugVisible": false,
+        "bubbleVisible": false
+      },
+      "extraResult": null,
+      "errors": [],
+      "http404": [],
+      "png": "X:\\work buddy\\404\\docs\\验收\\U1-02\\深化轮\\03_tint_all_全部上色.png"
+    },
+    {
+      "name": "04_游玩机位",
+      "qs": "?ch1room=1&herocam=1",
+      "data": {
+        "params": {
+          "variant": "A",
+          "open": [
+            "neil"
+          ],
+          "tint": [],
+          "doorState": "empty",
+          "cam": {
+            "fov": 18,
+            "dist": 56,
+            "pitch": 0.58,
+            "ty": 1,
+            "tz": -0.5
+          },
+          "restYaw": null,
+          "npcyaw": "blend",
+          "npcai": true,
+          "npcdebug": false,
+          "stage": null
+        },
+        "state": {
+          "nearest": null,
+          "ui": "idle",
+          "interacting": false,
+          "variant": "A",
+          "doorState": "empty",
+          "open": [
+            "neil"
+          ]
+        },
+        "room": {
+          "tint": {
+            "corners": [],
+            "all": false
+          },
+          "open": [
+            "neil"
+          ],
+          "coverLift": -1,
+          "recordTime": "--:--",
+          "ballMode": "ground",
+          "textures": {
+            "ok": 130,
+            "failed": []
+          },
+          "corridorWarnings": []
+        },
+        "textures": {
+          "ok": 130,
+          "failed": []
+        },
+        "lights": {
+          "exposure": 1.06,
+          "hemi": 1.02,
+          "key": 2.15,
+          "fill": 0.3,
+          "rim": 0,
+          "corner": {
+            "niel": 0,
+            "zhang": 0,
+            "zwhy": 0,
+            "kezi": 0
+          }
+        },
+        "npcai": {
+          "neil": {
+            "mode": "ambient",
+            "clip": "idle",
+            "act": null,
+            "reaction": null,
+            "gap": 0.6,
+            "x": 0.2,
+            "z": -6,
+            "bubbleCd": 0,
+            "lookYaw": 0,
+            "social": null,
+            "linger": 0,
+            "lingering": false
+          },
+          "zhang": {
+            "mode": "ambient",
+            "clip": "idle",
+            "act": null,
+            "reaction": null,
+            "gap": 2,
+            "x": -4.55,
+            "z": -3.5,
+            "bubbleCd": 0,
+            "lookYaw": 0,
+            "social": null,
+            "linger": 0,
+            "lingering": false
+          },
+          "zwhy": {
+            "mode": "watch",
+            "clip": "idle",
+            "act": null,
+            "reaction": null,
+            "gap": 0.7,
+            "x": -6.4,
+            "z": 1.6,
+            "bubbleCd": 0,
+            "lookYaw": 1.11,
+            "social": null,
+            "linger": 2.9,
+            "lingering": false
+          },
+          "kezi": {
+            "mode": "act",
+            "clip": "wait",
+            "act": "files",
+            "reaction": null,
+            "gap": 0,
+            "x": 5.8,
+            "z": 0.6,
+            "bubbleCd": 0,
+            "lookYaw": 0,
+            "social": null,
+            "linger": 0,
+            "lingering": false
+          }
+        },
+        "aiDebug": {
+          "now": 2.9,
+          "bigOwner": null,
+          "bubbleOwner": null,
+          "talkId": null,
+          "reactionsDone": [],
+          "lingerFired": 0,
+          "socialCount": 0
+        },
+        "npcs": {
+          "neil": {
+            "state": "已加载",
+            "clip": "idle",
+            "placeholder": false,
+            "mode": "ambient",
+            "x": 0.2,
+            "z": -6,
+            "yaw": -0.028,
+            "clips": [
+              "run",
+              "walk",
+              "crossover_dribble",
+              "idle",
+              "basketball_shot"
+            ],
+            "error": null
+          },
+          "zhang": {
+            "state": "已加载",
+            "clip": "idle",
+            "placeholder": false,
+            "mode": "ambient",
+            "x": -4.55,
+            "z": -3.5,
+            "yaw": 0.204,
+            "clips": [
+              "jump",
+              "play_mobile_game",
+              "idle",
+              "sit",
+              "fold_arms",
+              "run",
+              "walk",
+              "wait",
+              "standing_relax",
+              "turn"
+            ],
+            "error": null
+          },
+          "zwhy": {
+            "state": "已加载",
+            "clip": "idle",
+            "placeholder": false,
+            "mode": "watch",
+            "x": -6.4,
+            "z": 1.6,
+            "yaw": 0.476,
+            "clips": [
+              "wait",
+              "jump",
+              "run",
+              "walk",
+              "sit",
+              "idle"
+            ],
+            "error": null
+          },
+          "kezi": {
+            "state": "已加载",
+            "clip": "wait",
+            "placeholder": false,
+            "mode": "act",
+            "x": 5.8,
+            "z": 0.6,
+            "yaw": 2.119,
+            "clips": [
+              "idle",
+              "wait",
+              "walk"
+            ],
+            "error": null
+          }
+        },
+        "debugVisible": false,
+        "bubbleVisible": false
+      },
+      "extraResult": null,
+      "errors": [],
+      "http404": [],
+      "png": "X:\\work buddy\\404\\docs\\验收\\U1-02\\深化轮\\04_游玩机位.png"
+    },
+    {
+      "name": "05_npcai_0_静态",
+      "qs": "?ch1room=1&npcai=0",
+      "data": {
+        "params": {
+          "variant": "A",
+          "open": [
+            "neil"
+          ],
+          "tint": [],
+          "doorState": "empty",
+          "cam": {
+            "fov": 18,
+            "dist": 56,
+            "pitch": 0.58,
+            "ty": 1,
+            "tz": -0.5
+          },
+          "restYaw": null,
+          "npcyaw": "blend",
+          "npcai": false,
+          "npcdebug": false,
+          "stage": null
+        },
+        "state": {
+          "nearest": null,
+          "ui": "idle",
+          "interacting": false,
+          "variant": "A",
+          "doorState": "empty",
+          "open": [
+            "neil"
+          ]
+        },
+        "room": {
+          "tint": {
+            "corners": [],
+            "all": false
+          },
+          "open": [
+            "neil"
+          ],
+          "coverLift": -1,
+          "recordTime": "--:--",
+          "ballMode": "ground",
+          "textures": {
+            "ok": 130,
+            "failed": []
+          },
+          "corridorWarnings": []
+        },
+        "textures": {
+          "ok": 130,
+          "failed": []
+        },
+        "lights": {
+          "exposure": 1.06,
+          "hemi": 1.02,
+          "key": 2.15,
+          "fill": 0.3,
+          "rim": 0,
+          "corner": {
+            "niel": 0,
+            "zhang": 0,
+            "zwhy": 0,
+            "kezi": 0
+          }
+        },
+        "npcai": {
+          "neil": {
+            "mode": "off",
+            "clip": "idle",
+            "act": null,
+            "reaction": null,
+            "gap": 3,
+            "x": 0.2,
+            "z": -6,
+            "bubbleCd": 0,
+            "lookYaw": 0,
+            "social": null,
+            "linger": 0,
+            "lingering": false
+          },
+          "zhang": {
+            "mode": "off",
+            "clip": "idle",
+            "act": null,
+            "reaction": null,
+            "gap": 3,
+            "x": -4.55,
+            "z": -3.5,
+            "bubbleCd": 0,
+            "lookYaw": 0,
+            "social": null,
+            "linger": 0,
+            "lingering": false
+          },
+          "zwhy": {
+            "mode": "off",
+            "clip": "idle",
+            "act": null,
+            "reaction": null,
+            "gap": 5.7,
+            "x": -6.4,
+            "z": 1.6,
+            "bubbleCd": 0,
+            "lookYaw": 0,
+            "social": null,
+            "linger": 0,
+            "lingering": false
+          },
+          "kezi": {
+            "mode": "off",
+            "clip": "idle",
+            "act": null,
+            "reaction": null,
+            "gap": 1.6,
+            "x": 5.8,
+            "z": 0.6,
+            "bubbleCd": 0,
+            "lookYaw": 0,
+            "social": null,
+            "linger": 0,
+            "lingering": false
+          }
+        },
+        "aiDebug": {
+          "now": 1.4,
+          "bigOwner": null,
+          "bubbleOwner": null,
+          "talkId": null,
+          "reactionsDone": [],
+          "lingerFired": 0,
+          "socialCount": 0
+        },
+        "npcs": {
+          "neil": {
+            "state": "已加载",
+            "clip": "idle",
+            "placeholder": false,
+            "mode": "off",
+            "x": 0.2,
+            "z": -6,
+            "yaw": -0.028,
+            "clips": [
+              "run",
+              "walk",
+              "crossover_dribble",
+              "idle",
+              "basketball_shot"
+            ],
+            "error": null
+          },
+          "zhang": {
+            "state": "已加载",
+            "clip": "idle",
+            "placeholder": false,
+            "mode": "off",
+            "x": -4.55,
+            "z": -3.5,
+            "yaw": 0.204,
+            "clips": [
+              "jump",
+              "play_mobile_game",
+              "idle",
+              "sit",
+              "fold_arms",
+              "run",
+              "walk",
+              "wait",
+              "standing_relax",
+              "turn"
+            ],
+            "error": null
+          },
+          "zwhy": {
+            "state": "已加载",
+            "clip": "idle",
+            "placeholder": false,
+            "mode": "off",
+            "x": -6.4,
+            "z": 1.6,
+            "yaw": 0.476,
+            "clips": [
+              "wait",
+              "jump",
+              "run",
+              "walk",
+              "sit",
+              "idle"
+            ],
+            "error": null
+          },
+          "kezi": {
+            "state": "已加载",
+            "clip": "idle",
+            "placeholder": false,
+            "mode": "off",
+            "x": 5.8,
+            "z": 0.6,
+            "yaw": -0.429,
+            "clips": [
+              "idle",
+              "wait",
+              "walk"
+            ],
+            "error": null
+          }
+        },
+        "debugVisible": false,
+        "bubbleVisible": false
+      },
+      "extraResult": null,
+      "errors": [],
+      "http404": [],
+      "png": "X:\\work buddy\\404\\docs\\验收\\U1-02\\深化轮\\05_npcai_0_静态.png"
+    },
+    {
+      "name": "06_npcdebug_1",
+      "qs": "?ch1room=1&npcdebug=1",
+      "data": {
+        "params": {
+          "variant": "A",
+          "open": [
+            "neil"
+          ],
+          "tint": [],
+          "doorState": "empty",
+          "cam": {
+            "fov": 18,
+            "dist": 56,
+            "pitch": 0.58,
+            "ty": 1,
+            "tz": -0.5
+          },
+          "restYaw": null,
+          "npcyaw": "blend",
+          "npcai": true,
+          "npcdebug": true,
+          "stage": null
+        },
+        "state": {
+          "nearest": null,
+          "ui": "idle",
+          "interacting": false,
+          "variant": "A",
+          "doorState": "empty",
+          "open": [
+            "neil"
+          ]
+        },
+        "room": {
+          "tint": {
+            "corners": [],
+            "all": false
+          },
+          "open": [
+            "neil"
+          ],
+          "coverLift": -1,
+          "recordTime": "--:--",
+          "ballMode": "ground",
+          "textures": {
+            "ok": 130,
+            "failed": []
+          },
+          "corridorWarnings": []
+        },
+        "textures": {
+          "ok": 130,
+          "failed": []
+        },
+        "lights": {
+          "exposure": 1.06,
+          "hemi": 1.02,
+          "key": 2.15,
+          "fill": 0.3,
+          "rim": 0,
+          "corner": {
+            "niel": 0,
+            "zhang": 0,
+            "zwhy": 0,
+            "kezi": 0
+          }
+        },
+        "npcai": {
+          "neil": {
+            "mode": "ambient",
+            "clip": "idle",
+            "act": null,
+            "reaction": null,
+            "gap": 5.1,
+            "x": 0.26,
+            "z": -6,
+            "bubbleCd": 0,
+            "lookYaw": 0,
+            "social": null,
+            "linger": 0,
+            "lingering": false
+          },
+          "zhang": {
+            "mode": "ambient",
+            "clip": "idle",
+            "act": null,
+            "reaction": null,
+            "gap": 2.4,
+            "x": -4.55,
+            "z": -3.5,
+            "bubbleCd": 0,
+            "lookYaw": 0,
+            "social": null,
+            "linger": 0,
+            "lingering": false
+          },
+          "zwhy": {
+            "mode": "watch",
+            "clip": "idle",
+            "act": null,
+            "reaction": null,
+            "gap": 0.9,
+            "x": -6.4,
+            "z": 1.6,
+            "bubbleCd": 0,
+            "lookYaw": 1.11,
+            "social": null,
+            "linger": 2.2,
+            "lingering": false
+          },
+          "kezi": {
+            "mode": "ambient",
+            "clip": "idle",
+            "act": null,
+            "reaction": null,
+            "gap": 2,
+            "x": 5.8,
+            "z": 0.6,
+            "bubbleCd": 0,
+            "lookYaw": 0,
+            "social": null,
+            "linger": 0,
+            "lingering": false
+          }
+        },
+        "aiDebug": {
+          "now": 2.2,
+          "bigOwner": null,
+          "bubbleOwner": null,
+          "talkId": null,
+          "reactionsDone": [],
+          "lingerFired": 0,
+          "socialCount": 0
+        },
+        "npcs": {
+          "neil": {
+            "state": "已加载",
+            "clip": "idle",
+            "placeholder": false,
+            "mode": "ambient",
+            "x": 0.26,
+            "z": -6,
+            "yaw": -0.506,
+            "clips": [
+              "run",
+              "walk",
+              "crossover_dribble",
+              "idle",
+              "basketball_shot"
+            ],
+            "error": null
+          },
+          "zhang": {
+            "state": "已加载",
+            "clip": "idle",
+            "placeholder": false,
+            "mode": "ambient",
+            "x": -4.55,
+            "z": -3.5,
+            "yaw": 0.204,
+            "clips": [
+              "jump",
+              "play_mobile_game",
+              "idle",
+              "sit",
+              "fold_arms",
+              "run",
+              "walk",
+              "wait",
+              "standing_relax",
+              "turn"
+            ],
+            "error": null
+          },
+          "zwhy": {
+            "state": "已加载",
+            "clip": "idle",
+            "placeholder": false,
+            "mode": "watch",
+            "x": -6.4,
+            "z": 1.6,
+            "yaw": 0.476,
+            "clips": [
+              "wait",
+              "jump",
+              "run",
+              "walk",
+              "sit",
+              "idle"
+            ],
+            "error": null
+          },
+          "kezi": {
+            "state": "已加载",
+            "clip": "idle",
+            "placeholder": false,
+            "mode": "ambient",
+            "x": 5.8,
+            "z": 0.6,
+            "yaw": -0.429,
+            "clips": [
+              "idle",
+              "wait",
+              "walk"
+            ],
+            "error": null
+          }
+        },
+        "debugVisible": true,
+        "bubbleVisible": false
+      },
+      "extraResult": null,
+      "errors": [],
+      "http404": [],
+      "png": "X:\\work buddy\\404\\docs\\验收\\U1-02\\深化轮\\06_npcdebug_1.png"
+    },
+    {
+      "name": "07_stage_1-1",
+      "qs": "?ch1room=1&stage=1-1",
+      "data": {
+        "params": {
+          "variant": "A",
+          "open": [
+            "neil",
+            "zhang"
+          ],
+          "tint": [
+            "niel",
+            "zhang"
+          ],
+          "doorState": "empty",
+          "cam": {
+            "fov": 18,
+            "dist": 56,
+            "pitch": 0.58,
+            "ty": 1,
+            "tz": -0.5
+          },
+          "restYaw": null,
+          "npcyaw": "blend",
+          "npcai": true,
+          "npcdebug": false,
+          "stage": "1-1"
+        },
+        "state": {
+          "nearest": null,
+          "ui": "idle",
+          "interacting": false,
+          "variant": "A",
+          "doorState": "empty",
+          "open": [
+            "neil",
+            "zhang"
+          ]
+        },
+        "room": {
+          "tint": {
+            "corners": [
+              "niel",
+              "zhang"
+            ],
+            "all": false
+          },
+          "open": [
+            "neil",
+            "zhang"
+          ],
+          "coverLift": 2,
+          "recordTime": "--:--",
+          "ballMode": "ground",
+          "textures": {
+            "ok": 130,
+            "failed": []
+          },
+          "corridorWarnings": []
+        },
+        "textures": {
+          "ok": 130,
+          "failed": []
+        },
+        "lights": {
+          "exposure": 1.06,
+          "hemi": 1.02,
+          "key": 2.15,
+          "fill": 0.3,
+          "rim": 0.16,
+          "corner": {
+            "niel": 9,
+            "zhang": 9,
+            "zwhy": 0,
+            "kezi": 0
+          }
+        },
+        "npcai": {
+          "neil": {
+            "mode": "ambient",
+            "clip": "idle",
+            "act": null,
+            "reaction": null,
+            "gap": 0.9,
+            "x": 0.2,
+            "z": -6,
+            "bubbleCd": 0,
+            "lookYaw": 0,
+            "social": null,
+            "linger": 0,
+            "lingering": false
+          },
+          "zhang": {
+            "mode": "ambient",
+            "clip": "idle",
+            "act": null,
+            "reaction": null,
+            "gap": 1.9,
+            "x": -5.56,
+            "z": -4.94,
+            "bubbleCd": 0,
+            "lookYaw": 0,
+            "social": null,
+            "linger": 0,
+            "lingering": false
+          },
+          "zwhy": {
+            "mode": "watch",
+            "clip": "idle",
+            "act": null,
+            "reaction": null,
+            "gap": 3.7,
+            "x": -6.4,
+            "z": 1.6,
+            "bubbleCd": 0,
+            "lookYaw": 1.11,
+            "social": null,
+            "linger": 3.5,
+            "lingering": false
+          },
+          "kezi": {
+            "mode": "ambient",
+            "clip": "idle",
+            "act": null,
+            "reaction": null,
+            "gap": 2.3,
+            "x": 5.8,
+            "z": 0.6,
+            "bubbleCd": 0,
+            "lookYaw": 0,
+            "social": null,
+            "linger": 0,
+            "lingering": false
+          }
+        },
+        "aiDebug": {
+          "now": 3.5,
+          "bigOwner": null,
+          "bubbleOwner": null,
+          "talkId": null,
+          "reactionsDone": [
+            "open:zhang"
+          ],
+          "lingerFired": 0,
+          "socialCount": 0
+        },
+        "npcs": {
+          "neil": {
+            "state": "已加载",
+            "clip": "idle",
+            "placeholder": false,
+            "mode": "ambient",
+            "x": 0.2,
+            "z": -6,
+            "yaw": -0.028,
+            "clips": [
+              "run",
+              "walk",
+              "crossover_dribble",
+              "idle",
+              "basketball_shot"
+            ],
+            "error": null
+          },
+          "zhang": {
+            "state": "已加载",
+            "clip": "idle",
+            "placeholder": false,
+            "mode": "ambient",
+            "x": -5.56,
+            "z": -4.94,
+            "yaw": 0.199,
+            "clips": [
+              "jump",
+              "play_mobile_game",
+              "idle",
+              "sit",
+              "fold_arms",
+              "run",
+              "walk",
+              "wait",
+              "standing_relax",
+              "turn"
+            ],
+            "error": null
+          },
+          "zwhy": {
+            "state": "已加载",
+            "clip": "idle",
+            "placeholder": false,
+            "mode": "watch",
+            "x": -6.4,
+            "z": 1.6,
+            "yaw": 0.476,
+            "clips": [
+              "wait",
+              "jump",
+              "run",
+              "walk",
+              "sit",
+              "idle"
+            ],
+            "error": null
+          },
+          "kezi": {
+            "state": "已加载",
+            "clip": "idle",
+            "placeholder": false,
+            "mode": "ambient",
+            "x": 5.8,
+            "z": 0.6,
+            "yaw": -0.429,
+            "clips": [
+              "idle",
+              "wait",
+              "walk"
+            ],
+            "error": null
+          }
+        },
+        "debugVisible": false,
+        "bubbleVisible": false
+      },
+      "extraResult": null,
+      "errors": [],
+      "http404": [],
+      "png": "X:\\work buddy\\404\\docs\\验收\\U1-02\\深化轮\\07_stage_1-1.png"
+    },
+    {
+      "name": "08_stage_1-2",
+      "qs": "?ch1room=1&stage=1-2",
+      "data": {
+        "params": {
+          "variant": "A",
+          "open": [
+            "neil",
+            "zhang",
+            "zwhy"
+          ],
+          "tint": [
+            "niel",
+            "zhang",
+            "zwhy"
+          ],
+          "doorState": "empty",
+          "cam": {
+            "fov": 18,
+            "dist": 56,
+            "pitch": 0.58,
+            "ty": 1,
+            "tz": -0.5
+          },
+          "restYaw": null,
+          "npcyaw": "blend",
+          "npcai": true,
+          "npcdebug": false,
+          "stage": "1-2"
+        },
+        "state": {
+          "nearest": null,
+          "ui": "idle",
+          "interacting": false,
+          "variant": "A",
+          "doorState": "empty",
+          "open": [
+            "neil",
+            "zhang",
+            "zwhy"
+          ]
+        },
+        "room": {
+          "tint": {
+            "corners": [
+              "niel",
+              "zhang",
+              "zwhy"
+            ],
+            "all": false
+          },
+          "open": [
+            "neil",
+            "zhang",
+            "zwhy"
+          ],
+          "coverLift": 2,
+          "recordTime": "--:--",
+          "ballMode": "ground",
+          "textures": {
+            "ok": 130,
+            "failed": []
+          },
+          "corridorWarnings": []
+        },
+        "textures": {
+          "ok": 130,
+          "failed": []
+        },
+        "lights": {
+          "exposure": 1.06,
+          "hemi": 1.02,
+          "key": 2.15,
+          "fill": 0.3,
+          "rim": 0.16,
+          "corner": {
+            "niel": 9,
+            "zhang": 9,
+            "zwhy": 9,
+            "kezi": 0
+          }
+        },
+        "npcai": {
+          "neil": {
+            "mode": "ambient",
+            "clip": "idle",
+            "act": null,
+            "reaction": null,
+            "gap": 1.6,
+            "x": 0.2,
+            "z": -6,
+            "bubbleCd": 0,
+            "lookYaw": 0,
+            "social": null,
+            "linger": 0,
+            "lingering": false
+          },
+          "zhang": {
+            "mode": "ambient",
+            "clip": "idle",
+            "act": null,
+            "reaction": null,
+            "gap": 0.9,
+            "x": -4.55,
+            "z": -3.5,
+            "bubbleCd": 0,
+            "lookYaw": 0,
+            "social": null,
+            "linger": 0,
+            "lingering": false
+          },
+          "zwhy": {
+            "mode": "watch",
+            "clip": "idle",
+            "act": null,
+            "reaction": null,
+            "gap": 1.4,
+            "x": -6.4,
+            "z": 1.6,
+            "bubbleCd": 0,
+            "lookYaw": 1.11,
+            "social": null,
+            "linger": 3.6,
+            "lingering": false
+          },
+          "kezi": {
+            "mode": "ambient",
+            "clip": "idle",
+            "act": null,
+            "reaction": null,
+            "gap": 0.6,
+            "x": 5.8,
+            "z": 0.6,
+            "bubbleCd": 0,
+            "lookYaw": 0,
+            "social": null,
+            "linger": 0,
+            "lingering": false
+          }
+        },
+        "aiDebug": {
+          "now": 3.6,
+          "bigOwner": null,
+          "bubbleOwner": null,
+          "talkId": null,
+          "reactionsDone": [
+            "open:zwhy"
+          ],
+          "lingerFired": 0,
+          "socialCount": 0
+        },
+        "npcs": {
+          "neil": {
+            "state": "已加载",
+            "clip": "idle",
+            "placeholder": false,
+            "mode": "ambient",
+            "x": 0.2,
+            "z": -6,
+            "yaw": -0.028,
+            "clips": [
+              "run",
+              "walk",
+              "crossover_dribble",
+              "idle",
+              "basketball_shot"
+            ],
+            "error": null
+          },
+          "zhang": {
+            "state": "已加载",
+            "clip": "idle",
+            "placeholder": false,
+            "mode": "ambient",
+            "x": -4.55,
+            "z": -3.5,
+            "yaw": 0.2,
+            "clips": [
+              "jump",
+              "play_mobile_game",
+              "idle",
+              "sit",
+              "fold_arms",
+              "run",
+              "walk",
+              "wait",
+              "standing_relax",
+              "turn"
+            ],
+            "error": null
+          },
+          "zwhy": {
+            "state": "已加载",
+            "clip": "idle",
+            "placeholder": false,
+            "mode": "watch",
+            "x": -6.4,
+            "z": 1.6,
+            "yaw": 0.476,
+            "clips": [
+              "wait",
+              "jump",
+              "run",
+              "walk",
+              "sit",
+              "idle"
+            ],
+            "error": null
+          },
+          "kezi": {
+            "state": "已加载",
+            "clip": "idle",
+            "placeholder": false,
+            "mode": "ambient",
+            "x": 5.8,
+            "z": 0.6,
+            "yaw": -0.429,
+            "clips": [
+              "idle",
+              "wait",
+              "walk"
+            ],
+            "error": null
+          }
+        },
+        "debugVisible": false,
+        "bubbleVisible": false
+      },
+      "extraResult": null,
+      "errors": [],
+      "http404": [],
+      "png": "X:\\work buddy\\404\\docs\\验收\\U1-02\\深化轮\\08_stage_1-2.png"
+    },
+    {
+      "name": "09_stage_1-3",
+      "qs": "?ch1room=1&stage=1-3",
+      "data": {
+        "params": {
+          "variant": "A",
+          "open": [
+            "neil",
+            "zhang",
+            "zwhy",
+            "kezi"
+          ],
+          "tint": [
+            "niel",
+            "zhang",
+            "zwhy",
+            "kezi"
+          ],
+          "doorState": "empty",
+          "cam": {
+            "fov": 18,
+            "dist": 56,
+            "pitch": 0.58,
+            "ty": 1,
+            "tz": -0.5
+          },
+          "restYaw": null,
+          "npcyaw": "blend",
+          "npcai": true,
+          "npcdebug": false,
+          "stage": "1-3"
+        },
+        "state": {
+          "nearest": null,
+          "ui": "idle",
+          "interacting": false,
+          "variant": "A",
+          "doorState": "empty",
+          "open": [
+            "neil",
+            "zhang",
+            "zwhy",
+            "kezi"
+          ]
+        },
+        "room": {
+          "tint": {
+            "corners": [
+              "niel",
+              "zhang",
+              "zwhy",
+              "kezi"
+            ],
+            "all": false
+          },
+          "open": [
+            "neil",
+            "zhang",
+            "zwhy",
+            "kezi"
+          ],
+          "coverLift": 2,
+          "recordTime": "--:--",
+          "ballMode": "ground",
+          "textures": {
+            "ok": 130,
+            "failed": []
+          },
+          "corridorWarnings": []
+        },
+        "textures": {
+          "ok": 130,
+          "failed": []
+        },
+        "lights": {
+          "exposure": 1.06,
+          "hemi": 1.02,
+          "key": 2.15,
+          "fill": 0.3,
+          "rim": 0.16,
+          "corner": {
+            "niel": 9,
+            "zhang": 9,
+            "zwhy": 9,
+            "kezi": 9
+          }
+        },
+        "npcai": {
+          "neil": {
+            "mode": "ambient",
+            "clip": "idle",
+            "act": null,
+            "reaction": null,
+            "gap": 1.9,
+            "x": 3.37,
+            "z": -4.4,
+            "bubbleCd": 0,
+            "lookYaw": 0,
+            "social": null,
+            "linger": 0,
+            "lingering": false
+          },
+          "zhang": {
+            "mode": "ambient",
+            "clip": "idle",
+            "act": null,
+            "reaction": null,
+            "gap": 4.5,
+            "x": -5.53,
+            "z": -4.99,
+            "bubbleCd": 0,
+            "lookYaw": 0,
+            "social": null,
+            "linger": 0,
+            "lingering": false
+          },
+          "zwhy": {
+            "mode": "watch",
+            "clip": "idle",
+            "act": null,
+            "reaction": null,
+            "gap": 2.3,
+            "x": -6.4,
+            "z": 1.6,
+            "bubbleCd": 0,
+            "lookYaw": 1.11,
+            "social": "zhang",
+            "linger": 3.4,
+            "lingering": false
+          },
+          "kezi": {
+            "mode": "ambient",
+            "clip": "idle",
+            "act": null,
+            "reaction": null,
+            "gap": 1,
+            "x": 5.8,
+            "z": 0.6,
+            "bubbleCd": 0,
+            "lookYaw": 0,
+            "social": null,
+            "linger": 0,
+            "lingering": false
+          }
+        },
+        "aiDebug": {
+          "now": 3.4,
+          "bigOwner": null,
+          "bubbleOwner": null,
+          "talkId": null,
+          "reactionsDone": [
+            "open:kezi",
+            "stage:1-3:neil"
+          ],
+          "lingerFired": 0,
+          "socialCount": 1
+        },
+        "npcs": {
+          "neil": {
+            "state": "已加载",
+            "clip": "idle",
+            "placeholder": false,
+            "mode": "ambient",
+            "x": 3.37,
+            "z": -4.4,
+            "yaw": -0.221,
+            "clips": [
+              "run",
+              "walk",
+              "crossover_dribble",
+              "idle",
+              "basketball_shot"
+            ],
+            "error": null
+          },
+          "zhang": {
+            "state": "已加载",
+            "clip": "idle",
+            "placeholder": false,
+            "mode": "ambient",
+            "x": -5.53,
+            "z": -4.99,
+            "yaw": 0.197,
+            "clips": [
+              "jump",
+              "play_mobile_game",
+              "idle",
+              "sit",
+              "fold_arms",
+              "run",
+              "walk",
+              "wait",
+              "standing_relax",
+              "turn"
+            ],
+            "error": null
+          },
+          "zwhy": {
+            "state": "已加载",
+            "clip": "idle",
+            "placeholder": false,
+            "mode": "watch",
+            "x": -6.4,
+            "z": 1.6,
+            "yaw": 0.476,
+            "clips": [
+              "wait",
+              "jump",
+              "run",
+              "walk",
+              "sit",
+              "idle"
+            ],
+            "error": null
+          },
+          "kezi": {
+            "state": "已加载",
+            "clip": "idle",
+            "placeholder": false,
+            "mode": "ambient",
+            "x": 5.8,
+            "z": 0.6,
+            "yaw": -0.429,
+            "clips": [
+              "idle",
+              "wait",
+              "walk"
+            ],
+            "error": null
+          }
+        },
+        "debugVisible": false,
+        "bubbleVisible": false
+      },
+      "extraResult": null,
+      "errors": [],
+      "http404": [],
+      "png": "X:\\work buddy\\404\\docs\\验收\\U1-02\\深化轮\\09_stage_1-3.png"
+    },
+    {
+      "name": "10_stage_1-B",
+      "qs": "?ch1room=1&stage=1-B",
+      "data": {
+        "params": {
+          "variant": "A",
+          "open": [
+            "neil",
+            "zhang",
+            "zwhy",
+            "kezi"
+          ],
+          "tint": [
+            "all"
+          ],
+          "doorState": "ch2",
+          "cam": {
+            "fov": 18,
+            "dist": 56,
+            "pitch": 0.58,
+            "ty": 1,
+            "tz": -0.5
+          },
+          "restYaw": null,
+          "npcyaw": "blend",
+          "npcai": true,
+          "npcdebug": false,
+          "stage": "1-B"
+        },
+        "state": {
+          "nearest": null,
+          "ui": "idle",
+          "interacting": false,
+          "variant": "A",
+          "doorState": "ch2",
+          "open": [
+            "neil",
+            "zhang",
+            "zwhy",
+            "kezi"
+          ]
+        },
+        "room": {
+          "tint": {
+            "corners": [
+              "niel",
+              "zhang",
+              "zwhy",
+              "kezi"
+            ],
+            "all": true
+          },
+          "open": [
+            "neil",
+            "zhang",
+            "zwhy",
+            "kezi"
+          ],
+          "coverLift": 2,
+          "recordTime": "--:--",
+          "ballMode": "ground",
+          "textures": {
+            "ok": 130,
+            "failed": []
+          },
+          "corridorWarnings": []
+        },
+        "textures": {
+          "ok": 130,
+          "failed": []
+        },
+        "lights": {
+          "exposure": 1.02,
+          "hemi": 0.72,
+          "key": 2.75,
+          "fill": 0.34,
+          "rim": 0.62,
+          "corner": {
+            "niel": 2.2,
+            "zhang": 2.2,
+            "zwhy": 2.2,
+            "kezi": 2.2
+          }
+        },
+        "npcai": {
+          "neil": {
+            "mode": "act",
+            "clip": "idle",
+            "act": "lookBoss",
+            "reaction": null,
+            "gap": 0,
+            "x": 0.2,
+            "z": -6,
+            "bubbleCd": 0,
+            "lookYaw": 0,
+            "social": null,
+            "linger": 0,
+            "lingering": false
+          },
+          "zhang": {
+            "mode": "act",
+            "clip": "fold_arms",
+            "act": "fold",
+            "reaction": null,
+            "gap": 0,
+            "x": -4.55,
+            "z": -3.5,
+            "bubbleCd": 0,
+            "lookYaw": 0,
+            "social": null,
+            "linger": 0,
+            "lingering": false
+          },
+          "zwhy": {
+            "mode": "watch",
+            "clip": "wait",
+            "act": "lineUp",
+            "reaction": null,
+            "gap": 0,
+            "x": -6.4,
+            "z": 1.6,
+            "bubbleCd": 19.3,
+            "lookYaw": 1.11,
+            "social": null,
+            "linger": 4.5,
+            "lingering": false
+          },
+          "kezi": {
+            "mode": "act",
+            "clip": "walk",
+            "act": "laps",
+            "reaction": null,
+            "gap": 0,
+            "x": 6.81,
+            "z": 0.93,
+            "bubbleCd": 0,
+            "lookYaw": 0,
+            "social": null,
+            "linger": 0,
+            "lingering": false
+          }
+        },
+        "aiDebug": {
+          "now": 4.5,
+          "bigOwner": "kezi",
+          "bubbleOwner": "zwhy",
+          "talkId": null,
+          "reactionsDone": [
+            "stage:1-B:neil",
+            "stage:1-B:zhang",
+            "stage:1-B:zwhy",
+            "stage:1-B:kezi"
+          ],
+          "lingerFired": 0,
+          "socialCount": 0
+        },
+        "npcs": {
+          "neil": {
+            "state": "已加载",
+            "clip": "idle",
+            "placeholder": false,
+            "mode": "act",
+            "x": 0.2,
+            "z": -6,
+            "yaw": -0.224,
+            "clips": [
+              "run",
+              "walk",
+              "crossover_dribble",
+              "idle",
+              "basketball_shot"
+            ],
+            "error": null
+          },
+          "zhang": {
+            "state": "已加载",
+            "clip": "fold_arms",
+            "placeholder": false,
+            "mode": "act",
+            "x": -4.55,
+            "z": -3.5,
+            "yaw": 0.2,
+            "clips": [
+              "jump",
+              "play_mobile_game",
+              "idle",
+              "sit",
+              "fold_arms",
+              "run",
+              "walk",
+              "wait",
+              "standing_relax",
+              "turn"
+            ],
+            "error": null
+          },
+          "zwhy": {
+            "state": "已加载",
+            "clip": "wait",
+            "placeholder": false,
+            "mode": "watch",
+            "x": -6.4,
+            "z": 1.6,
+            "yaw": 0.477,
+            "clips": [
+              "wait",
+              "jump",
+              "run",
+              "walk",
+              "sit",
+              "idle"
+            ],
+            "error": null
+          },
+          "kezi": {
+            "state": "已加载",
+            "clip": "walk",
+            "placeholder": false,
+            "mode": "act",
+            "x": 6.81,
+            "z": 0.93,
+            "yaw": 1.245,
+            "clips": [
+              "idle",
+              "wait",
+              "walk"
+            ],
+            "error": null
+          }
+        },
+        "debugVisible": false,
+        "bubbleVisible": true
+      },
+      "extraResult": null,
+      "errors": [],
+      "http404": [],
+      "png": "X:\\work buddy\\404\\docs\\验收\\U1-02\\深化轮\\10_stage_1-B.png"
+    },
+    {
+      "name": "11_交互_走近与对白",
+      "qs": "?ch1room=1",
+      "data": {
+        "params": {
+          "variant": "A",
+          "open": [
+            "neil"
+          ],
+          "tint": [],
+          "doorState": "empty",
+          "cam": {
+            "fov": 18,
+            "dist": 56,
+            "pitch": 0.58,
+            "ty": 1,
+            "tz": -0.5
+          },
+          "restYaw": null,
+          "npcyaw": "blend",
+          "npcai": true,
+          "npcdebug": false,
+          "stage": null
+        },
+        "state": {
+          "nearest": null,
+          "ui": "idle",
+          "interacting": false,
+          "variant": "A",
+          "doorState": "empty",
+          "open": [
+            "neil"
+          ]
+        },
+        "room": {
+          "tint": {
+            "corners": [],
+            "all": false
+          },
+          "open": [
+            "neil"
+          ],
+          "coverLift": -1,
+          "recordTime": "--:--",
+          "ballMode": "ground",
+          "textures": {
+            "ok": 130,
+            "failed": []
+          },
+          "corridorWarnings": []
+        },
+        "textures": {
+          "ok": 130,
+          "failed": []
+        },
+        "lights": {
+          "exposure": 1.06,
+          "hemi": 1.02,
+          "key": 2.15,
+          "fill": 0.3,
+          "rim": 0,
+          "corner": {
+            "niel": 0,
+            "zhang": 0,
+            "zwhy": 0,
+            "kezi": 0
+          }
+        },
+        "npcai": {
+          "neil": {
+            "mode": "ambient",
+            "clip": "idle",
+            "act": null,
+            "reaction": null,
+            "gap": 2,
+            "x": 0.2,
+            "z": -6,
+            "bubbleCd": 0,
+            "lookYaw": 0,
+            "social": null,
+            "linger": 0,
+            "lingering": false
+          },
+          "zhang": {
+            "mode": "ambient",
+            "clip": "idle",
+            "act": null,
+            "reaction": null,
+            "gap": 2.4,
+            "x": -4.55,
+            "z": -3.5,
+            "bubbleCd": 0,
+            "lookYaw": 0,
+            "social": null,
+            "linger": 0,
+            "lingering": false
+          },
+          "zwhy": {
+            "mode": "watch",
+            "clip": "idle",
+            "act": null,
+            "reaction": null,
+            "gap": 1.7,
+            "x": -6.4,
+            "z": 1.6,
+            "bubbleCd": 0,
+            "lookYaw": 1.11,
+            "social": null,
+            "linger": 1.5,
+            "lingering": false
+          },
+          "kezi": {
+            "mode": "ambient",
+            "clip": "idle",
+            "act": null,
+            "reaction": null,
+            "gap": 0.3,
+            "x": 5.8,
+            "z": 0.6,
+            "bubbleCd": 0,
+            "lookYaw": 0,
+            "social": null,
+            "linger": 0,
+            "lingering": false
+          }
+        },
+        "aiDebug": {
+          "now": 1.5,
+          "bigOwner": null,
+          "bubbleOwner": null,
+          "talkId": null,
+          "reactionsDone": [],
+          "lingerFired": 0,
+          "socialCount": 0
+        },
+        "npcs": {
+          "neil": {
+            "state": "已加载",
+            "clip": "idle",
+            "placeholder": false,
+            "mode": "ambient",
+            "x": 0.2,
+            "z": -6,
+            "yaw": -0.028,
+            "clips": [
+              "run",
+              "walk",
+              "crossover_dribble",
+              "idle",
+              "basketball_shot"
+            ],
+            "error": null
+          },
+          "zhang": {
+            "state": "已加载",
+            "clip": "idle",
+            "placeholder": false,
+            "mode": "ambient",
+            "x": -4.55,
+            "z": -3.5,
+            "yaw": 0.204,
+            "clips": [
+              "jump",
+              "play_mobile_game",
+              "idle",
+              "sit",
+              "fold_arms",
+              "run",
+              "walk",
+              "wait",
+              "standing_relax",
+              "turn"
+            ],
+            "error": null
+          },
+          "zwhy": {
+            "state": "已加载",
+            "clip": "idle",
+            "placeholder": false,
+            "mode": "watch",
+            "x": -6.4,
+            "z": 1.6,
+            "yaw": 0.476,
+            "clips": [
+              "wait",
+              "jump",
+              "run",
+              "walk",
+              "sit",
+              "idle"
+            ],
+            "error": null
+          },
+          "kezi": {
+            "state": "已加载",
+            "clip": "idle",
+            "placeholder": false,
+            "mode": "ambient",
+            "x": 5.8,
+            "z": 0.6,
+            "yaw": -0.429,
+            "clips": [
+              "idle",
+              "wait",
+              "walk"
+            ],
+            "error": null
+          }
+        },
+        "debugVisible": false,
+        "bubbleVisible": false
+      },
+      "extraResult": {
+        "near": {
+          "nearest": "neil",
+          "ui": "idle",
+          "interacting": false,
+          "variant": "A",
+          "doorState": "empty",
+          "open": [
+            "neil"
+          ]
+        },
+        "talking": "talk"
+      },
+      "errors": [],
+      "http404": [],
+      "png": "X:\\work buddy\\404\\docs\\验收\\U1-02\\深化轮\\11_交互_走近与对白.png"
+    },
+    {
+      "name": "12_跳跃镜像",
+      "qs": "?ch1room=1&open=zwhy&tint=zwhy",
+      "data": {
+        "params": {
+          "variant": "A",
+          "open": [
+            "neil",
+            "zwhy"
+          ],
+          "tint": [
+            "zwhy"
+          ],
+          "doorState": "empty",
+          "cam": {
+            "fov": 18,
+            "dist": 56,
+            "pitch": 0.58,
+            "ty": 1,
+            "tz": -0.5
+          },
+          "restYaw": null,
+          "npcyaw": "blend",
+          "npcai": true,
+          "npcdebug": false,
+          "stage": null
+        },
+        "state": {
+          "nearest": null,
+          "ui": "idle",
+          "interacting": false,
+          "variant": "A",
+          "doorState": "empty",
+          "open": [
+            "neil",
+            "zwhy"
+          ]
+        },
+        "room": {
+          "tint": {
+            "corners": [
+              "zwhy"
+            ],
+            "all": false
+          },
+          "open": [
+            "neil",
+            "zwhy"
+          ],
+          "coverLift": -1,
+          "recordTime": "--:--",
+          "ballMode": "ground",
+          "textures": {
+            "ok": 130,
+            "failed": []
+          },
+          "corridorWarnings": []
+        },
+        "textures": {
+          "ok": 130,
+          "failed": []
+        },
+        "lights": {
+          "exposure": 1.06,
+          "hemi": 1.02,
+          "key": 2.15,
+          "fill": 0.3,
+          "rim": 0.16,
+          "corner": {
+            "niel": 0,
+            "zhang": 0,
+            "zwhy": 9,
+            "kezi": 0
+          }
+        },
+        "npcai": {
+          "neil": {
+            "mode": "ambient",
+            "clip": "idle",
+            "act": null,
+            "reaction": null,
+            "gap": 3.7,
+            "x": 0.2,
+            "z": -6,
+            "bubbleCd": 0,
+            "lookYaw": 0,
+            "social": null,
+            "linger": 0,
+            "lingering": false
+          },
+          "zhang": {
+            "mode": "ambient",
+            "clip": "idle",
+            "act": null,
+            "reaction": null,
+            "gap": 1.4,
+            "x": -4.55,
+            "z": -3.5,
+            "bubbleCd": 0,
+            "lookYaw": 0,
+            "social": null,
+            "linger": 0,
+            "lingering": false
+          },
+          "zwhy": {
+            "mode": "watch",
+            "clip": "idle",
+            "act": null,
+            "reaction": null,
+            "gap": 2.8,
+            "x": -6.4,
+            "z": 1.6,
+            "bubbleCd": 0,
+            "lookYaw": 1.11,
+            "social": null,
+            "linger": 1.5,
+            "lingering": false
+          },
+          "kezi": {
+            "mode": "ambient",
+            "clip": "idle",
+            "act": null,
+            "reaction": null,
+            "gap": 4.3,
+            "x": 5.8,
+            "z": 0.6,
+            "bubbleCd": 0,
+            "lookYaw": 0,
+            "social": null,
+            "linger": 0,
+            "lingering": false
+          }
+        },
+        "aiDebug": {
+          "now": 1.5,
+          "bigOwner": null,
+          "bubbleOwner": null,
+          "talkId": null,
+          "reactionsDone": [],
+          "lingerFired": 0,
+          "socialCount": 0
+        },
+        "npcs": {
+          "neil": {
+            "state": "已加载",
+            "clip": "idle",
+            "placeholder": false,
+            "mode": "ambient",
+            "x": 0.2,
+            "z": -6,
+            "yaw": -0.028,
+            "clips": [
+              "run",
+              "walk",
+              "crossover_dribble",
+              "idle",
+              "basketball_shot"
+            ],
+            "error": null
+          },
+          "zhang": {
+            "state": "已加载",
+            "clip": "idle",
+            "placeholder": false,
+            "mode": "ambient",
+            "x": -4.55,
+            "z": -3.5,
+            "yaw": 0.204,
+            "clips": [
+              "jump",
+              "play_mobile_game",
+              "idle",
+              "sit",
+              "fold_arms",
+              "run",
+              "walk",
+              "wait",
+              "standing_relax",
+              "turn"
+            ],
+            "error": null
+          },
+          "zwhy": {
+            "state": "已加载",
+            "clip": "idle",
+            "placeholder": false,
+            "mode": "watch",
+            "x": -6.4,
+            "z": 1.6,
+            "yaw": 0.476,
+            "clips": [
+              "wait",
+              "jump",
+              "run",
+              "walk",
+              "sit",
+              "idle"
+            ],
+            "error": null
+          },
+          "kezi": {
+            "state": "已加载",
+            "clip": "idle",
+            "placeholder": false,
+            "mode": "ambient",
+            "x": 5.8,
+            "z": 0.6,
+            "yaw": -0.429,
+            "clips": [
+              "idle",
+              "wait",
+              "walk"
+            ],
+            "error": null
+          }
+        },
+        "debugVisible": false,
+        "bubbleVisible": false
+      },
+      "extraResult": {
+        "mode": "engage",
+        "clip": "jump",
+        "act": null,
+        "reaction": "playing",
+        "gap": 2.8,
+        "x": -6.4,
+        "z": 1.6,
+        "bubbleCd": 19.4,
+        "lookYaw": 0,
+        "social": null,
+        "linger": 2.9,
+        "lingering": false
+      },
+      "errors": [],
+      "http404": [],
+      "png": "X:\\work buddy\\404\\docs\\验收\\U1-02\\深化轮\\12_跳跃镜像.png"
+    }
+  ],
+  "frames": [
+    {
+      "file": "frame_01.jpg",
+      "t": 1.2,
+      "states": {
+        "neil": {
+          "mode": "engage",
+          "clip": "idle",
+          "act": null,
+          "reaction": null,
+          "gap": 1.7,
+          "x": 0.2,
+          "z": -6,
+          "bubbleCd": 0,
+          "lookYaw": 0,
+          "social": null,
+          "linger": 1.2,
+          "lingering": false
+        },
+        "zhang": {
+          "mode": "watch",
+          "clip": "sit",
+          "act": "sitStill",
+          "reaction": null,
+          "gap": 0,
+          "x": -4.55,
+          "z": -3.5,
+          "bubbleCd": 0,
+          "lookYaw": 1.3,
+          "social": null,
+          "linger": 1.2,
+          "lingering": false
+        },
+        "zwhy": {
+          "mode": "watch",
+          "clip": "idle",
+          "act": null,
+          "reaction": null,
+          "gap": 1.2,
+          "x": -6.4,
+          "z": 1.6,
+          "bubbleCd": 0,
+          "lookYaw": 1.72,
+          "social": null,
+          "linger": 0,
+          "lingering": false
+        },
+        "kezi": {
+          "mode": "ambient",
+          "clip": "idle",
+          "act": null,
+          "reaction": null,
+          "gap": 2.1,
+          "x": 5.8,
+          "z": 0.6,
+          "bubbleCd": 0,
+          "lookYaw": 0,
+          "social": null,
+          "linger": 0,
+          "lingering": false
+        }
+      }
+    },
+    {
+      "file": "frame_02.jpg",
+      "t": 2.4,
+      "states": {
+        "neil": {
+          "mode": "engage",
+          "clip": "idle",
+          "act": null,
+          "reaction": null,
+          "gap": 1.7,
+          "x": 0.2,
+          "z": -6,
+          "bubbleCd": 0,
+          "lookYaw": 0,
+          "social": null,
+          "linger": 2.4,
+          "lingering": false
+        },
+        "zhang": {
+          "mode": "watch",
+          "clip": "sit",
+          "act": "sitStill",
+          "reaction": null,
+          "gap": 0,
+          "x": -4.55,
+          "z": -3.5,
+          "bubbleCd": 0,
+          "lookYaw": 1.3,
+          "social": null,
+          "linger": 2.4,
+          "lingering": false
+        },
+        "zwhy": {
+          "mode": "ambient",
+          "clip": "idle",
+          "act": null,
+          "reaction": null,
+          "gap": 0,
+          "x": -6.4,
+          "z": 1.6,
+          "bubbleCd": 0,
+          "lookYaw": 0.25,
+          "social": null,
+          "linger": 0,
+          "lingering": false
+        },
+        "kezi": {
+          "mode": "ambient",
+          "clip": "idle",
+          "act": null,
+          "reaction": null,
+          "gap": 0.9,
+          "x": 5.8,
+          "z": 0.6,
+          "bubbleCd": 0,
+          "lookYaw": 0,
+          "social": null,
+          "linger": 0,
+          "lingering": false
+        }
+      }
+    },
+    {
+      "file": "frame_03.jpg",
+      "t": 3.6,
+      "states": {
+        "neil": {
+          "mode": "engage",
+          "clip": "idle",
+          "act": null,
+          "reaction": null,
+          "gap": 1.7,
+          "x": 0.2,
+          "z": -6,
+          "bubbleCd": 0,
+          "lookYaw": 0,
+          "social": null,
+          "linger": 3.6,
+          "lingering": false
+        },
+        "zhang": {
+          "mode": "watch",
+          "clip": "idle",
+          "act": null,
+          "reaction": null,
+          "gap": 3.4,
+          "x": -4.55,
+          "z": -3.5,
+          "bubbleCd": 0,
+          "lookYaw": 1.3,
+          "social": null,
+          "linger": 3.6,
+          "lingering": false
+        },
+        "zwhy": {
+          "mode": "act",
+          "clip": "idle",
+          "act": "shakeOff",
+          "reaction": null,
+          "gap": 0,
+          "x": -6.4,
+          "z": 1.6,
+          "bubbleCd": 0,
+          "lookYaw": 0,
+          "social": null,
+          "linger": 0,
+          "lingering": false
+        },
+        "kezi": {
+          "mode": "act",
+          "clip": "wait",
+          "act": "salute",
+          "reaction": null,
+          "gap": 0,
+          "x": 5.8,
+          "z": 0.6,
+          "bubbleCd": 0,
+          "lookYaw": 0,
+          "social": null,
+          "linger": 0,
+          "lingering": false
+        }
+      }
+    },
+    {
+      "file": "frame_04.jpg",
+      "t": 4.8,
+      "states": {
+        "neil": {
+          "mode": "engage",
+          "clip": "idle",
+          "act": null,
+          "reaction": null,
+          "gap": 1.7,
+          "x": 0.2,
+          "z": -6,
+          "bubbleCd": 0,
+          "lookYaw": 0,
+          "social": null,
+          "linger": 4.8,
+          "lingering": false
+        },
+        "zhang": {
+          "mode": "watch",
+          "clip": "idle",
+          "act": null,
+          "reaction": null,
+          "gap": 2.2,
+          "x": -4.55,
+          "z": -3.5,
+          "bubbleCd": 0,
+          "lookYaw": 1.3,
+          "social": null,
+          "linger": 4.8,
+          "lingering": false
+        },
+        "zwhy": {
+          "mode": "ambient",
+          "clip": "idle",
+          "act": null,
+          "reaction": null,
+          "gap": 4.1,
+          "x": -6.4,
+          "z": 1.6,
+          "bubbleCd": 0,
+          "lookYaw": 0,
+          "social": null,
+          "linger": 0,
+          "lingering": false
+        },
+        "kezi": {
+          "mode": "act",
+          "clip": "wait",
+          "act": "salute",
+          "reaction": null,
+          "gap": 0,
+          "x": 5.8,
+          "z": 0.6,
+          "bubbleCd": 0,
+          "lookYaw": 0,
+          "social": null,
+          "linger": 0,
+          "lingering": false
+        }
+      }
+    },
+    {
+      "file": "frame_05.jpg",
+      "t": 6,
+      "states": {
+        "neil": {
+          "mode": "act",
+          "clip": "basketball_shot",
+          "act": "shot",
+          "reaction": null,
+          "gap": 0,
+          "x": 0.2,
+          "z": -6,
+          "bubbleCd": 0,
+          "lookYaw": 0,
+          "social": null,
+          "linger": 2.4,
+          "lingering": false
+        },
+        "zhang": {
+          "mode": "engage",
+          "clip": "idle",
+          "act": null,
+          "reaction": null,
+          "gap": 2.2,
+          "x": -4.55,
+          "z": -3.5,
+          "bubbleCd": 0,
+          "lookYaw": 0.01,
+          "social": null,
+          "linger": 6,
+          "lingering": false
+        },
+        "zwhy": {
+          "mode": "engage",
+          "clip": "idle",
+          "act": null,
+          "reaction": null,
+          "gap": 3.1,
+          "x": -6.4,
+          "z": 1.6,
+          "bubbleCd": 18.8,
+          "lookYaw": 0,
+          "social": null,
+          "linger": 1.2,
+          "lingering": false
+        },
+        "kezi": {
+          "mode": "ambient",
+          "clip": "idle",
+          "act": null,
+          "reaction": null,
+          "gap": 5.2,
+          "x": 5.8,
+          "z": 0.6,
+          "bubbleCd": 0,
+          "lookYaw": 0,
+          "social": null,
+          "linger": 0,
+          "lingering": false
+        }
+      }
+    },
+    {
+      "file": "frame_06.jpg",
+      "t": 7.2,
+      "states": {
+        "neil": {
+          "mode": "act",
+          "clip": "basketball_shot",
+          "act": "shot",
+          "reaction": null,
+          "gap": 0,
+          "x": 0.2,
+          "z": -6,
+          "bubbleCd": 0,
+          "lookYaw": 0,
+          "social": null,
+          "linger": 0,
+          "lingering": false
+        },
+        "zhang": {
+          "mode": "engage",
+          "clip": "idle",
+          "act": null,
+          "reaction": null,
+          "gap": 2.2,
+          "x": -4.55,
+          "z": -3.5,
+          "bubbleCd": 0,
+          "lookYaw": 0,
+          "social": null,
+          "linger": 7.2,
+          "lingering": false
+        },
+        "zwhy": {
+          "mode": "engage",
+          "clip": "idle",
+          "act": null,
+          "reaction": null,
+          "gap": 3.1,
+          "x": -6.4,
+          "z": 1.6,
+          "bubbleCd": 17.6,
+          "lookYaw": 0,
+          "social": null,
+          "linger": 2.4,
+          "lingering": false
+        },
+        "kezi": {
+          "mode": "ambient",
+          "clip": "idle",
+          "act": null,
+          "reaction": null,
+          "gap": 4,
+          "x": 5.8,
+          "z": 0.6,
+          "bubbleCd": 0,
+          "lookYaw": 0,
+          "social": null,
+          "linger": 0,
+          "lingering": false
+        }
+      }
+    },
+    {
+      "file": "frame_07.jpg",
+      "t": 8.4,
+      "states": {
+        "neil": {
+          "mode": "ambient",
+          "clip": "idle",
+          "act": null,
+          "reaction": null,
+          "gap": 7.1,
+          "x": 0.2,
+          "z": -6,
+          "bubbleCd": 0,
+          "lookYaw": 0,
+          "social": null,
+          "linger": 0,
+          "lingering": false
+        },
+        "zhang": {
+          "mode": "engage",
+          "clip": "idle",
+          "act": null,
+          "reaction": null,
+          "gap": 2.2,
+          "x": -4.55,
+          "z": -3.5,
+          "bubbleCd": 0,
+          "lookYaw": 0,
+          "social": null,
+          "linger": 8.4,
+          "lingering": false
+        },
+        "zwhy": {
+          "mode": "engage",
+          "clip": "idle",
+          "act": null,
+          "reaction": null,
+          "gap": 3.1,
+          "x": -6.4,
+          "z": 1.6,
+          "bubbleCd": 16.4,
+          "lookYaw": 0,
+          "social": null,
+          "linger": 3.6,
+          "lingering": false
+        },
+        "kezi": {
+          "mode": "ambient",
+          "clip": "idle",
+          "act": null,
+          "reaction": null,
+          "gap": 2.8,
+          "x": 5.8,
+          "z": 0.6,
+          "bubbleCd": 0,
+          "lookYaw": 0,
+          "social": null,
+          "linger": 0,
+          "lingering": false
+        }
+      }
+    },
+    {
+      "file": "frame_08.jpg",
+      "t": 9.6,
+      "states": {
+        "neil": {
+          "mode": "ambient",
+          "clip": "idle",
+          "act": null,
+          "reaction": null,
+          "gap": 5.9,
+          "x": 0.2,
+          "z": -6,
+          "bubbleCd": 0,
+          "lookYaw": 0,
+          "social": null,
+          "linger": 0,
+          "lingering": false
+        },
+        "zhang": {
+          "mode": "engage",
+          "clip": "idle",
+          "act": null,
+          "reaction": null,
+          "gap": 2.2,
+          "x": -4.55,
+          "z": -3.5,
+          "bubbleCd": 0,
+          "lookYaw": 0,
+          "social": null,
+          "linger": 9.6,
+          "lingering": false
+        },
+        "zwhy": {
+          "mode": "engage",
+          "clip": "idle",
+          "act": null,
+          "reaction": null,
+          "gap": 3.1,
+          "x": -6.4,
+          "z": 1.6,
+          "bubbleCd": 15.2,
+          "lookYaw": 0,
+          "social": null,
+          "linger": 4.8,
+          "lingering": false
+        },
+        "kezi": {
+          "mode": "ambient",
+          "clip": "idle",
+          "act": null,
+          "reaction": null,
+          "gap": 1.6,
+          "x": 5.8,
+          "z": 0.6,
+          "bubbleCd": 0,
+          "lookYaw": 0,
+          "social": null,
+          "linger": 0,
+          "lingering": false
+        }
+      }
+    },
+    {
+      "file": "frame_09.jpg",
+      "t": 10.8,
+      "states": {
+        "neil": {
+          "mode": "ambient",
+          "clip": "idle",
+          "act": null,
+          "reaction": null,
+          "gap": 4.7,
+          "x": 0.2,
+          "z": -6,
+          "bubbleCd": 0,
+          "lookYaw": 0,
+          "social": null,
+          "linger": 0,
+          "lingering": false
+        },
+        "zhang": {
+          "mode": "act",
+          "clip": "standing_relax",
+          "act": "armsUp",
+          "reaction": null,
+          "gap": 0,
+          "x": -4.55,
+          "z": -3.5,
+          "bubbleCd": 0,
+          "lookYaw": 0,
+          "social": null,
+          "linger": 7.2,
+          "lingering": false
+        },
+        "zwhy": {
+          "mode": "engage",
+          "clip": "idle",
+          "act": null,
+          "reaction": null,
+          "gap": 3.1,
+          "x": -6.4,
+          "z": 1.6,
+          "bubbleCd": 14,
+          "lookYaw": 0,
+          "social": null,
+          "linger": 6,
+          "lingering": false
+        },
+        "kezi": {
+          "mode": "ambient",
+          "clip": "idle",
+          "act": null,
+          "reaction": null,
+          "gap": 0.4,
+          "x": 5.8,
+          "z": 0.6,
+          "bubbleCd": 0,
+          "lookYaw": 0,
+          "social": null,
+          "linger": 0,
+          "lingering": false
+        }
+      }
+    },
+    {
+      "file": "frame_10.jpg",
+      "t": 12,
+      "states": {
+        "neil": {
+          "mode": "ambient",
+          "clip": "idle",
+          "act": null,
+          "reaction": null,
+          "gap": 3.5,
+          "x": 0.2,
+          "z": -6,
+          "bubbleCd": 0,
+          "lookYaw": 0.01,
+          "social": "kezi",
+          "linger": 0,
+          "lingering": false
+        },
+        "zhang": {
+          "mode": "act",
+          "clip": "standing_relax",
+          "act": "armsUp",
+          "reaction": null,
+          "gap": 0,
+          "x": -4.55,
+          "z": -3.5,
+          "bubbleCd": 0,
+          "lookYaw": 0,
+          "social": null,
+          "linger": 4.8,
+          "lingering": false
+        },
+        "zwhy": {
+          "mode": "engage",
+          "clip": "idle",
+          "act": null,
+          "reaction": null,
+          "gap": 3.1,
+          "x": -6.4,
+          "z": 1.6,
+          "bubbleCd": 12.8,
+          "lookYaw": 0,
+          "social": null,
+          "linger": 7.2,
+          "lingering": false
+        },
+        "kezi": {
+          "mode": "act",
+          "clip": "walk",
+          "act": "laps",
+          "reaction": null,
+          "gap": 0,
+          "x": 6.95,
+          "z": 0.98,
+          "bubbleCd": 0,
+          "lookYaw": 0,
+          "social": null,
+          "linger": 0,
+          "lingering": false
+        }
+      }
+    },
+    {
+      "file": "frame_11.jpg",
+      "t": 13.2,
+      "states": {
+        "neil": {
+          "mode": "ambient",
+          "clip": "idle",
+          "act": null,
+          "reaction": null,
+          "gap": 2.3,
+          "x": 0.2,
+          "z": -6,
+          "bubbleCd": 0,
+          "lookYaw": 0,
+          "social": "kezi",
+          "linger": 0,
+          "lingering": false
+        },
+        "zhang": {
+          "mode": "ambient",
+          "clip": "idle",
+          "act": null,
+          "reaction": null,
+          "gap": 5.7,
+          "x": -4.55,
+          "z": -3.5,
+          "bubbleCd": 0,
+          "lookYaw": 0,
+          "social": null,
+          "linger": 2.4,
+          "lingering": false
+        },
+        "zwhy": {
+          "mode": "engage",
+          "clip": "idle",
+          "act": null,
+          "reaction": null,
+          "gap": 3.1,
+          "x": -6.4,
+          "z": 1.6,
+          "bubbleCd": 11.6,
+          "lookYaw": 0,
+          "social": null,
+          "linger": 8.4,
+          "lingering": false
+        },
+        "kezi": {
+          "mode": "act",
+          "clip": "walk",
+          "act": "laps",
+          "reaction": null,
+          "gap": 0,
+          "x": 7.68,
+          "z": 1.27,
+          "bubbleCd": 0,
+          "lookYaw": 0,
+          "social": null,
+          "linger": 0,
+          "lingering": false
+        }
+      }
+    },
+    {
+      "file": "frame_12.jpg",
+      "t": 14.4,
+      "states": {
+        "neil": {
+          "mode": "ambient",
+          "clip": "idle",
+          "act": null,
+          "reaction": null,
+          "gap": 1.1,
+          "x": 0.2,
+          "z": -6,
+          "bubbleCd": 0,
+          "lookYaw": 0,
+          "social": null,
+          "linger": 0,
+          "lingering": false
+        },
+        "zhang": {
+          "mode": "ambient",
+          "clip": "idle",
+          "act": null,
+          "reaction": null,
+          "gap": 4.5,
+          "x": -4.55,
+          "z": -3.5,
+          "bubbleCd": 0,
+          "lookYaw": 0,
+          "social": null,
+          "linger": 0,
+          "lingering": false
+        },
+        "zwhy": {
+          "mode": "engage",
+          "clip": "idle",
+          "act": null,
+          "reaction": null,
+          "gap": 3.1,
+          "x": -6.4,
+          "z": 1.6,
+          "bubbleCd": 10.4,
+          "lookYaw": 0,
+          "social": null,
+          "linger": 9.6,
+          "lingering": false
+        },
+        "kezi": {
+          "mode": "act",
+          "clip": "walk",
+          "act": "laps",
+          "reaction": null,
+          "gap": 0,
+          "x": 7.68,
+          "z": 1.27,
+          "bubbleCd": 0,
+          "lookYaw": 0,
+          "social": null,
+          "linger": 0,
+          "lingering": false
+        }
+      }
+    },
+    {
+      "file": "frame_13.jpg",
+      "t": 15.6,
+      "states": {
+        "neil": {
+          "mode": "act",
+          "clip": "idle",
+          "act": "lookDoor",
+          "reaction": null,
+          "gap": 0,
+          "x": 0.2,
+          "z": -6,
+          "bubbleCd": 0,
+          "lookYaw": 0,
+          "social": null,
+          "linger": 0,
+          "lingering": false
+        },
+        "zhang": {
+          "mode": "ambient",
+          "clip": "idle",
+          "act": null,
+          "reaction": null,
+          "gap": 3.3,
+          "x": -4.55,
+          "z": -3.5,
+          "bubbleCd": 0,
+          "lookYaw": 0,
+          "social": null,
+          "linger": 0,
+          "lingering": false
+        },
+        "zwhy": {
+          "mode": "act",
+          "clip": "sit",
+          "act": "rest",
+          "reaction": null,
+          "gap": 0,
+          "x": -6.4,
+          "z": 1.6,
+          "bubbleCd": 9.2,
+          "lookYaw": 0,
+          "social": null,
+          "linger": 7.2,
+          "lingering": false
+        },
+        "kezi": {
+          "mode": "watch",
+          "clip": "walk",
+          "act": "laps",
+          "reaction": null,
+          "gap": 0,
+          "x": 7.68,
+          "z": 1.27,
+          "bubbleCd": 0,
+          "lookYaw": -2.7,
+          "social": null,
+          "linger": 1.2,
+          "lingering": false
+        }
+      }
+    },
+    {
+      "file": "frame_14.jpg",
+      "t": 16.8,
+      "states": {
+        "neil": {
+          "mode": "act",
+          "clip": "idle",
+          "act": "lookDoor",
+          "reaction": null,
+          "gap": 0,
+          "x": 0.2,
+          "z": -6,
+          "bubbleCd": 0,
+          "lookYaw": 0,
+          "social": null,
+          "linger": 0,
+          "lingering": false
+        },
+        "zhang": {
+          "mode": "ambient",
+          "clip": "idle",
+          "act": null,
+          "reaction": null,
+          "gap": 2.1,
+          "x": -4.55,
+          "z": -3.5,
+          "bubbleCd": 0,
+          "lookYaw": 0,
+          "social": null,
+          "linger": 0,
+          "lingering": false
+        },
+        "zwhy": {
+          "mode": "act",
+          "clip": "sit",
+          "act": "rest",
+          "reaction": null,
+          "gap": 0,
+          "x": -6.4,
+          "z": 1.6,
+          "bubbleCd": 8,
+          "lookYaw": 0,
+          "social": null,
+          "linger": 4.8,
+          "lingering": false
+        },
+        "kezi": {
+          "mode": "watch",
+          "clip": "walk",
+          "act": "laps",
+          "reaction": null,
+          "gap": 0,
+          "x": 7.68,
+          "z": 1.27,
+          "bubbleCd": 0,
+          "lookYaw": -2.71,
+          "social": null,
+          "linger": 2.4,
+          "lingering": false
+        }
+      }
+    },
+    {
+      "file": "frame_15.jpg",
+      "t": 18,
+      "states": {
+        "neil": {
+          "mode": "ambient",
+          "clip": "idle",
+          "act": null,
+          "reaction": null,
+          "gap": 4.9,
+          "x": 0.2,
+          "z": -6,
+          "bubbleCd": 0,
+          "lookYaw": 0,
+          "social": null,
+          "linger": 0,
+          "lingering": false
+        },
+        "zhang": {
+          "mode": "ambient",
+          "clip": "idle",
+          "act": null,
+          "reaction": null,
+          "gap": 0.9,
+          "x": -4.55,
+          "z": -3.5,
+          "bubbleCd": 0,
+          "lookYaw": 0,
+          "social": null,
+          "linger": 0,
+          "lingering": false
+        },
+        "zwhy": {
+          "mode": "act",
+          "clip": "sit",
+          "act": "rest",
+          "reaction": null,
+          "gap": 0,
+          "x": -6.4,
+          "z": 1.6,
+          "bubbleCd": 6.8,
+          "lookYaw": 0,
+          "social": null,
+          "linger": 2.4,
+          "lingering": false
+        },
+        "kezi": {
+          "mode": "watch",
+          "clip": "walk",
+          "act": "laps",
+          "reaction": null,
+          "gap": 0,
+          "x": 7.68,
+          "z": 1.27,
+          "bubbleCd": 0,
+          "lookYaw": -2.71,
+          "social": null,
+          "linger": 3.6,
+          "lingering": false
+        }
+      }
+    },
+    {
+      "file": "frame_16.jpg",
+      "t": 19.2,
+      "states": {
+        "neil": {
+          "mode": "ambient",
+          "clip": "idle",
+          "act": null,
+          "reaction": null,
+          "gap": 3.7,
+          "x": 0.2,
+          "z": -6,
+          "bubbleCd": 0,
+          "lookYaw": 0,
+          "social": null,
+          "linger": 0,
+          "lingering": false
+        },
+        "zhang": {
+          "mode": "act",
+          "clip": "idle",
+          "act": "doze",
+          "reaction": null,
+          "gap": 0,
+          "x": -4.55,
+          "z": -3.5,
+          "bubbleCd": 0,
+          "lookYaw": 0,
+          "social": null,
+          "linger": 0,
+          "lingering": false
+        },
+        "zwhy": {
+          "mode": "ambient",
+          "clip": "idle",
+          "act": null,
+          "reaction": null,
+          "gap": 4.4,
+          "x": -6.4,
+          "z": 1.6,
+          "bubbleCd": 5.6,
+          "lookYaw": 0,
+          "social": null,
+          "linger": 0,
+          "lingering": false
+        },
+        "kezi": {
+          "mode": "watch",
+          "clip": "idle",
+          "act": null,
+          "reaction": null,
+          "gap": 5.7,
+          "x": 7.68,
+          "z": 1.27,
+          "bubbleCd": 0,
+          "lookYaw": -2.12,
+          "social": null,
+          "linger": 4.8,
+          "lingering": false
+        }
+      }
+    },
+    {
+      "file": "frame_17.jpg",
+      "t": 20.4,
+      "states": {
+        "neil": {
+          "mode": "ambient",
+          "clip": "idle",
+          "act": null,
+          "reaction": null,
+          "gap": 2.5,
+          "x": 0.2,
+          "z": -6,
+          "bubbleCd": 0,
+          "lookYaw": 0,
+          "social": null,
+          "linger": 0,
+          "lingering": false
+        },
+        "zhang": {
+          "mode": "act",
+          "clip": "idle",
+          "act": "doze",
+          "reaction": null,
+          "gap": 0,
+          "x": -4.55,
+          "z": -3.5,
+          "bubbleCd": 0,
+          "lookYaw": 0,
+          "social": null,
+          "linger": 0,
+          "lingering": false
+        },
+        "zwhy": {
+          "mode": "ambient",
+          "clip": "idle",
+          "act": null,
+          "reaction": null,
+          "gap": 3.2,
+          "x": -6.4,
+          "z": 1.6,
+          "bubbleCd": 4.4,
+          "lookYaw": 0,
+          "social": null,
+          "linger": 0,
+          "lingering": false
+        },
+        "kezi": {
+          "mode": "watch",
+          "clip": "idle",
+          "act": null,
+          "reaction": null,
+          "gap": 4.5,
+          "x": 7.68,
+          "z": 1.27,
+          "bubbleCd": 0,
+          "lookYaw": -2.43,
+          "social": null,
+          "linger": 6,
+          "lingering": false
+        }
+      }
+    },
+    {
+      "file": "frame_18.jpg",
+      "t": 21.6,
+      "states": {
+        "neil": {
+          "mode": "ambient",
+          "clip": "idle",
+          "act": null,
+          "reaction": null,
+          "gap": 1.3,
+          "x": 0.2,
+          "z": -6,
+          "bubbleCd": 0,
+          "lookYaw": 0,
+          "social": null,
+          "linger": 0,
+          "lingering": false
+        },
+        "zhang": {
+          "mode": "ambient",
+          "clip": "idle",
+          "act": null,
+          "reaction": null,
+          "gap": 7.3,
+          "x": -4.55,
+          "z": -3.5,
+          "bubbleCd": 0,
+          "lookYaw": 0,
+          "social": null,
+          "linger": 0,
+          "lingering": false
+        },
+        "zwhy": {
+          "mode": "ambient",
+          "clip": "idle",
+          "act": null,
+          "reaction": null,
+          "gap": 2,
+          "x": -6.4,
+          "z": 1.6,
+          "bubbleCd": 3.2,
+          "lookYaw": 0,
+          "social": null,
+          "linger": 0,
+          "lingering": false
+        },
+        "kezi": {
+          "mode": "watch",
+          "clip": "idle",
+          "act": null,
+          "reaction": null,
+          "gap": 3.3,
+          "x": 7.68,
+          "z": 1.27,
+          "bubbleCd": 0,
+          "lookYaw": -2.38,
+          "social": null,
+          "linger": 7.2,
+          "lingering": false
+        }
+      }
+    },
+    {
+      "file": "frame_19.jpg",
+      "t": 22.8,
+      "states": {
+        "neil": {
+          "mode": "ambient",
+          "clip": "idle",
+          "act": null,
+          "reaction": null,
+          "gap": 0.1,
+          "x": 0.2,
+          "z": -6,
+          "bubbleCd": 0,
+          "lookYaw": 0,
+          "social": null,
+          "linger": 0,
+          "lingering": false
+        },
+        "zhang": {
+          "mode": "ambient",
+          "clip": "idle",
+          "act": null,
+          "reaction": null,
+          "gap": 6.1,
+          "x": -4.55,
+          "z": -3.5,
+          "bubbleCd": 0,
+          "lookYaw": 0,
+          "social": null,
+          "linger": 0,
+          "lingering": false
+        },
+        "zwhy": {
+          "mode": "ambient",
+          "clip": "idle",
+          "act": null,
+          "reaction": null,
+          "gap": 0.8,
+          "x": -6.4,
+          "z": 1.6,
+          "bubbleCd": 2,
+          "lookYaw": 0,
+          "social": null,
+          "linger": 0,
+          "lingering": false
+        },
+        "kezi": {
+          "mode": "watch",
+          "clip": "idle",
+          "act": null,
+          "reaction": null,
+          "gap": 2.1,
+          "x": 7.68,
+          "z": 1.27,
+          "bubbleCd": 0,
+          "lookYaw": -2.38,
+          "social": null,
+          "linger": 8.4,
+          "lingering": false
+        }
+      }
+    },
+    {
+      "file": "frame_20.jpg",
+      "t": 24,
+      "states": {
+        "neil": {
+          "mode": "act",
+          "clip": "idle",
+          "act": "lookAround",
+          "reaction": null,
+          "gap": 0,
+          "x": 0.2,
+          "z": -6,
+          "bubbleCd": 0,
+          "lookYaw": 0,
+          "social": null,
+          "linger": 0,
+          "lingering": false
+        },
+        "zhang": {
+          "mode": "ambient",
+          "clip": "idle",
+          "act": null,
+          "reaction": null,
+          "gap": 4.9,
+          "x": -4.55,
+          "z": -3.5,
+          "bubbleCd": 0,
+          "lookYaw": 0,
+          "social": null,
+          "linger": 0,
+          "lingering": false
+        },
+        "zwhy": {
+          "mode": "act",
+          "clip": "wait",
+          "act": "wait",
+          "reaction": null,
+          "gap": 0,
+          "x": -6.4,
+          "z": 1.6,
+          "bubbleCd": 0.8,
+          "lookYaw": 0,
+          "social": null,
+          "linger": 0,
+          "lingering": false
+        },
+        "kezi": {
+          "mode": "watch",
+          "clip": "idle",
+          "act": null,
+          "reaction": null,
+          "gap": 0.9,
+          "x": 7.68,
+          "z": 1.27,
+          "bubbleCd": 0,
+          "lookYaw": -2.38,
+          "social": null,
+          "linger": 9.6,
+          "lingering": false
+        }
+      }
+    }
+  ],
+  "summary": {
+    "total": 12,
+    "fatal": 0,
+    "withErrors": 0,
+    "with404": 0,
+    "textureFailures": []
+  }
+}

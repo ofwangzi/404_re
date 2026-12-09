@@ -1,0 +1,354 @@
+{
+  "ok": true,
+  "fatalErrors": 0,
+  "browserWarnings": 3,
+  "scenes": [
+    {
+      "file": "01_灰盒未上色.png",
+      "query": "?ch1room=1",
+      "tint": {
+        "corners": [],
+        "all": false
+      },
+      "npcs": {
+        "neil": {
+          "name": "信仰尼尔",
+          "state": "已加载",
+          "url": "/npc/ch1/%E4%BF%A1%E4%BB%B0%E5%B0%BC%E5%B0%94.glb",
+          "placeholder": false,
+          "scale": 2.626,
+          "bindHeight": 1,
+          "yaw": -0.028,
+          "wantYaw": -0.028,
+          "restYaw": 0,
+          "height": 2.625,
+          "clips": [
+            "run",
+            "walk",
+            "crossover_dribble",
+            "idle",
+            "basketball_shot"
+          ],
+          "error": null
+        },
+        "zhang": {
+          "name": "老张",
+          "state": "已加载",
+          "url": "/npc/ch1/%E8%80%81%E5%BC%A0.glb",
+          "placeholder": false,
+          "scale": 2.625,
+          "bindHeight": 1,
+          "yaw": 0.22,
+          "wantYaw": 0.22,
+          "restYaw": 0,
+          "height": 2.625,
+          "clips": [
+            "jump",
+            "play_mobile_game",
+            "idle",
+            "sit",
+            "fold_arms",
+            "run",
+            "walk",
+            "wait",
+            "standing_relax",
+            "turn"
+          ],
+          "error": null
+        },
+        "zwhy": {
+          "name": "zwhy",
+          "state": "已加载",
+          "url": "/npc/ch1/zwhy.glb",
+          "placeholder": false,
+          "scale": 2.626,
+          "bindHeight": 1,
+          "yaw": 0.476,
+          "wantYaw": 0.476,
+          "restYaw": 0,
+          "height": 2.625,
+          "clips": [
+            "wait",
+            "jump",
+            "run",
+            "walk",
+            "sit",
+            "idle"
+          ],
+          "error": null
+        },
+        "kezi": {
+          "name": "稞子哥",
+          "state": "已加载",
+          "url": "/npc/ch1/%E7%A8%9E%E5%AD%90%E5%93%A5.glb",
+          "placeholder": false,
+          "scale": 2.626,
+          "bindHeight": 1,
+          "yaw": -0.429,
+          "wantYaw": -0.429,
+          "restYaw": 0,
+          "height": 2.625,
+          "clips": [
+            "idle",
+            "wait",
+            "walk"
+          ],
+          "error": null
+        }
+      },
+      "textures": [],
+      "issues": {
+        "errors": [],
+        "warnings": []
+      }
+    },
+    {
+      "file": "02_部分上色.png",
+      "query": "?ch1room=1&tint=niel",
+      "tint": {
+        "corners": [
+          "niel"
+        ],
+        "all": false
+      },
+      "npcs": {
+        "neil": {
+          "name": "信仰尼尔",
+          "state": "已加载",
+          "url": "/npc/ch1/%E4%BF%A1%E4%BB%B0%E5%B0%BC%E5%B0%94.glb",
+          "placeholder": false,
+          "scale": 2.626,
+          "bindHeight": 1,
+          "yaw": -0.028,
+          "wantYaw": -0.028,
+          "restYaw": 0,
+          "height": 2.625,
+          "clips": [
+            "run",
+            "walk",
+            "crossover_dribble",
+            "idle",
+            "basketball_shot"
+          ],
+          "error": null
+        },
+        "zhang": {
+          "name": "老张",
+          "state": "已加载",
+          "url": "/npc/ch1/%E8%80%81%E5%BC%A0.glb",
+          "placeholder": false,
+          "scale": 2.625,
+          "bindHeight": 1,
+          "yaw": 0.22,
+          "wantYaw": 0.22,
+          "restYaw": 0,
+          "height": 2.625,
+          "clips": [
+            "jump",
+            "play_mobile_game",
+            "idle",
+            "sit",
+            "fold_arms",
+            "run",
+            "walk",
+            "wait",
+            "standing_relax",
+            "turn"
+          ],
+          "error": null
+        },
+        "zwhy": {
+          "name": "zwhy",
+          "state": "已加载",
+          "url": "/npc/ch1/zwhy.glb",
+          "placeholder": false,
+          "scale": 2.626,
+          "bindHeight": 1,
+          "yaw": 0.476,
+          "wantYaw": 0.476,
+          "restYaw": 0,
+          "height": 2.625,
+          "clips": [
+            "wait",
+            "jump",
+            "run",
+            "walk",
+            "sit",
+            "idle"
+          ],
+          "error": null
+        },
+        "kezi": {
+          "name": "稞子哥",
+          "state": "已加载",
+          "url": "/npc/ch1/%E7%A8%9E%E5%AD%90%E5%93%A5.glb",
+          "placeholder": false,
+          "scale": 2.626,
+          "bindHeight": 1,
+          "yaw": -0.429,
+          "wantYaw": -0.429,
+          "restYaw": 0,
+          "height": 2.625,
+          "clips": [
+            "idle",
+            "wait",
+            "walk"
+          ],
+          "error": null
+        }
+      },
+      "textures": [],
+      "issues": {
+        "errors": [],
+        "warnings": [
+          "log.warning: The resource http://127.0.0.1:5173/ui/start_bg.jpg was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        ]
+      }
+    },
+    {
+      "file": "03_全部上色.png",
+      "query": "?ch1room=1&tint=all&open=zhang,zwhy,kezi&niel=B",
+      "tint": {
+        "corners": [
+          "niel",
+          "zhang",
+          "zwhy",
+          "kezi"
+        ],
+        "all": true
+      },
+      "npcs": {
+        "neil": {
+          "name": "信仰尼尔",
+          "state": "已加载",
+          "url": "/npc/ch1/%E4%BF%A1%E4%BB%B0%E5%B0%BC%E5%B0%94.glb",
+          "placeholder": false,
+          "scale": 2.626,
+          "bindHeight": 1,
+          "yaw": -0.028,
+          "wantYaw": -0.028,
+          "restYaw": 0,
+          "height": 2.625,
+          "clips": [
+            "run",
+            "walk",
+            "crossover_dribble",
+            "idle",
+            "basketball_shot"
+          ],
+          "error": null
+        },
+        "zhang": {
+          "name": "老张",
+          "state": "已加载",
+          "url": "/npc/ch1/%E8%80%81%E5%BC%A0.glb",
+          "placeholder": false,
+          "scale": 2.625,
+          "bindHeight": 1,
+          "yaw": 0.22,
+          "wantYaw": 0.22,
+          "restYaw": 0,
+          "height": 2.625,
+          "clips": [
+            "jump",
+            "play_mobile_game",
+            "idle",
+            "sit",
+            "fold_arms",
+            "run",
+            "walk",
+            "wait",
+            "standing_relax",
+            "turn"
+          ],
+          "error": null
+        },
+        "zwhy": {
+          "name": "zwhy",
+          "state": "已加载",
+          "url": "/npc/ch1/zwhy.glb",
+          "placeholder": false,
+          "scale": 2.626,
+          "bindHeight": 1,
+          "yaw": 0.476,
+          "wantYaw": 0.476,
+          "restYaw": 0,
+          "height": 2.625,
+          "clips": [
+            "wait",
+            "jump",
+            "run",
+            "walk",
+            "sit",
+            "idle"
+          ],
+          "error": null
+        },
+        "kezi": {
+          "name": "稞子哥",
+          "state": "已加载",
+          "url": "/npc/ch1/%E7%A8%9E%E5%AD%90%E5%93%A5.glb",
+          "placeholder": false,
+          "scale": 2.626,
+          "bindHeight": 1,
+          "yaw": -0.429,
+          "wantYaw": -0.429,
+          "restYaw": 0,
+          "height": 2.625,
+          "clips": [
+            "idle",
+            "wait",
+            "walk"
+          ],
+          "error": null
+        }
+      },
+      "textures": [],
+      "issues": {
+        "errors": [],
+        "warnings": [
+          "log.warning: The resource http://127.0.0.1:5173/ui/start_bg.jpg was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        ]
+      }
+    }
+  ],
+  "localIssues": {
+    "errors": [],
+    "warnings": [
+      "log.warning: The resource http://127.0.0.1:5173/ui/start_bg.jpg was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+    ]
+  },
+  "projections": {
+    "stall": [
+      503.735985432766,
+      336.0173517806251
+    ],
+    "crate": [
+      422.0950117185082,
+      477.47114048990704
+    ],
+    "plant": [
+      1217.2444872449898,
+      476.06299275740014
+    ],
+    "stack": [
+      934.7860221671139,
+      296.5706131238575
+    ],
+    "lamp": [
+      820.70585617301,
+      116.4473888566537
+    ],
+    "size": [
+      1600,
+      900
+    ]
+  },
+  "crops": [
+    "20_模型微调_老张木柜台.png",
+    "21_模型微调_板条木箱.png",
+    "22_模型微调_绿植与木箱.png",
+    "23_模型微调_石墩与终端机.png",
+    "24_模型微调_大吊灯.png"
+  ]
+}
